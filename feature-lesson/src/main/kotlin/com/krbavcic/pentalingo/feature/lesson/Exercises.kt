@@ -32,8 +32,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.krbavcic.pentalingo.core.ui.EvenRow
@@ -557,6 +559,25 @@ internal fun BuildNumberExercise(ex: BuildNumber, course: Course, verdict: Verdi
 }
 
 /**
+ * Two tiles side by side, both as tall as the second one's label needs: a long meaning takes three
+ * lines, more with large text, and a fixed height cut it off. The signs in the first are fitted
+ * into that height.
+ */
+@Composable
+private fun PairRow(tiles: @Composable () -> Unit) {
+    Layout(tiles, Modifier.fillMaxWidth()) { (signs, label), constraints ->
+        val gap = 14.dp.roundToPx()
+        val width = (constraints.maxWidth - gap) / 2
+        val second = label.measure(Constraints(minWidth = width, maxWidth = width, minHeight = 76.dp.roundToPx()))
+        val first = signs.measure(Constraints.fixed(width, second.height))
+        layout(constraints.maxWidth, second.height) {
+            first.placeRelative(0, 0)
+            second.placeRelative(width + gap, 0)
+        }
+    }
+}
+
+/**
  * Match signs to sounds or words to meanings. A wrong pairing flashes red and is remembered as a
  * slip for both items, but the exercise simply carries on until everything is matched.
  */
@@ -590,9 +611,9 @@ internal fun PairsExercise(ex: Pairs, course: Course, verdict: Verdict?, voice: 
     }
 
     Instruction(ex.instruction)
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            ex.left.forEachIndexed { i, c ->
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        ex.left.forEachIndexed { i, c ->
+            PairRow {
                 val state = when {
                     i in matched -> TileState.CORRECT
                     wrongFlash?.first == i -> TileState.WRONG
@@ -600,25 +621,19 @@ internal fun PairsExercise(ex: Pairs, course: Course, verdict: Verdict?, voice: 
                     else -> TileState.IDLE
                 }
                 // A matched pair can be heard again, during the exercise and after it.
-                Tile(state, if (i in matched || verdict != null) ({ voice.play(c.itemId) }) else ({ onTap(); left = i; attempt(i, right) }),
-                    Modifier.fillMaxWidth().height(76.dp)) {
+                Tile(state, if (i in matched || verdict != null) ({ voice.play(c.itemId) }) else ({ onTap(); left = i; attempt(i, right) })) {
                     TileFaceSmall(c, course, glyphSize = 52.dp)
                 }
-            }
-        }
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            ex.right.forEachIndexed { j, c ->
-                val partner = ex.match.indexOf(j)
+                val partner = ex.match.indexOf(i)
                 val done = partner in matched
-                val state = when {
+                val rightState = when {
                     done -> TileState.CORRECT
-                    wrongFlash?.second == j -> TileState.WRONG
-                    right == j -> TileState.SELECTED
+                    wrongFlash?.second == i -> TileState.WRONG
+                    right == i -> TileState.SELECTED
                     else -> TileState.IDLE
                 }
-                Tile(state, if (done || verdict != null) ({ ex.left.getOrNull(partner)?.let { voice.play(it.itemId) } }) else ({ onTap(); right = j; attempt(left, j) }),
-                    Modifier.fillMaxWidth().height(76.dp)) {
-                    TileFaceSmall(c, course)
+                Tile(rightState, if (done || verdict != null) ({ ex.left.getOrNull(partner)?.let { voice.play(it.itemId) } }) else ({ onTap(); right = i; attempt(left, i) })) {
+                    TileFaceSmall(ex.right[i], course)
                 }
             }
         }

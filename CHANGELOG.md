@@ -18,7 +18,8 @@
 - Tiles stay where they are. A chosen tile's place keeps its exact size, a pressed tile no longer
   shrinks, and the answer line has room for the whole answer from the start instead of pushing the
   tiles down as it fills.
-- A tile's label on two lines is centred.
+- A tile's label on two lines is centred, and in Match the pairs a long one is no longer cut off:
+  the tiles grow with their text.
 - The tables on the cards show the signs of jnn, ntṯn and ntsn, of nn, and of "do what is right!",
   "don't go!", "a ship will come", nfr and incense, which were blank. A form that needs signs the
   course has not taught by then has a dash.
