@@ -97,6 +97,7 @@ import com.krbavcic.pentalingo.model.Progress
 import com.krbavcic.pentalingo.model.ReadingText
 import com.krbavcic.pentalingo.model.SignItem
 import com.krbavcic.pentalingo.model.WordItem
+import java.io.IOException
 import java.util.UUID
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -287,7 +288,22 @@ private fun AppScreens() {
         scope.launch { store.setUpdateNotices(granted) }
         if (!granted) overlay = Overlay.Message("Notifications for Per Ankh are turned off in Android's settings, so it cannot tell you about new versions.")
     }
-    LaunchedEffect(settings.updateNotices) { UpdateNotices.set(context, settings.updateNotices) }
+    // The setting is followed at every start, so if Android will not schedule the look, the setting
+    // goes off and the learner is told: a setting that cannot be followed must never keep the app
+    // from opening (as it did in 0.6.0).
+    LaunchedEffect(settings.updateNotices) {
+        if (!UpdateNotices.set(context, settings.updateNotices)) {
+            overlay = Overlay.Message(
+                "Android would not let Per Ankh look for new versions once a day, so “Tell me when a " +
+                    "new version is out” is off. The About page in Settings still shows the newest version.",
+            )
+            try {
+                store.setUpdateNotices(false)
+            } catch (e: IOException) {
+                // Not saved: the next start finds it on, and turns it off again.
+            }
+        }
+    }
 
     fun openPage(url: String) {
         try {

@@ -9,7 +9,8 @@ import android.content.Context
 object UpdateNotices {
     const val AVAILABLE = false
 
-    fun set(context: Context, on: Boolean) = Unit
+    /** Nothing to schedule, so never anything to turn off. */
+    fun set(context: Context, on: Boolean): Boolean = true
 
     fun allowed(context: Context): Boolean = false
 }

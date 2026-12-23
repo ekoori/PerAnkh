@@ -19,6 +19,7 @@ import com.krbavcic.pentalingo.data.Release
 import com.krbavcic.pentalingo.data.ReleaseCheck
 import com.krbavcic.pentalingo.data.compareVersions
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -37,21 +38,61 @@ object UpdateNotices {
     private const val JOB = 4201
     internal const val CHANNEL = "releases"
 
-    /** Schedules the daily look, or cancels it. Scheduling again leaves a pending look as it is. */
-    fun set(context: Context, on: Boolean) {
-        val scheduler = context.getSystemService(JobScheduler::class.java) ?: return
-        if (!on) {
-            scheduler.cancel(JOB)
-            return
+    /**
+     * Schedules the daily look, or cancels it. Scheduling again leaves a pending look as it is.
+     *
+     * The app follows the stored setting at every start, so this never throws. It returns false
+     * when the look is wanted and Android will not schedule it, and the setting must then go off.
+     * (0.6.0 let Android's refusal through: on Android 14 and later, once the setting was on, the
+     * app stopped at every start until its data was cleared.)
+     */
+    fun set(context: Context, on: Boolean): Boolean {
+        val scheduler = context.getSystemService(JobScheduler::class.java) ?: return !on
+        return follow(on, DailyLook(context, scheduler))
+    }
+
+    /** Android's job scheduler as [set] uses it: tests stand in for it. */
+    internal interface Jobs {
+        /** Whether the daily look is scheduled already. */
+        fun scheduled(): Boolean
+
+        /** Schedules the daily look; false if Android turns it down. */
+        fun schedule(): Boolean
+
+        fun cancel()
+    }
+
+    /** [set], whatever Android does: anything it throws counts as a refusal. */
+    internal fun follow(on: Boolean, jobs: Jobs): Boolean = try {
+        when {
+            !on -> {
+                jobs.cancel()
+                true
+            }
+            jobs.scheduled() -> true
+            else -> jobs.schedule()
         }
-        if (scheduler.getPendingJob(JOB) != null) return
-        scheduler.schedule(
+    } catch (e: Exception) {
+        // A SecurityException for a permission the job needs and the app lacks (see the manifest),
+        // an IllegalArgumentException or IllegalStateException for a job Android will not take.
+        !on
+    }
+
+    private class DailyLook(private val context: Context, private val scheduler: JobScheduler) : Jobs {
+        override fun scheduled() = scheduler.getPendingJob(JOB) != null
+
+        override fun schedule() = scheduler.schedule(
             JobInfo.Builder(JOB, ComponentName(context, UpdateCheckJob::class.java))
+                // Two of these need a permission in this flavour's manifest, or Android throws:
+                // waiting for a network, ACCESS_NETWORK_STATE (from Android 14); staying scheduled
+                // after a restart, RECEIVE_BOOT_COMPLETED.
                 .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
                 .setPeriodic(TimeUnit.DAYS.toMillis(1))
                 .setPersisted(true)
                 .build(),
-        )
+        ) == JobScheduler.RESULT_SUCCESS
+
+        override fun cancel() = scheduler.cancel(JOB)
     }
 
     /** Whether Android lets the app post notifications (asked for on Android 13 and later). */
@@ -105,6 +146,11 @@ class UpdateCheckJob : JobService() {
         scope.launch {
             try {
                 UpdateNotices.check(applicationContext)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // A look that fails is tried again the next day; an exception let through here
+                // would stop the app.
             } finally {
                 jobFinished(params, false)
             }

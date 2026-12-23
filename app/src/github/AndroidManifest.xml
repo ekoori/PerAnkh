@@ -8,6 +8,10 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- To keep the daily look scheduled after the device restarts. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- To wait for a network: Android 14 and later refuse to schedule a job that does unless the
+         app may see whether there is one (granted with the app; nothing is asked). Without it,
+         turning the setting on stopped 0.6.0 at every start. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application>
         <service

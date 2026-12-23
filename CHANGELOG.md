@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- In the version from GitHub, turning on "Tell me when a new version is out" (Settings → About) no
+  longer stops the app on Android 14 and later, after which it would not open again until its data
+  was cleared. The daily look now has the permission Android asks of a job that waits for a
+  network; and should Android ever refuse it all the same, the setting turns itself off and says
+  so, and the app opens as usual.
+
 ## 0.6.0 (2026-11-22)
 
 - The Path remembers where you were. It opens at the lesson you last opened, not at the next one

@@ -23,7 +23,7 @@ You need JDK 17 and the Android SDK with platform 36; Android Studio brings both
 gradlew :app:installGithubDebug    # a debug build, on the connected phone
 gradlew :app:assembleGithubRelease # the release APK for GitHub; see "Release signing"
 gradlew :app:bundlePlayRelease     # the release bundle for Google Play
-gradlew :core-script:test :core-engine:test :content:test :data:testDebugUnitTest
+gradlew :core-script:test :core-engine:test :content:test :data:testDebugUnitTest :app:testGithubDebugUnitTest
 cd server && python -m unittest discover -s tests
 ```
 
@@ -119,8 +119,13 @@ About never asks and links to Per Ankh on Google Play instead.
 
 The `github` flavour also offers "Tell me when a new version is out" (off by default): a daily
 `JobScheduler` job asks the same question and posts one notification per new release
-(`app/src/github`: `UpdateNotices`, its manifest with the notification permission and the job).
-The `play` flavour has a stand-in that offers nothing (`app/src/play`).
+(`app/src/github`: `UpdateNotices`, and its manifest with the job and the permissions it needs).
+Android throws at a job the manifest does not allow: from Android 14 on, waiting for a network
+needs `ACCESS_NETWORK_STATE`, which 0.6.0 lacked, so turning the setting on stopped the app at every
+start. The app follows the stored setting at every start, so `UpdateNotices.set` never throws: if
+Android will not schedule the job, the setting goes off and the learner is told.
+`UpdateNoticesTest` (`app/src/testGithub`) checks both. The `play` flavour has a stand-in that
+offers nothing (`app/src/play`).
 
 Every build carries the commit it was made from (`BuildConfig.BUILD_COMMIT`, with `+` when the
 working tree had uncommitted changes) and that commit's day (`BUILD_DAY`), read from git when
