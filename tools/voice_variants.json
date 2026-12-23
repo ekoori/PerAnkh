@@ -24,11 +24,19 @@
   },
   "إِيوتِي سِجِمِيفْ"
  ],
+ "f:dj.tw": [
+  "دِيتُو |model:eleven_v3"
+ ],
  "f:dj=f": [
+  "دِفْ",
   {
    "model": "eleven_v3",
    "text": "دِيفْ"
   }
+ ],
+ "f:gs.wj=fj": [
+  "گِسِوِيفِي |model:eleven_v3",
+  "گِسِوِيفِي |model:eleven_multilingual_v2"
  ],
  "f:jb=f": [
   {
@@ -41,11 +49,80 @@
   },
   "إِيبِيفْ"
  ],
+ "f:jb=j": [
+  "إِيبِي |model:eleven_v3"
+ ],
+ "f:jb=sn": [
+  "إِيبِسِنْ |model:eleven_v3",
+  "إِيبِسِنْ |model:eleven_multilingual_v2"
+ ],
+ "f:jm=f": [
+  "إِيمِفْ |model:eleven_v3",
+  "إِمِفْ |model:eleven_multilingual_v2"
+ ],
+ "f:jm=s": [
+  "إِيمِسْ |model:eleven_v3",
+  "إِيمِسْ |model:eleven_multilingual_v2"
+ ],
  "f:jn": [
   {
    "model": "eleven_v3",
    "text": "إِينْ"
   }
+ ],
+ "f:jn.kwj": [
+  "إِينِكِوِي |model:eleven_multilingual_v2",
+  "إِينِكِوِي |model:eleven_v3"
+ ],
+ "f:jn.n=f": [
+  "إِينِنِفْ |model:eleven_multilingual_v2",
+  "إِينِنِفْ |model:eleven_v3"
+ ],
+ "f:jnt": [
+  "إِينِتْ |model:eleven_v3"
+ ],
+ "f:jnt=f": [
+  "إِينِتِفْ |model:eleven_v3"
+ ],
+ "f:jnḏ ḥr=k": [
+  "إِينِجْ حِرِكْ |model:eleven_multilingual_v2",
+  "إِينِجْ حِرِكْ |model:eleven_v3",
+  "إِينِدْجْ حِرِكْ |model:eleven_multilingual_v2"
+ ],
+ "f:jqrtj=fj": [
+  "إِيقِرِتِيفِي |model:eleven_v3",
+  "إِقِرِتِيفِي |model:eleven_v3"
+ ],
+ "f:jr.n": [
+  "إِيرِنْ |model:eleven_v3",
+  "إِيرِنْ |model:eleven_multilingual_v2"
+ ],
+ "f:jr.tw=s": [
+  "إِيرْتُوسْ |model:eleven_v3",
+  "إِيرْتُوسْ |model:eleven_multilingual_v2"
+ ],
+ "f:jr=f": [
+  "إِيرِفْ |model:eleven_v3",
+  "إِيرِفْ |model:eleven_multilingual_v2"
+ ],
+ "f:jrr=f": [
+  "إِيرِرِفْ |model:eleven_v3"
+ ],
+ "f:jrr=k": [
+  "إِيرِرِكْ |model:eleven_v3"
+ ],
+ "f:jrrt": [
+  "إِيرِرِتْ |model:eleven_v3"
+ ],
+ "f:jrt.n": [
+  "إِيرِتِنْ |model:eleven_v3"
+ ],
+ "f:jrt.n=f": [
+  "إِيرِتِنِفْ |model:eleven_v3"
+ ],
+ "f:jrt.n=j": [
+  "إِيرِتِنِي |model:eleven_v3",
+  "إِيرِتِنِي |model:eleven_multilingual_v2"
  ],
  "f:jṯ": [
   {
@@ -69,6 +146,9 @@
   },
   "إِچِفْ"
  ],
+ "f:jṯ=k": [
+  "إِيچِكْ |model:eleven_v3"
+ ],
  "f:jṯt": [
   {
    "model": "eleven_v3",
@@ -80,6 +160,10 @@
   },
   "إِچِتْ"
  ],
+ "f:kꜣ=j": [
+  "كَايْ |model:eleven_v3",
+  "كَآيْ |model:eleven_multilingual_v2"
+ ],
  "f:mj-qj=f": [
   "مِي قِفْ",
   {
@@ -90,6 +174,117 @@
    "model": "eleven_v3",
    "text": "مِي قِيفْ"
   }
+ ],
+ "f:mrt=f": [
+  "مِرِتِفْ |model:eleven_v3"
+ ],
+ "f:mry=f": [
+  "مِرِيفْ |model:eleven_v3",
+  "مِرِيفْ |model:eleven_multilingual_v2"
+ ],
+ "f:msḏrwj=f": [
+  "مِسِجِرِ وِيفْ |model:eleven_multilingual_v2",
+  "مِسِجِرِوِيفْ |model:eleven_v3"
+ ],
+ "f:mḥ št ḏwtj": [
+  "مِحْ شِتْ جُوتِي |model:eleven_v3",
+  "مَحْ شِتْ جُوتِي |model:eleven_v3",
+  "مِحْ شِتْ جُوتِي |model:eleven_multilingual_v2"
+ ],
+ "f:mḥ ḏwtj fdw": [
+  "مِحْ جُوتِي فِدُو |model:eleven_v3",
+  "مِحْ جُوتِي فِدُو |model:eleven_multilingual_v2"
+ ],
+ "f:n zp": [
+  "إِنْ سِپْ |model:eleven_v3"
+ ],
+ "f:nbt": [
+  "نِبِتْ |model:eleven_v3"
+ ],
+ "f:nw": [
+  "نُو |model:eleven_v3"
+ ],
+ "f:prw=f": [
+  "پِرُوفْ |model:eleven_v3",
+  "پِرُوفْ |model:eleven_multilingual_v2"
+ ],
+ "f:r-gs=k": [
+  "إِرْگِسِكْ |model:eleven_v3"
+ ],
+ "f:r-ḏr=f": [
+  "إِرْجِرِفْ |model:eleven_v3"
+ ],
+ "f:rdj": [
+  "رِدِي |model:eleven_v3"
+ ],
+ "f:rdj.tw=j": [
+  "رِدِيتْوِي |model:eleven_multilingual_v2",
+  "رِدِيتْوِي |model:eleven_v3"
+ ],
+ "f:rdj=j": [
+  "رِدِي يِي |model:eleven_v3",
+  "رِدِيْيِي |model:eleven_multilingual_v2"
+ ],
+ "f:sntr": [
+  "سِنِتِرْ |model:eleven_v3",
+  "سِنِتِرْ |model:eleven_multilingual_v2"
+ ],
+ "f:sqdw št ḏwtj": [
+  "سِقِدُو شِتْ جُوتِي |model:eleven_v3"
+ ],
+ "f:sḏmyw": [
+  "سِجِمِيو |model:eleven_v3",
+  "سِجِمِيو |model:eleven_multilingual_v2"
+ ],
+ "f:z=j": [
+  "سِي |model:eleven_v3"
+ ],
+ "f:zbṯ.n=f": [
+  "سِبِچِنِفْ |model:eleven_v3"
+ ],
+ "f:zt-ḥmwt ḏwtj": [
+  "سِتْ حَمُوتْ جُوتِي |model:eleven_v3",
+  "سِتْ حِمُوتْ جُوتِي |model:eleven_v3"
+ ],
+ "f:šms": [
+  "شِمِسْ |model:eleven_v3"
+ ],
+ "f:ḏwtjw": [
+  "جُوتِيو |model:eleven_v3"
+ ],
+ "f:ḥmt=f": [
+  "حَمِتِفْ |model:eleven_multilingual_v2"
+ ],
+ "f:ḥnskt=s": [
+  "حِنِسِكِتِسْ |model:eleven_v3"
+ ],
+ "f:ḥrj-tp=f": [
+  "حَرِي تِپِفْ |model:eleven_v3"
+ ],
+ "f:ḫsf=j": [
+  "خِسِفِي |model:eleven_v3"
+ ],
+ "f:ẖꜣwt=sn": [
+  "خَاوتِسِنْ |model:eleven_v3",
+  "خَاوتِسِنْ |model:eleven_multilingual_v2"
+ ],
+ "f:ꜣṯp.n=j": [
+  "آچِپِنِي |model:eleven_v3"
+ ],
+ "f:ꜥnḫ wḏꜣ snb": [
+  "عَنْخْ وِجَا سِنِبْ |model:eleven_multilingual_v2",
+  "عَنْخْ وِجَا سِنِبْ |model:eleven_v3"
+ ],
+ "f:ꜥnḫ=f": [
+  "عَنِخِفْ |model:eleven_multilingual_v2",
+  "عَنِخِفْ |model:eleven_v3"
+ ],
+ "f:ꜥnḫ=k": [
+  "عَنِخِكْ |model:eleven_v3"
+ ],
+ "f:ꜥnḫt": [
+  "عَنِخِتْ |model:eleven_v3",
+  "عَنِخِتْ |model:eleven_multilingual_v2"
  ],
  "p:an1": [
   {
@@ -107,6 +302,9 @@
    "text": "إِينِتْ دْجِرُو رِخْ إِمْ إِيخُوتْ"
   },
   "إِينِتْ دْجِرُو رِخْ إِمْ إِيخُوتْ"
+ ],
+ "p:an28": [
+  "سَا رَعْ، سِنْوِسِرِتْ، عَنْخْ جِتْ |model:eleven_v3"
  ],
  "p:an30": [
   {
@@ -132,6 +330,35 @@
    "text": "إِيرْنِي مَاعَتْ مِرِرِتِنْ نِسُوتْ"
   }
  ],
+ "p:hall8": [
+  "عَنْخِيو إِمْ سَاوتْ جُوتِيو |model:eleven_v3"
+ ],
+ "p:heart11": [
+  "إِيرْرُو رِمِچْ إِمْ عَحَعُو |model:eleven_v3"
+ ],
+ "p:im5": [
+  {
+   "model": "eleven_v3",
+   "text": "إِرْ سِبَا عَا إِنْ هَاكِرْ"
+  }
+ ],
+ "p:jwramtpt": [
+  "إِيُو رَعْ إِمْ پِتْ |model:eleven_v3",
+  "إِيو رَعْ إِمْ پِتْ |model:eleven_v3"
+ ],
+ "p:offering2": [
+  "دِفْ پِرِتْ خِرُو تِ حَنِقِتْ كَا آپِدْ",
+  "دِفْ پِرِتْ خِرُو تِ حِنِقِتْ كَا آپِدْ",
+  {
+   "model": "eleven_v3",
+   "text": "دِيفْ پِرِتْ خِرُو تِ حِنِقِتْ كَا آپِدْ"
+  }
+ ],
+ "p:pt343": [
+  "إِينْ سِرْ حَرْ سِپِفْ نِفِرْ مَعِنْ إِيبِفْ نِسِفْ |model:eleven_v3",
+  "إِينْ سِرْ حِرْ سِپِفْ نِفِرْ مَعِنْ إِيبِفْ نِسِفْ |model:eleven_multilingual_v2",
+  "إِينْ سِرْ حِرْ سِپِفْ نِفِرْ مَعِنْ إِيبِفْ نِسِفْ |model:eleven_v3"
+ ],
  "p:pt366a": [
   {
    "model": "eleven_v3",
@@ -143,7 +370,28 @@
    "text": "إِيرْ شِسِپْ سَا سِ جِدْ إِيتِفْ"
   }
  ],
+ "p:pt367b": [
+  "إِيقِرِتِيفِي حَرْ إِيبْ إِنْ سِرُو |model:eleven_v3",
+  "إِيقِرِتِيفِي حِرْ إِيبْ إِنْ سِرُو |model:eleven_v3"
+ ],
+ "p:pt373a": [
+  "مَافْ رِخْ إِمْ خِمْ آخِتْ إِمْ مِنِتْ |model:eleven_v3",
+  "مَافْ رِخْ إِمْ خِمْ آخِتْ إِمْ مِنِتْ |model:eleven_multilingual_v2"
+ ],
+ "p:pt373c": [
+  "إِرْ چِسِسِتْ إِيمِفْ رَعْ نِبْ |model:eleven_multilingual_v2",
+  "إِرْ چِسِسِتْ إِيمِفْ رَعْ نِبْ |model:eleven_v3"
+ ],
  "p:pt382": [
+  {
+   "model": "eleven_multilingual_v2",
+   "text": "إِيخْ جِدِسِنْ إِنْ خِرِدُوسِنْ"
+  },
+  "إِيخْ دْجِدِسِنْ إِنْ خِرِدُوسِنْ",
+  {
+   "model": "eleven_v3",
+   "text": "إِيخْ دْجِدِسِنْ إِنْ خِرِدُوسِنْ"
+  },
   {
    "model": "eleven_v3",
    "text": "إِيخْ جِدِسِنْ إِنْ خِرِدُوسِنْ"
@@ -155,14 +403,32 @@
    "text": "إِيخْ جِدْ رِمِچْ مَااتِيسِنْ مِيتِتْ إِيسْ پِفَا پُو"
   }
  ],
+ "p:pt389": [
+  "إِمْ إِيچْ مِدِتْ إِمْ إِينْ سِي |model:eleven_v3"
+ ],
  "p:pt402": [
   {
    "model": "eleven_v3",
    "text": "إِيخْ جِدْ سِرُو سِجِمِتِيسِنْ"
   }
  ],
+ "p:pt408c": [
+  "إِيرِفْ مَاعَتْ إِيرِنْ إِيبِفْ إِرْ نِمِتِتِفْ |model:eleven_multilingual_v2",
+  "إِيرِفْ مَاعَتْ إِيرِنْ إِيبِفْ إِرْ نِمِتِتِفْ |model:eleven_v3"
+ ],
+ "p:pt409c": [
+  "إِيچِكْ رِنِپُوتْ إِمْ عَنْخْ |model:eleven_v3",
+  "إِيچِكْ رِنِپُوتْ إِمْ عَنْخْ |model:eleven_multilingual_v2"
+ ],
  "p:pu142": [
   "عَوِيْيِي خَامْ إِمْبَاحِفْ"
+ ],
+ "p:sa22": [
+  "إِيو مِدُوفْ دِفْ چَامْ نِفْ حِرْ |model:eleven_v3",
+  "إِيو مِدُوفْ دِفْ چَامْ نِفْ حِرْ |model:eleven_multilingual_v2"
+ ],
+ "p:sa23": [
+  "إِيرِرِكْ إِمْ خِرِتْ إِيبِكْ |model:eleven_v3"
  ],
  "p:sa9": [
   {
@@ -209,14 +475,61 @@
    "text": "عَوِيْيِي خَامْ إِمْبَاحِفْ جِدِي نِفْ"
   }
  ],
+ "p:vo27b": [
+  "نِتْ مِحْ شِتْ جُوتِي إِمْ آوسْ مِحْ حِمُو إِمْ سِخُوسْ |model:eleven_v3",
+  "نِتْ مَحْ شِتْ جُوتِي إِمْ آوسْ مَحْ حَمُو إِمْ سِخُوسْ |model:eleven_v3"
+ ],
  "p:vo28": [
   {
    "model": "eleven_v3",
    "text": "سِقِدُو شِتْ جُوتِي إِيمِسْ إِمْ سِتِپْ إِنْ كِمِتْ"
   }
  ],
+ "p:vo48b": [
+  "إِيرْنِي سِبِنْسِجِتْ إِنْ نِچِرُو |model:eleven_v3"
+ ],
+ "p:vo49": [
+  "عَحَعَنْ سِجِمِنِي خِرُو قِرِي |model:eleven_v3",
+  "عَحَعِنْ سِجِمِنِي خِرُو قِرِي |model:eleven_multilingual_v2",
+  "عَحَعِنْ سِجِمِنِي خِرُو قِرِي |model:eleven_v3"
+ ],
+ "p:wc100": [
+  "إِيوكْ حِرْ مَاا سِشُو نِفِرُو نُو شِكْ |model:eleven_v3",
+  "إِيوكْ حِرْ مَاا سِشُو نِفِرُو نُو شِكْ |model:eleven_multilingual_v2"
+ ],
+ "p:wc104a": [
+  "إِيمِي إِينْتُو نِي وِسِرُو جُوتِي نُو هِبِنِي بَاكْ إِمْ نِبُو |model:eleven_v3",
+  "إِيمِي إِينْتُو نِي وِسِرُو جُوتِي نُو هِبِنِي بَاكْ إِمْ نِبُو |model:eleven_multilingual_v2"
+ ],
+ "p:wc105a": [
+  "إِيمِي إِينْتُو نِي سِتْ حَمُوتْ جُوتِي، إِمْ نِفِرُوتْ نِتْ حَعُوسِنْ |model:eleven_multilingual_v2",
+  "إِيمِي إِينْتُو نِي سِتْ حِمُوتْ جُوتِي إِمْ نِفِرُوتْ نِتْ حَعُوسِنْ |model:eleven_v3",
+  "إِيمِي إِينْتُو نِي سِتْ حَمُوتْ جُوتِي إِمْ نِفِرُوتْ نِتْ حَعُوسِنْ |model:eleven_multilingual_v2"
+ ],
+ "p:wc105c": [
+  "حِنَعْ رِدِيتْ إِينْتُو نِي إِيادُوتْ جُوتِي |model:eleven_v3",
+  "حَنَعْ رِدِيتْ إِينْتُو نِي إِيادُوتْ جُوتِي |model:eleven_v3"
+ ],
+ "p:wc111": [
+  "عَحَعِنِسْ گِرِتِي نِنْ خِنِتْ |model:eleven_v3",
+  "عَحَعَنِسْ گِرِتِي نِنْ خِنِتْ |model:eleven_v3"
+ ],
+ "p:wc116": [
+  "تَاينْ شِتِيتْ گِرِتِي نِنْ خِنِتْ |model:eleven_multilingual_v2",
+  "تَاينْ شِتِيتْ گِرِتِي نِنْ خِنِتْ |model:eleven_v3"
+ ],
+ "p:wc121": [
+  "عَحَعِنْ رِدِينِفْ سِي إِرْ شِتِيو |model:eleven_v3"
+ ],
+ "p:wc85": [
+  "عَحَعْ پُو إِيرِنْ بَاوفْ رَعْ إِرْ مِدُوتْ جِدِفْ |model:eleven_v3",
+  "عَحَعْ پُو إِيرِنْ بَاوفْ رَعْ إِرْ مِدُوتْ جِدِفْ |model:eleven_multilingual_v2"
+ ],
  "p:wc86a": [
   "دِيي سِجِمْ حَمِكْ بِيايتْ خِپِرِتْ إِمْ رِكْ إِيتِكْ سِنِفِرُو مَاعَ خِرُو"
+ ],
+ "s:G4": [
+  "تِيُو"
  ],
  "s:V15": [
   {
@@ -232,5 +545,17 @@
  "w:aHan": [
   "عَّحَعِنْ",
   "عَاحَعِنْ"
+ ],
+ "w:hAj": [
+  "هَايْ"
+ ],
+ "w:hAkr": [
+  {
+   "model": "eleven_v3",
+   "text": "هَاكِرْ"
+  }
+ ],
+ "w:jnk": [
+  "إِنِكْ"
  ]
 }

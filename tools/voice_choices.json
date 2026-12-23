@@ -85,6 +85,7 @@
   "ipa": "nɛfɛr",
   "latin": "nefer",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِفِرْ"
@@ -419,6 +420,7 @@
   "ipa": "ʕaħaʕɛn",
   "latin": "ʿaḥaʿen",
   "passed": false,
+  "pinned": true,
   "score": 0.71,
   "seed": null,
   "text": "عَحَعِنْ"
@@ -498,6 +500,7 @@
   "ipa": "bia",
   "latin": "bia",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "بِيا"
@@ -510,6 +513,7 @@
   "lang": "ar",
   "latin": "biatef",
   "passed": true,
+  "pinned": true,
   "score": 0.67,
   "seed": null,
   "text": "بِياتِفْ"
@@ -522,6 +526,7 @@
   "lang": "ar",
   "latin": "benetut",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "بِنِتُوتْ"
@@ -534,6 +539,7 @@
   "lang": "ar",
   "latin": "baf",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "بَافْ"
@@ -546,6 +552,7 @@
   "lang": "ar",
   "latin": "bakni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "بَاكْنِي"
@@ -558,6 +565,7 @@
   "lang": "ar",
   "latin": "baku",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "بَاكُو"
@@ -570,6 +578,7 @@
   "lang": "ar",
   "latin": "bauk",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
   "text": "بَاوكْ"
@@ -582,6 +591,7 @@
   "lang": "ar",
   "latin": "debenen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "دِبِنِنْ"
@@ -594,6 +604,7 @@
   "lang": "ar",
   "latin": "debeneni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "دِبِنِنِي"
@@ -606,6 +617,7 @@
   "lang": "ar",
   "latin": "dini",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "دِينِي"
@@ -618,6 +630,7 @@
   "lang": "ar",
   "latin": "dinesen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "دِينِسِنْ"
@@ -630,33 +643,36 @@
   "lang": "ar",
   "latin": "diti",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "دِيتِي"
  },
  "f:dj.tw": {
-  "file": "29eb8bf00e5d143c362fe1b62a86fb6e.mp3",
-  "heard_ar": "Day two",
+  "file": "ac266ea054b626582b28fd12a4440a0e.mp3",
+  "heard_ar": "ديتو",
   "heard_en": "",
   "ipa": "ditu",
   "lang": "ar",
   "latin": "ditu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
-  "seed": 11,
-  "text": "دِيتُو"
+  "seed": 23,
+  "text": "دِيتُو |model:eleven_v3"
  },
  "f:dj=f": {
-  "file": "feb4ac0b9cc9038c41efdcf16ca83d02.mp3",
-  "heard_ar": "ديف",
+  "file": "1a135d59427437b8d50203d693ac8408.mp3",
+  "heard_ar": "Diff",
   "heard_en": "",
   "ipa": "dif",
   "lang": "ar",
   "latin": "dif",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
-  "text": "دِيفْ |model:eleven_v3"
+  "text": "دِفْ"
  },
  "f:dj=j": {
   "file": "ac31b000539edf2c355dac50281bf8dd.mp3",
@@ -666,6 +682,7 @@
   "lang": "ar",
   "latin": "diyi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
   "text": "دِييِي"
@@ -678,6 +695,7 @@
   "lang": "ar",
   "latin": "disen",
   "passed": true,
+  "pinned": true,
   "score": 0.67,
   "seed": null,
   "text": "دِيسِنْ"
@@ -690,6 +708,7 @@
   "lang": "ar",
   "latin": "demini",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "دِمِينِي"
@@ -702,6 +721,7 @@
   "lang": "ar",
   "latin": "demiti",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "دِمِيتِي"
@@ -714,6 +734,7 @@
   "lang": "ar",
   "latin": "demaku",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "دِمَاكُو"
@@ -726,6 +747,7 @@
   "lang": "ar",
   "latin": "deniyi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "دِنِييِي"
@@ -738,6 +760,7 @@
   "lang": "ar",
   "latin": "denit",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "دِنِيتْ"
@@ -750,6 +773,7 @@
   "lang": "ar",
   "latin": "depetenef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "دِپِتِنِفْ"
@@ -762,6 +786,7 @@
   "lang": "ar",
   "latin": "depeteni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "دِپِتِنِي"
@@ -774,6 +799,7 @@
   "lang": "ar",
   "latin": "dereni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "دِرِنِي"
@@ -786,6 +812,7 @@
   "lang": "ar",
   "latin": "des shet",
   "passed": true,
+  "pinned": true,
   "score": 0.8,
   "seed": null,
   "text": "دِسْ شِتْ"
@@ -798,6 +825,7 @@
   "lang": "ar",
   "latin": "dunni",
   "passed": true,
+  "pinned": true,
   "score": 0.67,
   "seed": null,
   "text": "دُونْنِي"
@@ -810,6 +838,7 @@
   "lang": "ar",
   "latin": "dewanef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "دِوَانِفْ"
@@ -822,6 +851,7 @@
   "lang": "ar",
   "latin": "dewatu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "دِوَاتُو"
@@ -834,6 +864,7 @@
   "lang": "ar",
   "latin": "desheret",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "دِشِرِتْ"
@@ -846,6 +877,7 @@
   "lang": "ar",
   "latin": "dabu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "دَابُو"
@@ -858,6 +890,7 @@
   "lang": "ar",
   "latin": "dadai",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "دَادَاي"
@@ -869,6 +902,7 @@
   "ipa": "fɛqanɛf",
   "latin": "feqanef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
   "text": "فِقَانِفْ"
@@ -881,6 +915,7 @@
   "lang": "ar",
   "latin": "fat",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "فَاتْ"
@@ -893,6 +928,7 @@
   "lang": "ar",
   "latin": "gemenef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "گِمِنِفْ"
@@ -905,6 +941,7 @@
   "lang": "ar",
   "latin": "gemeni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "گِمِنِي"
@@ -917,6 +954,7 @@
   "lang": "ar",
   "latin": "gemit",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "گِمِيتْ"
@@ -929,6 +967,7 @@
   "lang": "ar",
   "latin": "gereti",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "گِرِتِي"
@@ -941,21 +980,25 @@
   "lang": "ar",
   "latin": "geret",
   "passed": true,
+  "pinned": true,
   "score": 0.67,
   "seed": null,
   "text": "گِرِتْ"
  },
  "f:gs.wj=fj": {
-  "file": "5ac150c00ade65348c5a9a34df33c971.mp3",
-  "heard_ar": " guess we fee",
+  "file": "46a5e3131683d2926238363b80b7998c.mp3",
+  "framed": true,
+  "heard_ar": "جيسي ويفي",
   "heard_en": "",
+  "heard_framed": "قل قيسويفي",
   "ipa": "gɛsɛwifi",
   "lang": "ar",
   "latin": "gesewifi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
-  "seed": null,
-  "text": "گِسِوِيفِي"
+  "seed": 11,
+  "text": "گِسِوِيفِي |model:eleven_v3"
  },
  "f:gsw-prw": {
   "file": "e3e0d16187d99fd7b873602653518b54.mp3",
@@ -965,6 +1008,7 @@
   "lang": "ar",
   "latin": "gesu peru",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "گِسُو پِرُو"
@@ -977,6 +1021,7 @@
   "lang": "ar",
   "latin": "gufu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "گُوفُو"
@@ -989,6 +1034,7 @@
   "lang": "ar",
   "latin": "heru khemet",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
   "text": "هِرُو خِمِتْ"
@@ -1001,6 +1047,7 @@
   "lang": "ar",
   "latin": "haku",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "هَاكُو"
@@ -1013,6 +1060,7 @@
   "lang": "ar",
   "latin": "hani",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "هَانِي"
@@ -1025,6 +1073,7 @@
   "lang": "ar",
   "latin": "hau",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "هَاو"
@@ -1037,6 +1086,7 @@
   "lang": "ar",
   "latin": "habenef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "هَابِنِفْ"
@@ -1049,6 +1099,7 @@
   "lang": "ar",
   "latin": "ibku",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيبْكُو"
@@ -1067,15 +1118,17 @@
   "text": "إِيبِفْ |model:eleven_v3"
  },
  "f:jb=j": {
-  "file": "130a3cd5a4023aae49e3e9c0d4382be7.mp3",
-  "heard_ar": "AB",
+  "file": "07a2677e80049f27adb9211c275df84d.mp3",
+  "heard_ar": "Ebi",
   "heard_en": "",
   "ipa": "ibi",
+  "lang": "ar",
   "latin": "ibi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
-  "seed": null,
-  "text": "إِيبِي"
+  "seed": 11,
+  "text": "إِيبِي |model:eleven_v3"
  },
  "f:jb=j n mwt=j": {
   "file": "eba7192053016d00535bf6ff9a137284.mp3",
@@ -1085,6 +1138,7 @@
   "lang": "ar",
   "latin": "ibi en muti",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيبِي إِنْ مُوتِي"
@@ -1103,16 +1157,17 @@
   "text": "إِيبِكْ"
  },
  "f:jb=sn": {
-  "file": "88cdfceb518f27ff2cca28607c9161f8.mp3",
-  "heard_ar": "يبسن",
+  "file": "fe136204defe4b4dbdb16d434fe3c8cd.mp3",
+  "heard_ar": "إبيسين",
   "heard_en": "",
   "ipa": "ibɛsɛn",
   "lang": "ar",
   "latin": "ibesen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
-  "seed": null,
-  "text": "إِيبِسِنْ"
+  "seed": 11,
+  "text": "إِيبِسِنْ |model:eleven_v3"
  },
  "f:jj.kw": {
   "file": "a78c40c2081bd4fbcdd5d1e51783ddfd.mp3",
@@ -1122,6 +1177,7 @@
   "lang": "ar",
   "latin": "iyku",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِييْكُو"
@@ -1134,6 +1190,7 @@
   "lang": "ar",
   "latin": "iyen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِييِنْ"
@@ -1146,6 +1203,7 @@
   "lang": "ar",
   "latin": "iyni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
   "text": "إِييْنِي"
@@ -1158,6 +1216,7 @@
   "lang": "ar",
   "latin": "iyet",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِييِتْ"
@@ -1170,6 +1229,7 @@
   "lang": "ar",
   "latin": "iyetef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِييِتِفْ"
@@ -1183,6 +1243,7 @@
   "ipa": "ijti",
   "latin": "iyti",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِييْتِي"
@@ -1197,6 +1258,7 @@
   "lang": "ar",
   "latin": "iyu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِييُو"
@@ -1209,6 +1271,7 @@
   "lang": "ar",
   "latin": "iywin",
   "passed": true,
+  "pinned": true,
   "score": 0.67,
   "seed": null,
   "text": "إِييْوِينْ"
@@ -1221,21 +1284,23 @@
   "lang": "ar",
   "latin": "iyen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِييِنْ"
  },
  "f:jm=f": {
-  "file": "58b9a3bd564af75ecc42afa28337ee35.mp3",
-  "heard_ar": "IMPH",
+  "file": "bcde1fad67ed24cbbbf165a3eec82490.mp3",
+  "heard_ar": "EMEF",
   "heard_en": "",
   "ipa": "imɛf",
   "lang": "ar",
   "latin": "imef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
-  "seed": 23,
-  "text": "إِيمِفْ"
+  "seed": null,
+  "text": "إِيمِفْ |model:eleven_v3"
  },
  "f:jm=j": {
   "file": "88ca8fbc0a5a309e4e8ad1b5b8e154a7.mp3",
@@ -1244,6 +1309,7 @@
   "ipa": "imi",
   "latin": "imi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيمِي"
@@ -1256,21 +1322,23 @@
   "lang": "ar",
   "latin": "imek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيمِكْ"
  },
  "f:jm=s": {
-  "file": "d054cbd96ff0e3340baaceb1f61fa67a.mp3",
-  "heard_ar": "Names",
+  "file": "706efa89f803101757bf8ed37273d426.mp3",
+  "heard_ar": "إي مس.",
   "heard_en": "",
   "ipa": "imɛs",
   "lang": "ar",
   "latin": "imes",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
-  "text": "إِيمِسْ"
+  "text": "إِيمِسْ |model:eleven_v3"
  },
  "f:jmꜣḫ": {
   "file": "103a64a371c46b5a10950d3208e32ed3.mp3",
@@ -1279,6 +1347,7 @@
   "ipa": "imaχ",
   "latin": "imakh",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيمَاخْ"
@@ -1319,33 +1388,36 @@
   "lang": "ar",
   "latin": "inintuf",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِينِينْتُوفْ"
  },
  "f:jn.kwj": {
-  "file": "1947bf846c86546d0c23f17d5821190c.mp3",
-  "heard_ar": "إنكوي",
+  "file": "736ed30e8a0057b4d9788a34d054bee1.mp3",
+  "heard_ar": "إني كيوي",
   "heard_en": "",
   "ipa": "inɛkɛwi",
   "lang": "ar",
   "latin": "inekewi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
-  "seed": 11,
-  "text": "إِينِكِوِي"
+  "seed": null,
+  "text": "إِينِكِوِي |model:eleven_multilingual_v2"
  },
  "f:jn.n=f": {
-  "file": "21da2dc25acbdb90c4711195ed623c15.mp3",
+  "file": "bb9dc4bb241e1b04529ba0316074966c.mp3",
   "heard_ar": "يننف",
   "heard_en": "",
   "ipa": "inɛnɛf",
   "lang": "ar",
   "latin": "inenef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
-  "text": "إِينِنِفْ"
+  "text": "إِينِنِفْ |model:eleven_multilingual_v2"
  },
  "f:jn.n=j": {
   "file": "870346b88545657ea6cdfef6372c60fc.mp3",
@@ -1368,6 +1440,7 @@
   "lang": "ar",
   "latin": "intu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِينْتُو"
@@ -1382,6 +1455,7 @@
   "lang": "ar",
   "latin": "inef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
   "text": "إِينِفْ"
@@ -1394,6 +1468,7 @@
   "lang": "ar",
   "latin": "inen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِينِنْ"
@@ -1406,45 +1481,49 @@
   "lang": "ar",
   "latin": "inenetu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِينِنِتُو"
  },
  "f:jnt": {
-  "file": "e71f3f9f7e8ec8b12d5135a54656aa74.mp3",
-  "heard_ar": "aint",
+  "file": "39d964e3bc53911497962f71635bf7eb.mp3",
+  "heard_ar": "إنيت",
   "heard_en": "",
   "ipa": "inɛt",
   "lang": "ar",
   "latin": "inet",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
-  "seed": null,
-  "text": "إِينِتْ"
+  "seed": 11,
+  "text": "إِينِتْ |model:eleven_v3"
  },
  "f:jnt=f": {
-  "file": "46db42d6e408e2a2d0133c6455256171.mp3",
-  "heard_ar": "انتف",
+  "file": "584867e67d3bcb6aa6d1593fd7d864e7.mp3",
+  "heard_ar": "إنيتيف",
   "heard_en": "",
   "ipa": "inɛtɛf",
   "lang": "ar",
   "latin": "inetef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
-  "seed": null,
-  "text": "إِينِتِفْ"
+  "seed": 23,
+  "text": "إِينِتِفْ |model:eleven_v3"
  },
  "f:jnḏ ḥr=k": {
-  "file": "ebb461a7d32b106231662375cd832381.mp3",
-  "heard_ar": "إنج حرك",
+  "file": "e615b584c21b8f7f061d056f39860780.mp3",
+  "heard_ar": "إنه جحرك",
   "heard_en": "",
   "ipa": "inɛdʒ ħɛrɛk",
   "lang": "ar",
   "latin": "inedj ḥerek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
-  "seed": null,
-  "text": "إِينِجْ حِرِكْ"
+  "seed": 11,
+  "text": "إِينِجْ حِرِكْ |model:eleven_multilingual_v2"
  },
  "f:jnḥwj=fj": {
   "file": "a1239e48690c4e2d7c7ce37c1e18bc54.mp3",
@@ -1456,6 +1535,7 @@
   "lang": "ar",
   "latin": "ineḥewifi",
   "passed": false,
+  "pinned": true,
   "score": 0.6,
   "seed": null,
   "text": "إِينَحَوِيفِي"
@@ -1468,6 +1548,7 @@
   "lang": "ar",
   "latin": "iptu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيپْتُو"
@@ -1480,31 +1561,36 @@
   "lang": "ar",
   "latin": "iqeref",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
   "text": "إِيقِرِفْ"
  },
  "f:jqrtj=fj": {
-  "file": "51f6f504762b5ea870852325b41bb9e1.mp3",
-  "heard_ar": "Icare TV",
+  "file": "0dd72e250a5cd81cb96c03aa18bac30d.mp3",
+  "framed": true,
+  "heard_ar": "إي قري تيفي",
   "heard_en": "",
+  "heard_framed": "قل إي قريتيفي",
   "ipa": "iqɛrɛtifi",
   "lang": "ar",
   "latin": "iqeretifi",
-  "passed": false,
-  "score": 0.6,
-  "seed": null,
-  "text": "إِيقِرِتِيفِي"
+  "passed": true,
+  "pinned": true,
+  "score": 1.0,
+  "seed": 11,
+  "text": "إِيقِرِتِيفِي |model:eleven_v3"
  },
  "f:jr": {
-  "file": "b5646279c76b418c224758ee9a0995ff.mp3",
-  "heard_ar": "Ear",
+  "file": "1321c3e73b83fbb3137af7507260c97a.mp3",
+  "heard_ar": "Air",
   "heard_en": "",
   "ipa": "ir",
   "latin": "ir",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
-  "seed": null,
+  "seed": 23,
   "text": "إِيرْ"
  },
  "f:jr.jn.tw": {
@@ -1515,21 +1601,23 @@
   "lang": "ar",
   "latin": "irintu",
   "passed": true,
+  "pinned": true,
   "score": 0.67,
   "seed": null,
   "text": "إِيرِينْتُو"
  },
  "f:jr.n": {
-  "file": "85cf5cb2d1a6d5ce6c1e7f2f73ca7488.mp3",
-  "heard_ar": "Airn",
+  "file": "6ecfc7b10133addf8681e21bbeddb593.mp3",
+  "heard_ar": "إيرين",
   "heard_en": "",
   "ipa": "irɛn",
   "lang": "ar",
   "latin": "iren",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
-  "text": "إِيرِنْ"
+  "text": "إِيرِنْ |model:eleven_v3"
  },
  "f:jr.n=f": {
   "file": "931c15b8b0932bb4e29de2c6a14769e2.mp3",
@@ -1539,6 +1627,7 @@
   "lang": "ar",
   "latin": "irenef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيرِنِفْ"
@@ -1551,6 +1640,7 @@
   "lang": "ar",
   "latin": "irni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيرْنِي"
@@ -1563,6 +1653,7 @@
   "lang": "ar",
   "latin": "irenen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيرِنِنْ"
@@ -1575,33 +1666,36 @@
   "lang": "ar",
   "latin": "irtu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيرْتُو"
  },
  "f:jr.tw=s": {
-  "file": "8a9cf008ba63f920898dbd18eddb5ae1.mp3",
-  "heard_ar": "Eertos",
+  "file": "ed5feae5e4adcc1ae5b3d99aa03d9930.mp3",
+  "heard_ar": "إرتوس",
   "heard_en": "",
   "ipa": "irtus",
   "lang": "ar",
   "latin": "irtus",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
-  "text": "إِيرْتُوسْ"
+  "text": "إِيرْتُوسْ |model:eleven_v3"
  },
  "f:jr=f": {
-  "file": "8aa94ffc2d33101266054c22cc144418.mp3",
-  "heard_ar": "إرف",
+  "file": "127a9d33a3bb2902efd09e49476fbd88.mp3",
+  "heard_ar": "إيريف",
   "heard_en": "",
   "ipa": "irɛf",
   "lang": "ar",
   "latin": "iref",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
-  "text": "إِيرِفْ"
+  "text": "إِيرِفْ |model:eleven_v3"
  },
  "f:jrj=f": {
   "file": "02ff7a09f857c519ab1f5a74be3df875.mp3",
@@ -1611,6 +1705,7 @@
   "lang": "ar",
   "latin": "irif",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
   "text": "إِيرِيفْ"
@@ -1625,6 +1720,7 @@
   "lang": "ar",
   "latin": "iriyi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيرِييِي"
@@ -1637,58 +1733,61 @@
   "lang": "ar",
   "latin": "irer",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيرِرْ"
  },
  "f:jrr=f": {
-  "file": "3589451a2570b260216f729c4896a1ce.mp3",
-  "heard_ar": "عراف",
+  "file": "fd1f828435734eebf97f1223cbdb2da4.mp3",
+  "heard_ar": "إريريف",
   "heard_en": "",
   "ipa": "irɛrɛf",
   "lang": "ar",
   "latin": "ireref",
   "passed": true,
-  "score": 0.67,
-  "seed": 11,
-  "text": "إِيرِرِفْ"
+  "pinned": true,
+  "score": 1.0,
+  "seed": null,
+  "text": "إِيرِرِفْ |model:eleven_v3"
  },
  "f:jrr=k": {
-  "file": "1e54367f647b02a50766b3eec5abb528.mp3",
-  "heard_ar": "Eric",
+  "file": "0881317e75f40ed65487ad7823948a36.mp3",
+  "heard_ar": "يررك",
   "heard_en": "",
   "ipa": "irɛrɛk",
   "lang": "ar",
   "latin": "irerek",
   "passed": true,
-  "score": 0.67,
-  "seed": 11,
-  "text": "إِيرِرِكْ"
+  "pinned": true,
+  "score": 1.0,
+  "seed": null,
+  "text": "إِيرِرِكْ |model:eleven_v3"
  },
  "f:jrrt": {
-  "file": "7bb90ab0e4c1c3154917e93e169d257c.mp3",
-  "heard_ar": "Error",
+  "file": "900e8c7244da9e5b10a98488f274586c.mp3",
+  "heard_ar": "يررت",
   "heard_en": "",
   "ipa": "irɛrɛt",
   "lang": "ar",
   "latin": "ireret",
   "passed": true,
-  "score": 0.67,
+  "pinned": true,
+  "score": 1.0,
   "seed": null,
-  "text": "إِيرِرِتْ"
+  "text": "إِيرِرِتْ |model:eleven_v3"
  },
  "f:jrrw": {
-  "file": "0f4a47949fc3459d4898a540f8af9158.mp3",
-  "framed": true,
-  "heard_ar": "Error",
+  "file": "84eab9aa2314d612ad88b5de406d6485.mp3",
+  "heard_ar": "يروا",
   "heard_en": "",
-  "heard_framed": "قل. أرو",
   "ipa": "irru",
   "lang": "ar",
   "latin": "irru",
-  "passed": true,
-  "score": 1.0,
-  "seed": null,
+  "passed": false,
+  "pinned": true,
+  "score": 0.5,
+  "seed": 23,
   "text": "إِيرْرُو"
  },
  "f:jrt": {
@@ -1698,45 +1797,49 @@
   "ipa": "irɛt",
   "latin": "iret",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيرِتْ"
  },
  "f:jrt.n": {
-  "file": "f7dba31578835d2e250e4e6b1f898a01.mp3",
-  "heard_ar": "إرتن",
+  "file": "2ba8cef3fc4e706859d9e0361241746b.mp3",
+  "heard_ar": "إريتين",
   "heard_en": "",
   "ipa": "irɛtɛn",
   "lang": "ar",
   "latin": "ireten",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
-  "text": "إِيرِتِنْ"
+  "text": "إِيرِتِنْ |model:eleven_v3"
  },
  "f:jrt.n=f": {
-  "file": "472f85b03c8b5d174583f175f3813b7d.mp3",
-  "heard_ar": "يرتنف",
+  "file": "65364f94c3aa0776f2de2021a1e2c8c6.mp3",
+  "heard_ar": "إرثينيف",
   "heard_en": "",
   "ipa": "irɛtɛnɛf",
   "lang": "ar",
   "latin": "iretenef",
   "passed": true,
-  "score": 1.0,
-  "seed": null,
-  "text": "إِيرِتِنِفْ"
+  "pinned": true,
+  "score": 0.75,
+  "seed": 23,
+  "text": "إِيرِتِنِفْ |model:eleven_v3"
  },
  "f:jrt.n=j": {
-  "file": "e8de14666bf653ba3030541bbb91476c.mp3",
-  "heard_ar": "يرتني",
+  "file": "21766d67a3996eaada9fff0ffcdc3f25.mp3",
+  "heard_ar": "إريتيني",
   "heard_en": "",
   "ipa": "irɛtɛni",
   "lang": "ar",
   "latin": "ireteni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
-  "text": "إِيرِتِنِي"
+  "text": "إِيرِتِنِي |model:eleven_v3"
  },
  "f:jrtj=fj": {
   "file": "6150eec57bae11bfdde6c5ae22aaa023.mp3",
@@ -1746,6 +1849,7 @@
   "lang": "ar",
   "latin": "irtifi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيرْتِيفِي"
@@ -1758,6 +1862,7 @@
   "lang": "ar",
   "latin": "irit",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيرِيتْ"
@@ -1794,6 +1899,7 @@
   "lang": "ar",
   "latin": "itek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيتِكْ"
@@ -1805,6 +1911,7 @@
   "ipa": "itɛn",
   "latin": "iten",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيتِنْ"
@@ -1841,6 +1948,7 @@
   "ipa": "iwi",
   "latin": "iwi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيوِي"
@@ -1853,6 +1961,7 @@
   "lang": "ar",
   "latin": "iwi waʿebeku iwi waʿebeku iwi waʿebeku",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيوِي وَعِبِكُو إِيوِي وَعِبِكُو إِيوِي وَعِبِكُو"
@@ -1865,6 +1974,7 @@
   "lang": "ar",
   "latin": "iuk",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيوكْ"
@@ -1876,6 +1986,7 @@
   "ipa": "iun",
   "latin": "iun",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيونْ"
@@ -1888,6 +1999,7 @@
   "lang": "ar",
   "latin": "iudek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيودِكْ"
@@ -1899,6 +2011,7 @@
   "ipa": "iwif",
   "latin": "iwif",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيوِيفْ"
@@ -1911,6 +2024,7 @@
   "lang": "ar",
   "latin": "iwa waʿ",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيوَا وَعْ"
@@ -1922,6 +2036,7 @@
   "ipa": "iji",
   "latin": "iyi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِييِي"
@@ -1934,6 +2049,7 @@
   "lang": "ar",
   "latin": "isuten",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيسُوتِنْ"
@@ -1946,6 +2062,7 @@
   "lang": "ar",
   "latin": "ikhet netjer",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
   "text": "إِيخِتْ نِچِرْ"
@@ -1958,6 +2075,7 @@
   "lang": "ar",
   "latin": "ikhut",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
   "text": "إِيخُوتْ"
@@ -1983,6 +2101,7 @@
   "lang": "ar",
   "latin": "itjni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيچْنِي"
@@ -2001,18 +2120,17 @@
   "text": "إِچِفْ |model:eleven_v3"
  },
  "f:jṯ=k": {
-  "file": "9b3528bce752665d334b104f25c947af.mp3",
-  "framed": true,
-  "heard_ar": "هيك",
+  "file": "0eb14ddbeccbb6f4f40edb8c25c110ce.mp3",
+  "heard_ar": "إيجيك",
   "heard_en": "",
-  "heard_framed": "قل هچك",
   "ipa": "itʃɛk",
   "lang": "ar",
   "latin": "itjek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
-  "seed": null,
-  "text": "إِيچِكْ"
+  "seed": 23,
+  "text": "إِيچِكْ |model:eleven_v3"
  },
  "f:jṯt": {
   "file": "e5295bc582df956d5c36df1938fca2df.mp3",
@@ -2035,6 +2153,7 @@
   "lang": "ar",
   "latin": "iadut",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيادُوتْ"
@@ -2047,6 +2166,7 @@
   "lang": "ar",
   "latin": "iadut djuti",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
   "text": "إِيادُوتْ جُوتِي"
@@ -2060,6 +2180,7 @@
   "ipa": "iatɛf",
   "latin": "iatef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
   "text": "إِياتِفْ"
@@ -2072,6 +2193,7 @@
   "lang": "ar",
   "latin": "iauf",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِياوفْ"
@@ -2086,6 +2208,7 @@
   "lang": "ar",
   "latin": "iʿa",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِيعَ"
@@ -2098,6 +2221,7 @@
   "lang": "ar",
   "latin": "kefeni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "كِفِنِي"
@@ -2110,6 +2234,7 @@
   "lang": "ar",
   "latin": "kemenen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "كِمِنِنْ"
@@ -2122,6 +2247,7 @@
   "lang": "ar",
   "latin": "kemetek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "كِمِتِكْ"
@@ -2134,6 +2260,7 @@
   "lang": "ar",
   "latin": "ket",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "كِتْ"
@@ -2146,21 +2273,23 @@
   "lang": "ar",
   "latin": "kiu",
   "passed": false,
+  "pinned": true,
   "score": 0.0,
   "seed": null,
   "text": "كِيو"
  },
  "f:kꜣ=j": {
-  "file": "ea1ffc2d5d7fd1bea6d162b1c08677fd.mp3",
-  "heard_ar": "K",
+  "file": "4da7ef0106c888ea07ec887f60a2da66.mp3",
+  "heard_ar": "كاي",
   "heard_en": "",
   "ipa": "kai",
   "lang": "ar",
   "latin": "kai",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
-  "seed": null,
-  "text": "كَاي"
+  "seed": 11,
+  "text": "كَايْ |model:eleven_v3"
  },
  "f:kꜣ=ṯn": {
   "file": "6f76a9ca59e7035a60ee512838c782ca.mp3",
@@ -2170,6 +2299,7 @@
   "lang": "ar",
   "latin": "katjen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "كَاچِنْ"
@@ -2181,6 +2311,7 @@
   "ipa": "kau",
   "latin": "kau",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "كَاو"
@@ -2193,6 +2324,7 @@
   "lang": "ar",
   "latin": "em senedj",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِمْ سِنِجْ"
@@ -2205,6 +2337,7 @@
   "lang": "ar",
   "latin": "em ḥeri ibesen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 23,
   "text": "إِمْ حَرِي إِيبِسِنْ"
@@ -2217,6 +2350,7 @@
   "lang": "ar",
   "latin": "em ḥetep",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِمْ حَتِپْ"
@@ -2229,6 +2363,7 @@
   "lang": "ar",
   "latin": "embaḥef",
   "passed": true,
+  "pinned": true,
   "score": 0.8,
   "seed": null,
   "text": "إِمْبَاحِفْ"
@@ -2241,6 +2376,7 @@
   "lang": "ar",
   "latin": "embaḥek",
   "passed": true,
+  "pinned": true,
   "score": 0.8,
   "seed": null,
   "text": "إِمْبَاحِكْ"
@@ -2252,6 +2388,7 @@
   "ipa": "ɛmɛm",
   "latin": "emem",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 23,
   "text": "إِمِمْ"
@@ -2264,6 +2401,7 @@
   "lang": "ar",
   "latin": "emmitet",
   "passed": true,
+  "pinned": true,
   "score": 0.75,
   "seed": null,
   "text": "إِمْمِيتِتْ"
@@ -2276,6 +2414,7 @@
   "lang": "ar",
   "latin": "emqaben",
   "passed": true,
+  "pinned": true,
   "score": 0.6,
   "seed": null,
   "text": "إِمْقَابِنْ"
@@ -2288,6 +2427,7 @@
   "lang": "ar",
   "latin": "emqabesen",
   "passed": true,
+  "pinned": true,
   "score": 0.83,
   "seed": null,
   "text": "إِمْقَابِسِنْ"
@@ -2300,6 +2440,7 @@
   "lang": "ar",
   "latin": "emrekh",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 23,
   "text": "إِمْرِخْ"
@@ -2312,6 +2453,7 @@
   "lang": "ar",
   "latin": "emḥeru",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِمْحِرُو"
@@ -2324,6 +2466,7 @@
   "lang": "ar",
   "latin": "emkhemetesen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِمْخِمِتِسِنْ"
@@ -2336,6 +2479,7 @@
   "lang": "ar",
   "latin": "emkhet",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِمْخِتْ"
@@ -2348,6 +2492,7 @@
   "lang": "ar",
   "latin": "emkhenun",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِمْخِنُونْ"
@@ -2360,6 +2505,7 @@
   "lang": "ar",
   "latin": "emkhenuf",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِمْخِنُوفْ"
@@ -2372,6 +2518,7 @@
   "lang": "ar",
   "latin": "emkhenus",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
   "text": "إِمْخِنُوسْ"
@@ -2384,6 +2531,7 @@
   "lang": "ar",
   "latin": "emʿaf",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِمْعَفْ"
@@ -2396,6 +2544,7 @@
   "lang": "ar",
   "latin": "emʿai",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِمْعَي"
@@ -2408,6 +2557,7 @@
   "lang": "ar",
   "latin": "emʿak",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِمْعَكْ"
@@ -2420,6 +2570,7 @@
   "lang": "ar",
   "latin": "metj",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِچْ"
@@ -2431,6 +2582,7 @@
   "ipa": "mɛdɛt",
   "latin": "medet",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِدِتْ"
@@ -2443,6 +2595,7 @@
   "lang": "ar",
   "latin": "medu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِدُو"
@@ -2455,6 +2608,7 @@
   "lang": "ar",
   "latin": "meduf",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِدُوفْ"
@@ -2467,6 +2621,7 @@
   "lang": "ar",
   "latin": "meduk",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِدُوكْ"
@@ -2479,6 +2634,7 @@
   "lang": "ar",
   "latin": "medut",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِدُوتْ"
@@ -2491,6 +2647,7 @@
   "lang": "ar",
   "latin": "medewik",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِدِوِيكْ"
@@ -2516,6 +2673,7 @@
   "lang": "ar",
   "latin": "mitet",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِيتِتْ"
@@ -2528,6 +2686,7 @@
   "lang": "ar",
   "latin": "mitet iri",
   "passed": true,
+  "pinned": true,
   "score": 0.75,
   "seed": null,
   "text": "مِيتِتْ إِيرِي"
@@ -2540,6 +2699,7 @@
   "lang": "ar",
   "latin": "mituf",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِيتُوفْ"
@@ -2552,6 +2712,7 @@
   "lang": "ar",
   "latin": "menekhef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِنِخِفْ"
@@ -2564,6 +2725,7 @@
   "lang": "ar",
   "latin": "merek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِرِكْ"
@@ -2576,6 +2738,7 @@
   "lang": "ar",
   "latin": "merer",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِرِرْ"
@@ -2588,6 +2751,7 @@
   "lang": "ar",
   "latin": "mereru",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِرِرُو"
@@ -2600,6 +2764,7 @@
   "lang": "ar",
   "latin": "mereret",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِرِرِتْ"
@@ -2612,21 +2777,23 @@
   "lang": "ar",
   "latin": "merereten",
   "passed": true,
+  "pinned": true,
   "score": 0.8,
   "seed": null,
   "text": "مِرِرِتِنْ"
  },
  "f:mrt=f": {
-  "file": "bf8c4cf156029b8c11fa9acb3ea641d0.mp3",
-  "heard_ar": "ميرتيف",
+  "file": "24b8dbd3819131af77256dbfca0df41a.mp3",
+  "heard_ar": "Meritve",
   "heard_en": "",
   "ipa": "mɛrɛtɛf",
   "lang": "ar",
   "latin": "meretef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
-  "seed": null,
-  "text": "مِرِتِفْ"
+  "seed": 23,
+  "text": "مِرِتِفْ |model:eleven_v3"
  },
  "f:mrwt=j": {
   "file": "01466d21b5d45826caafce9536e79676.mp3",
@@ -2636,21 +2803,23 @@
   "lang": "ar",
   "latin": "meruti",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِرُوتِي"
  },
  "f:mry=f": {
-  "file": "5a4b6df1b2d786ab5edc9193b9d74c38.mp3",
+  "file": "dbcd1c829734687362c586ae9af2f5b5.mp3",
   "heard_ar": "مريف",
   "heard_en": "",
   "ipa": "mɛrif",
   "lang": "ar",
   "latin": "merif",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
-  "seed": null,
-  "text": "مِرِيفْ"
+  "seed": 11,
+  "text": "مِرِيفْ |model:eleven_v3"
  },
  "f:ms.tw": {
   "file": "21a2576010a7ad0cfea28ec9222cb21b.mp3",
@@ -2660,6 +2829,7 @@
   "lang": "ar",
   "latin": "mesetu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِسِتُو"
@@ -2672,6 +2842,7 @@
   "lang": "ar",
   "latin": "mesin",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِسِينْ"
@@ -2684,6 +2855,7 @@
   "lang": "ar",
   "latin": "mesu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِسُو"
@@ -2696,6 +2868,7 @@
   "lang": "ar",
   "latin": "mesewi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِسِوِي"
@@ -2708,6 +2881,7 @@
   "lang": "ar",
   "latin": "mesuk",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِسُوكْ"
@@ -2720,21 +2894,23 @@
   "lang": "ar",
   "latin": "mesut",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِسُوتْ"
  },
  "f:msḏrwj=f": {
-  "file": "4003e514c1a2219271fff666161077ae.mp3",
-  "heard_ar": "Mrs. Giraffe",
+  "file": "765c8ed29412669663300889b10cc67d.mp3",
+  "heard_ar": "مسجد رويف",
   "heard_en": "",
   "ipa": "mɛsɛdʒɛrɛwif",
   "lang": "ar",
   "latin": "mesedjerewif",
   "passed": true,
-  "score": 0.86,
+  "pinned": true,
+  "score": 1.0,
   "seed": null,
-  "text": "مِسِجِرِوِيفْ"
+  "text": "مِسِجِرِ وِيفْ |model:eleven_multilingual_v2"
  },
  "f:msḏḏ.w": {
   "file": "f736c87c2f253f513d96361dbf860e40.mp3",
@@ -2744,6 +2920,7 @@
   "lang": "ar",
   "latin": "mesedjedju",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِسِجِجُو"
@@ -2756,6 +2933,7 @@
   "lang": "ar",
   "latin": "mesedjedjet",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِسِجِجِتْ"
@@ -2768,6 +2946,7 @@
   "lang": "ar",
   "latin": "met",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِتْ"
@@ -2780,6 +2959,7 @@
   "lang": "ar",
   "latin": "meteku",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِتِكُو"
@@ -2792,6 +2972,7 @@
   "lang": "ar",
   "latin": "meter",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِتِرْ"
@@ -2804,6 +2985,7 @@
   "lang": "ar",
   "latin": "metet",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِتِتْ"
@@ -2816,6 +2998,7 @@
   "lang": "ar",
   "latin": "muti",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مُوتِي"
@@ -2828,6 +3011,7 @@
   "lang": "ar",
   "latin": "mutek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مُوتِكْ"
@@ -2840,6 +3024,7 @@
   "lang": "ar",
   "latin": "meseni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِسِنِي"
@@ -2852,6 +3037,7 @@
   "lang": "ar",
   "latin": "meshaʿen",
   "passed": true,
+  "pinned": true,
   "score": 0.83,
   "seed": null,
   "text": "مِشَعِنْ"
@@ -2864,6 +3050,7 @@
   "lang": "ar",
   "latin": "medjedef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِجِدِفْ"
@@ -2876,6 +3063,7 @@
   "lang": "ar",
   "latin": "meḥ medju senewi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِحْ مِجُو سِنِوِي"
@@ -2888,6 +3076,7 @@
   "lang": "ar",
   "latin": "meḥ maʿba",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِحْ مَعْبَا"
@@ -2900,33 +3089,36 @@
   "lang": "ar",
   "latin": "meḥ senewi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِحْ سِنِوِي"
  },
  "f:mḥ št ḏwtj": {
-  "file": "cf83345787dcdb0cbb242965054621b5.mp3",
-  "heard_ar": "محشيت غوتي",
+  "file": "980fe1e9309b0ceb0ac70087dbca567a.mp3",
+  "heard_ar": "محشة جوتي",
   "heard_en": "",
   "ipa": "mɛħ ʃɛt dʒuti",
   "lang": "ar",
   "latin": "meḥ shet djuti",
   "passed": false,
-  "score": 0.78,
-  "seed": 23,
-  "text": "مَحْ شِتْ جُوتِي"
+  "pinned": true,
+  "score": 0.67,
+  "seed": 11,
+  "text": "مِحْ شِتْ جُوتِي |model:eleven_v3"
  },
  "f:mḥ ḏwtj fdw": {
-  "file": "c7e62d4e1de3ea3f7d29bde280a08c0d.mp3",
+  "file": "ca1c27c9bf18cdf460763341aaf45a02.mp3",
   "heard_ar": "محجوتي فدو",
   "heard_en": "",
   "ipa": "mɛħ dʒuti fɛdu",
   "lang": "ar",
   "latin": "meḥ djuti fedu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
-  "seed": null,
-  "text": "مِحْ جُوتِي فِدُو"
+  "seed": 11,
+  "text": "مِحْ جُوتِي فِدُو |model:eleven_v3"
  },
  "f:mḥ ḥmw": {
   "file": "4505c71e5faf3790d334ed114b7b60dd.mp3",
@@ -2936,6 +3128,7 @@
   "lang": "ar",
   "latin": "meḥ ḥemu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِحْ حِمُو"
@@ -2948,6 +3141,7 @@
   "lang": "ar",
   "latin": "meḥ khemenu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِحْ خِمِنُو"
@@ -2960,6 +3154,7 @@
   "lang": "ar",
   "latin": "meḥek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مِحِكْ"
@@ -2971,6 +3166,7 @@
   "ipa": "ma",
   "latin": "ma",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مَا"
@@ -2983,6 +3179,7 @@
   "lang": "ar",
   "latin": "mani",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مَانِي"
@@ -2995,6 +3192,7 @@
   "lang": "ar",
   "latin": "matuf",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مَاتُوفْ"
@@ -3009,6 +3207,7 @@
   "lang": "ar",
   "latin": "maf",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مَافْ"
@@ -3020,6 +3219,7 @@
   "ipa": "mai",
   "latin": "mai",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مَاي"
@@ -3032,6 +3232,7 @@
   "lang": "ar",
   "latin": "mak",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مَاكْ"
@@ -3044,6 +3245,7 @@
   "lang": "ar",
   "latin": "masen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مَاسِنْ"
@@ -3056,6 +3258,7 @@
   "lang": "ar",
   "latin": "maiu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مَايو"
@@ -3068,6 +3271,7 @@
   "lang": "ar",
   "latin": "matni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مَاتْنِي"
@@ -3079,6 +3283,7 @@
   "ipa": "mau",
   "latin": "mau",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مَاو"
@@ -3091,6 +3296,7 @@
   "lang": "ar",
   "latin": "maut",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مَاوتْ"
@@ -3105,6 +3311,7 @@
   "lang": "ar",
   "latin": "maaf",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مَاافْ"
@@ -3117,6 +3324,7 @@
   "lang": "ar",
   "latin": "maatisen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مَااتِيسِنْ"
@@ -3129,6 +3337,7 @@
   "lang": "ar",
   "latin": "maʿat kheru",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مَاعَتْ خِرُو"
@@ -3141,21 +3350,23 @@
   "lang": "ar",
   "latin": "maʿati",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "مَاعَتِي"
  },
  "f:n zp": {
-  "file": "e167c908dcde3b1d5e41a8a07c084b91.mp3",
-  "heard_ar": "النسب",
-  "heard_en": "النسب",
+  "file": "2c8b89d5804de3b60bb876ea42e01f8d.mp3",
+  "heard_ar": "إنسب",
+  "heard_en": "Insep",
   "ipa": "ɛn sɛp",
   "lang": "ar",
   "latin": "en sep",
   "passed": true,
-  "score": 0.85,
-  "seed": null,
-  "text": "إِنْ سِپْ"
+  "pinned": true,
+  "score": 1.0,
+  "seed": 23,
+  "text": "إِنْ سِپْ |model:eleven_v3"
  },
  "f:n=f": {
   "file": "e796efea662c6c63e3a5af56cfdd0fa8.mp3",
@@ -3164,6 +3375,7 @@
   "ipa": "nɛf",
   "latin": "nef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِفْ"
@@ -3176,6 +3388,7 @@
   "lang": "ar",
   "latin": "ni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِي"
@@ -3188,6 +3401,7 @@
   "lang": "ar",
   "latin": "niim",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِييمْ"
@@ -3199,6 +3413,7 @@
   "ipa": "nɛk",
   "latin": "nek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِكْ"
@@ -3210,6 +3425,7 @@
   "ipa": "nɛn",
   "latin": "nen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِنْ"
@@ -3221,6 +3437,7 @@
   "ipa": "nɛs",
   "latin": "nes",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِسْ"
@@ -3233,6 +3450,7 @@
   "lang": "ar",
   "latin": "nesen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِسِنْ"
@@ -3245,6 +3463,7 @@
   "lang": "ar",
   "latin": "netj",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِچْ"
@@ -3257,6 +3476,7 @@
   "lang": "ar",
   "latin": "netjen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِچِنْ"
@@ -3269,6 +3489,7 @@
   "lang": "ar",
   "latin": "nebef",
   "passed": true,
+  "pinned": true,
   "score": 0.67,
   "seed": null,
   "text": "نِبِفْ"
@@ -3281,6 +3502,7 @@
   "lang": "ar",
   "latin": "nebek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِبِكْ"
@@ -3292,21 +3514,23 @@
   "ipa": "nɛbɛsɛn",
   "latin": "nebesen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِبِسِنْ"
  },
  "f:nbt": {
-  "file": "c5726d6d11092a93e7760ea5f8ec9b93.mp3",
-  "heard_ar": "نبت",
+  "file": "54e415429b47a0d9ac1088df98a172e5.mp3",
+  "heard_ar": "نيبت",
   "heard_en": "",
   "ipa": "nɛbɛt",
   "lang": "ar",
   "latin": "nebet",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
-  "text": "نِبِتْ"
+  "text": "نِبِتْ |model:eleven_v3"
  },
  "f:nbtj": {
   "file": "6a91b045f01eabcba941ea641b83550f.mp3",
@@ -3316,6 +3540,7 @@
   "lang": "ar",
   "latin": "nebeti",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِبِتِي"
@@ -3327,6 +3552,7 @@
   "ipa": "nɛbu",
   "latin": "nebu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِبُو"
@@ -3338,6 +3564,7 @@
   "ipa": "nɛfɛrɛwi",
   "latin": "neferewi",
   "passed": true,
+  "pinned": true,
   "score": 0.75,
   "seed": null,
   "text": "نِفِرِوِي"
@@ -3350,6 +3577,7 @@
   "lang": "ar",
   "latin": "neferef",
   "passed": true,
+  "pinned": true,
   "score": 0.75,
   "seed": 11,
   "text": "نِفِرِفْ"
@@ -3362,6 +3590,7 @@
   "lang": "ar",
   "latin": "neferi",
   "passed": true,
+  "pinned": true,
   "score": 0.67,
   "seed": null,
   "text": "نِفِرِي"
@@ -3374,6 +3603,7 @@
   "lang": "ar",
   "latin": "neferet",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِفِرِتْ"
@@ -3386,6 +3616,7 @@
   "lang": "ar",
   "latin": "neferu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِفِرُو"
@@ -3398,6 +3629,7 @@
   "lang": "ar",
   "latin": "neferuf",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِفِرُوفْ"
@@ -3410,6 +3642,7 @@
   "lang": "ar",
   "latin": "neferuk",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِفِرُوكْ"
@@ -3422,6 +3655,7 @@
   "lang": "ar",
   "latin": "neferut",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِفِرُوتْ"
@@ -3434,6 +3668,7 @@
   "lang": "ar",
   "latin": "niuti",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِيوتِي"
@@ -3446,6 +3681,7 @@
   "lang": "ar",
   "latin": "niutek",
   "passed": true,
+  "pinned": true,
   "score": 0.67,
   "seed": null,
   "text": "نِيوتِكْ"
@@ -3458,6 +3694,7 @@
   "lang": "ar",
   "latin": "neki",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِكِي"
@@ -3469,6 +3706,7 @@
   "ipa": "nɛm in tʃu",
   "latin": "nem in tju",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِمْ إِينْ چُو"
@@ -3481,6 +3719,7 @@
   "lang": "ar",
   "latin": "nemetetef",
   "passed": true,
+  "pinned": true,
   "score": 0.8,
   "seed": null,
   "text": "نِمِتِتِفْ"
@@ -3493,6 +3732,7 @@
   "lang": "ar",
   "latin": "nemetut",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِمِتُوتْ"
@@ -3505,6 +3745,7 @@
   "lang": "ar",
   "latin": "nemeḥi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِمِحِي"
@@ -3517,6 +3758,7 @@
   "lang": "ar",
   "latin": "nen sedjemef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِنْ سِجِمِفْ"
@@ -3529,6 +3771,7 @@
   "lang": "ar",
   "latin": "nenemen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِنِمِنْ"
@@ -3541,6 +3784,7 @@
   "lang": "ar",
   "latin": "nesef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِسِفْ"
@@ -3552,6 +3796,7 @@
   "ipa": "nɛsut biti",
   "latin": "nesut biti",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِسُوتْ بِيتِي"
@@ -3564,6 +3809,7 @@
   "lang": "ar",
   "latin": "net",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِتْ"
@@ -3576,6 +3822,7 @@
   "lang": "ar",
   "latin": "netiu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِتِيو"
@@ -3588,6 +3835,7 @@
   "lang": "ar",
   "latin": "netesen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِتِسِنْ"
@@ -3600,6 +3848,7 @@
   "lang": "ar",
   "latin": "netet",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِتِتْ"
@@ -3612,20 +3861,25 @@
   "lang": "ar",
   "latin": "netetjen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِتِچِنْ"
  },
  "f:nw": {
-  "file": "57473075a85d23e6ddf6850bfbf5a971.mp3",
+  "file": "2e3cf4383ed68f7ba0d56ba8f69addfd.mp3",
+  "framed": true,
   "heard_ar": "No",
   "heard_en": "",
+  "heard_framed": "قل نو",
   "ipa": "nu",
+  "lang": "ar",
   "latin": "nu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
-  "text": "نُو"
+  "text": "نُو |model:eleven_v3"
  },
  "f:nwy": {
   "file": "d332bbc1aa8e0e37639bb162a5eff571.mp3",
@@ -3635,6 +3889,7 @@
   "lang": "ar",
   "latin": "newi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِوِي"
@@ -3647,6 +3902,7 @@
   "lang": "ar",
   "latin": "neḥemef",
   "passed": true,
+  "pinned": true,
   "score": 0.8,
   "seed": null,
   "text": "نِحِمِفْ"
@@ -3659,6 +3915,7 @@
   "lang": "ar",
   "latin": "neḥemi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِحِمِي"
@@ -3670,6 +3927,7 @@
   "ipa": "nɛtʃɛrɛk",
   "latin": "netjerek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِچِرِكْ"
@@ -3682,6 +3940,7 @@
   "lang": "ar",
   "latin": "netjeru",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِچِرُو"
@@ -3694,6 +3953,7 @@
   "lang": "ar",
   "latin": "netjeru ḥemu senewi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "نِچِرُو حَمُو سِنِوِي"
@@ -3706,6 +3966,7 @@
   "lang": "ar",
   "latin": "naʿet",
   "passed": true,
+  "pinned": true,
   "score": 0.75,
   "seed": null,
   "text": "نَعِتْ"
@@ -3718,6 +3979,7 @@
   "lang": "ar",
   "latin": "pefa",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "پِفَا"
@@ -3742,6 +4004,7 @@
   "lang": "ar",
   "latin": "per nesut",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "پِرْ نِسُوتْ"
@@ -3754,6 +4017,7 @@
   "lang": "ar",
   "latin": "per ʿaa",
   "passed": true,
+  "pinned": true,
   "score": 0.6,
   "seed": null,
   "text": "پِرْ عَا"
@@ -3766,6 +4030,7 @@
   "lang": "ar",
   "latin": "peren",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "پِرِنْ"
@@ -3778,6 +4043,7 @@
   "lang": "ar",
   "latin": "perenef",
   "passed": true,
+  "pinned": true,
   "score": 0.75,
   "seed": null,
   "text": "پِرِنِفْ"
@@ -3790,6 +4056,7 @@
   "lang": "ar",
   "latin": "peref",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "پِرِفْ"
@@ -3801,6 +4068,7 @@
   "ipa": "pɛri",
   "latin": "peri",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
   "text": "پِرِي"
@@ -3825,6 +4093,7 @@
   "lang": "ar",
   "latin": "pereref",
   "passed": true,
+  "pinned": true,
   "score": 0.75,
   "seed": null,
   "text": "پِرِرِفْ"
@@ -3836,6 +4105,7 @@
   "ipa": "pɛrɛt",
   "latin": "peret",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "پِرِتْ"
@@ -3848,21 +4118,25 @@
   "lang": "ar",
   "latin": "peru",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "پِرُو"
  },
  "f:prw=f": {
-  "file": "eed58758eb2fa486464951679259c752.mp3",
-  "heard_ar": "Professor",
-  "heard_en": "Professor",
+  "file": "8bfe7ddad8b75f019654f03e99c51884.mp3",
+  "framed": true,
+  "heard_ar": "بيروف",
+  "heard_en": "Peru",
+  "heard_framed": "قل بروف",
   "ipa": "pɛruf",
   "lang": "ar",
   "latin": "peruf",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
-  "text": "پِرُوفْ"
+  "text": "پِرُوفْ |model:eleven_v3"
  },
  "f:pḥ.n=k": {
   "file": "f847f5ebd897faf2de9cfe5ec1fa592a.mp3",
@@ -3872,6 +4146,7 @@
   "lang": "ar",
   "latin": "peḥenek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "پَحَنِكْ"
@@ -3884,6 +4159,7 @@
   "lang": "ar",
   "latin": "peḥenen",
   "passed": true,
+  "pinned": true,
   "score": 0.65,
   "seed": null,
   "text": "پِحِنِنْ"
@@ -3898,6 +4174,7 @@
   "lang": "ar",
   "latin": "peḥef",
   "passed": true,
+  "pinned": true,
   "score": 0.85,
   "seed": null,
   "text": "پِحِفْ"
@@ -3912,6 +4189,7 @@
   "lang": "ar",
   "latin": "peḥi",
   "passed": true,
+  "pinned": true,
   "score": 0.85,
   "seed": null,
   "text": "پِحِي"
@@ -3924,6 +4202,7 @@
   "lang": "ar",
   "latin": "peḥek",
   "passed": true,
+  "pinned": true,
   "score": 0.6,
   "seed": null,
   "text": "پِحِكْ"
@@ -3936,6 +4215,7 @@
   "lang": "ar",
   "latin": "peḥen",
   "passed": true,
+  "pinned": true,
   "score": 0.6,
   "seed": null,
   "text": "پِحِنْ"
@@ -3950,6 +4230,7 @@
   "lang": "ar",
   "latin": "peḥewif",
   "passed": true,
+  "pinned": true,
   "score": 0.85,
   "seed": null,
   "text": "پَحَوِيفْ"
@@ -3962,6 +4243,7 @@
   "lang": "ar",
   "latin": "pais",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
   "text": "پَايسْ"
@@ -3974,6 +4256,7 @@
   "lang": "ar",
   "latin": "padj senewi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "پَاجْ سِنِوِي"
@@ -3986,6 +4269,7 @@
   "lang": "ar",
   "latin": "qeb",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "قِبْ"
@@ -3998,6 +4282,7 @@
   "lang": "ar",
   "latin": "qebet",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "قِبِتْ"
@@ -4010,6 +4295,7 @@
   "lang": "ar",
   "latin": "qedu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "قِدُو"
@@ -4022,6 +4308,7 @@
   "lang": "ar",
   "latin": "qenek",
   "passed": true,
+  "pinned": true,
   "score": 0.75,
   "seed": null,
   "text": "قِنِكْ"
@@ -4034,6 +4321,7 @@
   "lang": "ar",
   "latin": "qenini",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "قِنِينِي"
@@ -4046,6 +4334,7 @@
   "lang": "ar",
   "latin": "qenik",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
   "text": "قِنِيكْ"
@@ -4057,6 +4346,7 @@
   "ipa": "qɛri",
   "latin": "qeri",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "قِرِي"
@@ -4069,6 +4359,7 @@
   "lang": "ar",
   "latin": "qereseni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "قِرِسِنِي"
@@ -4081,6 +4372,7 @@
   "lang": "ar",
   "latin": "qeresetek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "قِرِسِتِكْ"
@@ -4093,6 +4385,7 @@
   "lang": "ar",
   "latin": "qesu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "قِسُو"
@@ -4105,6 +4398,7 @@
   "lang": "ar",
   "latin": "qa",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 23,
   "text": "قَا"
@@ -4117,21 +4411,23 @@
   "lang": "ar",
   "latin": "erges",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِرْگِسْ"
  },
  "f:r-gs=k": {
-  "file": "9e4785912afe0a01f6716ec22c887523.mp3",
-  "heard_ar": "إرغسك",
+  "file": "ad697bc0e25633385cf05768ef3f6dc2.mp3",
+  "heard_ar": "أرغيسك",
   "heard_en": "",
   "ipa": "ɛrgɛsɛk",
   "lang": "ar",
   "latin": "ergesek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
-  "text": "إِرْگِسِكْ"
+  "text": "إِرْگِسِكْ |model:eleven_v3"
  },
  "f:r-mjtt-jrj": {
   "file": "bce2f623c243f19d46e0c4185a898fd0.mp3",
@@ -4141,21 +4437,23 @@
   "lang": "ar",
   "latin": "ermitetiri",
   "passed": true,
+  "pinned": true,
   "score": 0.8,
   "seed": 11,
   "text": "إِرْمِيتِتِيرِي"
  },
  "f:r-ḏr=f": {
-  "file": "abc1da940e404e50459f9cd669ddb2cc.mp3",
-  "heard_ar": "إرجف",
+  "file": "a91f6fad7b78875e5de4466f6b2256a0.mp3",
+  "heard_ar": "أرجرف",
   "heard_en": "",
   "ipa": "ɛrdʒɛrɛf",
   "lang": "ar",
   "latin": "erdjeref",
   "passed": true,
-  "score": 0.8,
-  "seed": null,
-  "text": "إِرْجِرِفْ"
+  "pinned": true,
+  "score": 1.0,
+  "seed": 23,
+  "text": "إِرْجِرِفْ |model:eleven_v3"
  },
  "f:r=f": {
   "file": "14f20ed0fe7814bc3a9b3b551e8431e6.mp3",
@@ -4164,6 +4462,7 @@
   "ipa": "rɛf",
   "latin": "ref",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "رِفْ"
@@ -4176,6 +4475,7 @@
   "lang": "ar",
   "latin": "ri",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "رِي"
@@ -4187,6 +4487,7 @@
   "ipa": "rɛk",
   "latin": "rek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "رِكْ"
@@ -4199,21 +4500,25 @@
   "lang": "ar",
   "latin": "res",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "رِسْ"
  },
  "f:rdj": {
-  "file": "ba16cdddb1d112879926c8bbd86946a0.mp3",
-  "heard_ar": "Ready",
+  "file": "0dd409694ad91118ef53266ee0b7315f.mp3",
+  "framed": true,
+  "heard_ar": "ريدي",
   "heard_en": "",
+  "heard_framed": "كل رضي.",
   "ipa": "rɛdi",
   "lang": "ar",
   "latin": "redi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
-  "text": "رِدِي"
+  "text": "رِدِي |model:eleven_v3"
  },
  "f:rdj.kw": {
   "file": "7d4cb596cc2a55b649a52dcbf289a6e4.mp3",
@@ -4223,6 +4528,7 @@
   "lang": "ar",
   "latin": "rediku",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "رِدِيكُو"
@@ -4235,6 +4541,7 @@
   "lang": "ar",
   "latin": "redinef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "رِدِينِفْ"
@@ -4247,6 +4554,7 @@
   "lang": "ar",
   "latin": "redini",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "رِدِينِي"
@@ -4259,33 +4567,36 @@
   "lang": "ar",
   "latin": "rediti",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "رِدِيتِي"
  },
  "f:rdj.tw=j": {
-  "file": "6a96817578691eab1ecd542d54e763c6.mp3",
-  "heard_ar": " read it we",
+  "file": "040487c87261fe13eac8420620ad0884.mp3",
+  "heard_ar": "ReaditWe",
   "heard_en": "",
   "ipa": "rɛditwi",
   "lang": "ar",
   "latin": "reditwi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
-  "text": "رِدِيتْوِي"
+  "text": "رِدِيتْوِي |model:eleven_multilingual_v2"
  },
  "f:rdj=j": {
-  "file": "ad570334642244ce15b518263b0dd512.mp3",
-  "heard_ar": "Ready",
+  "file": "a089dc3e85521010c4cbd2b642b9f14b.mp3",
+  "heard_ar": "رديي.",
   "heard_en": "",
   "ipa": "rɛdiji",
   "lang": "ar",
   "latin": "rediyi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
-  "seed": null,
-  "text": "رِدِييِي"
+  "seed": 11,
+  "text": "رِدِي يِي |model:eleven_v3"
  },
  "f:rdjt": {
   "file": "7bd9dc0df6b758530d618a5ce907257f.mp3",
@@ -4295,6 +4606,7 @@
   "lang": "ar",
   "latin": "redit",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "رِدِيتْ"
@@ -4307,6 +4619,7 @@
   "lang": "ar",
   "latin": "redewiyi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "رِدِوِييِي"
@@ -4319,6 +4632,7 @@
   "lang": "ar",
   "latin": "remu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "رِمُو"
@@ -4343,6 +4657,7 @@
   "lang": "ar",
   "latin": "reni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "رِنِي"
@@ -4355,6 +4670,7 @@
   "lang": "ar",
   "latin": "renek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "رِنِكْ"
@@ -4367,6 +4683,7 @@
   "lang": "ar",
   "latin": "renepik",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "رِنِپِيكْ"
@@ -4378,6 +4695,7 @@
   "ipa": "rɛnɛpɛt ʃɛt mɛdʒu",
   "latin": "renepet shet medju",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "رِنِپِتْ شِتْ مِجُو"
@@ -4390,6 +4708,7 @@
   "lang": "ar",
   "latin": "reneput",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "رِنِپُوتْ"
@@ -4402,6 +4721,7 @@
   "lang": "ar",
   "latin": "requk",
   "passed": true,
+  "pinned": true,
   "score": 0.75,
   "seed": null,
   "text": "رِقُوكْ"
@@ -4414,6 +4734,7 @@
   "lang": "ar",
   "latin": "ru peru",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "رُو پِرُو"
@@ -4426,6 +4747,7 @@
   "lang": "ar",
   "latin": "reshewi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "رِشِوِي"
@@ -4438,6 +4760,7 @@
   "lang": "ar",
   "latin": "rekh nesut",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "رِخْ نِسُوتْ"
@@ -4452,6 +4775,7 @@
   "lang": "ar",
   "latin": "rekheku",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
   "text": "رِخِكُو"
@@ -4464,6 +4788,7 @@
   "lang": "ar",
   "latin": "rekhenek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "رِخِنِكْ"
@@ -4476,6 +4801,7 @@
   "lang": "ar",
   "latin": "rekhi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 23,
   "text": "رِخِي"
@@ -4490,6 +4816,7 @@
   "lang": "ar",
   "latin": "rekhek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "رِخِكْ"
@@ -4502,6 +4829,7 @@
   "lang": "ar",
   "latin": "rekhetenef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "رِخِتِنِفْ"
@@ -4514,6 +4842,7 @@
   "lang": "ar",
   "latin": "rekhu nesut",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "رِخُو نِسُوتْ"
@@ -4526,6 +4855,7 @@
   "lang": "ar",
   "latin": "seban",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِبَانْ"
@@ -4538,6 +4868,7 @@
   "lang": "ar",
   "latin": "sebak",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِبَاكْ"
@@ -4550,6 +4881,7 @@
   "lang": "ar",
   "latin": "sebau",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِبَاو"
@@ -4562,6 +4894,7 @@
   "lang": "ar",
   "latin": "sedu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِدُو"
@@ -4574,6 +4907,7 @@
   "lang": "ar",
   "latin": "sefekhu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِفِخُو"
@@ -4586,6 +4920,7 @@
   "lang": "ar",
   "latin": "sipetjen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِيپِچِنْ"
@@ -4598,6 +4933,7 @@
   "lang": "ar",
   "latin": "siani",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِيانِي"
@@ -4610,6 +4946,7 @@
   "lang": "ar",
   "latin": "seken",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِكِنْ"
@@ -4622,6 +4959,7 @@
   "lang": "ar",
   "latin": "semit",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِمِيتْ"
@@ -4634,6 +4972,7 @@
   "lang": "ar",
   "latin": "semenet",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِمِنِتْ"
@@ -4646,6 +4985,7 @@
   "lang": "ar",
   "latin": "semenetef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِمِنِتِفْ"
@@ -4658,6 +4998,7 @@
   "lang": "ar",
   "latin": "semenetek",
   "passed": true,
+  "pinned": true,
   "score": 0.8,
   "seed": null,
   "text": "سِمِنِتِكْ"
@@ -4672,6 +5013,7 @@
   "lang": "ar",
   "latin": "semenekheni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِمِنِخِنِي"
@@ -4684,6 +5026,7 @@
   "lang": "ar",
   "latin": "semeruf",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِمِرُوفْ"
@@ -4696,6 +5039,7 @@
   "lang": "ar",
   "latin": "semusen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِمُوسِنْ"
@@ -4708,6 +5052,7 @@
   "lang": "ar",
   "latin": "semai",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِمَاي"
@@ -4719,6 +5064,7 @@
   "ipa": "sɛni",
   "latin": "seni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِنِي"
@@ -4731,6 +5077,7 @@
   "lang": "ar",
   "latin": "senek",
   "passed": true,
+  "pinned": true,
   "score": 0.67,
   "seed": null,
   "text": "سِنِكْ"
@@ -4743,6 +5090,7 @@
   "lang": "ar",
   "latin": "senebeti",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِنِبِتِي"
@@ -4757,6 +5105,7 @@
   "lang": "ar",
   "latin": "senemeḥi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِنِمِحِي"
@@ -4769,6 +5118,7 @@
   "lang": "ar",
   "latin": "senenuf",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِنِنُوفْ"
@@ -4781,21 +5131,25 @@
   "lang": "ar",
   "latin": "senenewi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِنِنِوِي"
  },
  "f:sntr": {
-  "file": "f0a33c173d55abd23e974859ffdf3ed7.mp3",
-  "heard_ar": "Senator",
+  "file": "066947e81dc83a2583aade32ecc8d8c6.mp3",
+  "framed": true,
+  "heard_ar": "سنيتر",
   "heard_en": "",
+  "heard_framed": "قل سينتر",
   "ipa": "sɛnɛtɛr",
   "lang": "ar",
   "latin": "seneter",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
-  "seed": null,
-  "text": "سِنِتِرْ"
+  "seed": 11,
+  "text": "سِنِتِرْ |model:eleven_v3"
  },
  "f:snw": {
   "file": "942c1da42eb20fe3ae3f76751bc99a46.mp3",
@@ -4805,6 +5159,7 @@
   "lang": "ar",
   "latin": "senu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِنُو"
@@ -4817,6 +5172,7 @@
   "lang": "ar",
   "latin": "senewi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِنِوِي"
@@ -4829,6 +5185,7 @@
   "lang": "ar",
   "latin": "senuk",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِنُوكْ"
@@ -4841,6 +5198,7 @@
   "lang": "ar",
   "latin": "senewi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِنِوِي"
@@ -4853,6 +5211,7 @@
   "lang": "ar",
   "latin": "senut",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِنُوتْ"
@@ -4865,6 +5224,7 @@
   "lang": "ar",
   "latin": "sepef",
   "passed": true,
+  "pinned": true,
   "score": 0.67,
   "seed": null,
   "text": "سِپِفْ"
@@ -4877,6 +5237,7 @@
   "lang": "ar",
   "latin": "sepereni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِپِرِنِي"
@@ -4889,6 +5250,7 @@
   "lang": "ar",
   "latin": "seperenen",
   "passed": true,
+  "pinned": true,
   "score": 0.85,
   "seed": null,
   "text": "سِپِرِنِنْ"
@@ -4901,6 +5263,7 @@
   "lang": "ar",
   "latin": "seperet",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِپِرِتْ"
@@ -4913,6 +5276,7 @@
   "lang": "ar",
   "latin": "sepetifi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِپِتِيفِي"
@@ -4925,6 +5289,7 @@
   "lang": "ar",
   "latin": "sepuf",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِپُوفْ"
@@ -4937,21 +5302,23 @@
   "lang": "ar",
   "latin": "sepati",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِپَاتِي"
  },
  "f:sqdw št ḏwtj": {
-  "file": "e200324497297dffac6cf155ade9e0fc.mp3",
-  "heard_ar": "سقط شت غوتي",
+  "file": "4cef36d5312a010c9bcfaf099a053f35.mp3",
+  "heard_ar": "سقيد شت جوتي",
   "heard_en": "",
   "ipa": "sɛqɛdu ʃɛt dʒuti",
   "lang": "ar",
   "latin": "seqedu shet djuti",
-  "passed": false,
-  "score": 0.7,
+  "passed": true,
+  "pinned": true,
+  "score": 1.0,
   "seed": null,
-  "text": "سِقِدُو شِتْ جُوتِي"
+  "text": "سِقِدُو شِتْ جُوتِي |model:eleven_v3"
  },
  "f:sr.t.n=f": {
   "file": "07747de8a917ec0264ef45d9d61e8bd7.mp3",
@@ -4961,6 +5328,7 @@
   "lang": "ar",
   "latin": "seretenef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِرِتِنِفْ"
@@ -4973,6 +5341,7 @@
   "lang": "ar",
   "latin": "seresen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِرِسِنْ"
@@ -4985,6 +5354,7 @@
   "lang": "ar",
   "latin": "seru",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِرُو"
@@ -4997,6 +5367,7 @@
   "lang": "ar",
   "latin": "sesan",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِسَانْ"
@@ -5008,6 +5379,7 @@
   "ipa": "sɛtɛf",
   "latin": "setef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِتِفْ"
@@ -5020,6 +5392,7 @@
   "lang": "ar",
   "latin": "seteput",
   "passed": true,
+  "pinned": true,
   "score": 0.6,
   "seed": null,
   "text": "سِتِپُوتْ"
@@ -5032,6 +5405,7 @@
   "lang": "ar",
   "latin": "sewatisen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِوَاتِيسِنْ"
@@ -5044,6 +5418,7 @@
   "lang": "ar",
   "latin": "sewatu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِوَاتُو"
@@ -5056,6 +5431,7 @@
   "lang": "ar",
   "latin": "seshaf",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِشَافْ"
@@ -5068,6 +5444,7 @@
   "lang": "ar",
   "latin": "sedjedef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
   "text": "سِجِدِفْ"
@@ -5082,6 +5459,7 @@
   "lang": "ar",
   "latin": "sedjedi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِجِدِي"
@@ -5094,6 +5472,7 @@
   "lang": "ar",
   "latin": "sedjemen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِجِمِنْ"
@@ -5105,6 +5484,7 @@
   "ipa": "sɛdʒɛmɛnɛf",
   "latin": "sedjemenef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِجِمِنِفْ"
@@ -5117,6 +5497,7 @@
   "lang": "ar",
   "latin": "sedjemeni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِجِمِنِي"
@@ -5129,6 +5510,7 @@
   "lang": "ar",
   "latin": "sedjemenek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
   "text": "سِجِمِنِكْ"
@@ -5141,6 +5523,7 @@
   "lang": "ar",
   "latin": "sedjemenen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِجِمِنِنْ"
@@ -5153,6 +5536,7 @@
   "lang": "ar",
   "latin": "sedjemenes",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِجِمِنِسْ"
@@ -5165,6 +5549,7 @@
   "lang": "ar",
   "latin": "sedjemenesen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِجِمِنِسِنْ"
@@ -5177,6 +5562,7 @@
   "lang": "ar",
   "latin": "sedjemu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِجِمُو"
@@ -5188,6 +5574,7 @@
   "ipa": "sɛdʒɛmɛf",
   "latin": "sedjemef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِجِمِفْ"
@@ -5199,6 +5586,7 @@
   "ipa": "sɛdʒɛmi",
   "latin": "sedjemi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِجِمِي"
@@ -5211,6 +5599,7 @@
   "lang": "ar",
   "latin": "sedjemek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِجِمِكْ"
@@ -5223,6 +5612,7 @@
   "lang": "ar",
   "latin": "sedjemen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِجِمِنْ"
@@ -5235,6 +5625,7 @@
   "lang": "ar",
   "latin": "sedjemesen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِجِمِسِنْ"
@@ -5247,6 +5638,7 @@
   "lang": "ar",
   "latin": "sedjemetj",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِجِمِچْ"
@@ -5259,6 +5651,7 @@
   "lang": "ar",
   "latin": "sedjemetjen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
   "text": "سِجِمِچِنْ"
@@ -5273,6 +5666,7 @@
   "lang": "ar",
   "latin": "sedjemetisen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِجِمِتِيسِنْ"
@@ -5285,21 +5679,23 @@
   "lang": "ar",
   "latin": "sedjemu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِجِمُو"
  },
  "f:sḏmyw": {
-  "file": "27556aeb1a4669cd5523a6eadd41c559.mp3",
-  "heard_ar": "سجيميو",
+  "file": "8233f3b2524b6db077fb8758b23db9c5.mp3",
+  "heard_ar": "سيجيميو",
   "heard_en": "",
   "ipa": "sɛdʒɛmiu",
   "lang": "ar",
   "latin": "sedjemiu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
-  "text": "سِجِمِيو"
+  "text": "سِجِمِيو |model:eleven_v3"
  },
  "f:sḏr.kw": {
   "file": "e5b5ea8c480ee5136a633b76876d1792.mp3",
@@ -5309,6 +5705,7 @@
   "lang": "ar",
   "latin": "sedjereku",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 23,
   "text": "سِجِرِكُو"
@@ -5321,6 +5718,7 @@
   "lang": "ar",
   "latin": "seḥeqeri",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِحِقِرِي"
@@ -5333,6 +5731,7 @@
   "lang": "ar",
   "latin": "seḥetepu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِحِتِپُو"
@@ -5345,6 +5744,7 @@
   "lang": "ar",
   "latin": "sekhepereni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِخِپِرِنِي"
@@ -5357,6 +5757,7 @@
   "lang": "ar",
   "latin": "sekheref",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِخِرِفْ"
@@ -5369,6 +5770,7 @@
   "lang": "ar",
   "latin": "sekherek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِخِرِكْ"
@@ -5381,6 +5783,7 @@
   "lang": "ar",
   "latin": "sekheti",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِخِتِي"
@@ -5393,6 +5796,7 @@
   "lang": "ar",
   "latin": "sekhus",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِخُوسْ"
@@ -5405,6 +5809,7 @@
   "lang": "ar",
   "latin": "sekhut",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِخُوتْ"
@@ -5417,6 +5822,7 @@
   "lang": "ar",
   "latin": "sekhutef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِخُوتِفْ"
@@ -5429,6 +5835,7 @@
   "lang": "ar",
   "latin": "sekhaf",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِخَافْ"
@@ -5441,6 +5848,7 @@
   "lang": "ar",
   "latin": "sekhai",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِخَاي"
@@ -5453,6 +5861,7 @@
   "lang": "ar",
   "latin": "sekhasen",
   "passed": true,
+  "pinned": true,
   "score": 0.8,
   "seed": null,
   "text": "سِخَاسِنْ"
@@ -5477,6 +5886,7 @@
   "ipa": "sas",
   "latin": "sas",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سَاسْ"
@@ -5489,6 +5899,7 @@
   "lang": "ar",
   "latin": "saḥku",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سَاحْكُو"
@@ -5501,6 +5912,7 @@
   "lang": "ar",
   "latin": "saḥi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سَاحِي"
@@ -5513,6 +5925,7 @@
   "lang": "ar",
   "latin": "saḥen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سَاحِنْ"
@@ -5525,6 +5938,7 @@
   "lang": "ar",
   "latin": "saatu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
   "text": "سَااتُو"
@@ -5537,6 +5951,7 @@
   "lang": "ar",
   "latin": "saaf",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سَاافْ"
@@ -5549,6 +5964,7 @@
   "lang": "ar",
   "latin": "saʿmiu",
   "passed": true,
+  "pinned": true,
   "score": 0.75,
   "seed": 11,
   "text": "سَعْمِيو"
@@ -5561,6 +5977,7 @@
   "lang": "ar",
   "latin": "saʿenekhesen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سَعِنِخِسِنْ"
@@ -5573,6 +5990,7 @@
   "lang": "ar",
   "latin": "te kha",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "تِ خَا"
@@ -5585,6 +6003,7 @@
   "lang": "ar",
   "latin": "temetj",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "تِمِچْ"
@@ -5596,6 +6015,7 @@
   "ipa": "tɛpɛf",
   "latin": "tepef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "تِپِفْ"
@@ -5608,6 +6028,7 @@
   "lang": "ar",
   "latin": "tepiu ʿawi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "تِپِيو عَوِي"
@@ -5620,6 +6041,7 @@
   "lang": "ar",
   "latin": "tepu sheti",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "تِپُو شِتِي"
@@ -5632,6 +6054,7 @@
   "lang": "ar",
   "latin": "teref",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "تِرِفْ"
@@ -5643,6 +6066,7 @@
   "ipa": "tu",
   "latin": "tu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "تُو"
@@ -5655,6 +6079,7 @@
   "lang": "ar",
   "latin": "ta netjer",
   "passed": true,
+  "pinned": true,
   "score": 0.75,
   "seed": null,
   "text": "تَا نِچِرْ"
@@ -5667,6 +6092,7 @@
   "lang": "ar",
   "latin": "tan",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "تَانْ"
@@ -5679,6 +6105,7 @@
   "lang": "ar",
   "latin": "tain",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "تَاينْ"
@@ -5691,6 +6118,7 @@
   "lang": "ar",
   "latin": "wedebef",
   "passed": true,
+  "pinned": true,
   "score": 0.75,
   "seed": null,
   "text": "وِدِبِفْ"
@@ -5703,6 +6131,7 @@
   "lang": "ar",
   "latin": "wedefek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وِدِفِكْ"
@@ -5715,6 +6144,7 @@
   "lang": "ar",
   "latin": "weninesen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وِنِينِسِنْ"
@@ -5727,6 +6157,7 @@
   "lang": "ar",
   "latin": "weneku",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وِنِكُو"
@@ -5739,6 +6170,7 @@
   "lang": "ar",
   "latin": "weni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وِنِي"
@@ -5751,6 +6183,7 @@
   "lang": "ar",
   "latin": "wenek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وِنِكْ"
@@ -5763,6 +6196,7 @@
   "lang": "ar",
   "latin": "wenen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وِنِنْ"
@@ -5775,6 +6209,7 @@
   "lang": "ar",
   "latin": "weneneti",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وِنِنِتِي"
@@ -5787,6 +6222,7 @@
   "lang": "ar",
   "latin": "wenenef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وِنِنِفْ"
@@ -5799,6 +6235,7 @@
   "lang": "ar",
   "latin": "wenenetisen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وِنِنِتِيسِنْ"
@@ -5811,6 +6248,7 @@
   "lang": "ar",
   "latin": "weneniu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وِنِنِيو"
@@ -5823,6 +6261,7 @@
   "lang": "ar",
   "latin": "wenutes",
   "passed": true,
+  "pinned": true,
   "score": 0.75,
   "seed": null,
   "text": "وِنُوتِسْ"
@@ -5835,6 +6274,7 @@
   "lang": "ar",
   "latin": "wepenef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وِپِنِفْ"
@@ -5847,6 +6287,7 @@
   "lang": "ar",
   "latin": "wepetesen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وِپِتِسِنْ"
@@ -5859,6 +6300,7 @@
   "lang": "ar",
   "latin": "wereshen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وِرِشِنْ"
@@ -5871,6 +6313,7 @@
   "lang": "ar",
   "latin": "weseru djuti",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وِسِرُو جُوتِي"
@@ -5883,6 +6326,7 @@
   "lang": "ar",
   "latin": "weshebeni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وِشِبِنِي"
@@ -5895,6 +6339,7 @@
   "lang": "ar",
   "latin": "weshebek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وِشِبِكْ"
@@ -5907,6 +6352,7 @@
   "lang": "ar",
   "latin": "weshedetuk",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وِشِدِتُوكْ"
@@ -5919,6 +6365,7 @@
   "lang": "ar",
   "latin": "wesheneni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وِشِنِنِي"
@@ -5931,6 +6378,7 @@
   "lang": "ar",
   "latin": "wedjen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وِجِنْ"
@@ -5943,6 +6391,7 @@
   "lang": "ar",
   "latin": "wedji",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وِجِي"
@@ -5955,6 +6404,7 @@
   "lang": "ar",
   "latin": "wedjebu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وِجِبُو"
@@ -5967,6 +6417,7 @@
   "lang": "ar",
   "latin": "wedjet",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وِجِتْ"
@@ -5979,6 +6430,7 @@
   "lang": "ar",
   "latin": "wedjaku",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وِجَاكُو"
@@ -5991,6 +6443,7 @@
   "lang": "ar",
   "latin": "weḥemu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وَحَمُو"
@@ -6003,6 +6456,7 @@
   "lang": "ar",
   "latin": "weḥemit",
   "passed": true,
+  "pinned": true,
   "score": 0.8,
   "seed": null,
   "text": "وَحَمِيتْ"
@@ -6014,6 +6468,7 @@
   "ipa": "wa",
   "latin": "wa",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وَا"
@@ -6026,6 +6481,7 @@
   "lang": "ar",
   "latin": "waḥef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وَاحِفْ"
@@ -6038,6 +6494,7 @@
   "lang": "ar",
   "latin": "waʿku",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وَعْكُو"
@@ -6050,6 +6507,7 @@
   "lang": "ar",
   "latin": "waʿesen",
   "passed": true,
+  "pinned": true,
   "score": 0.8,
   "seed": null,
   "text": "وَعِسِنْ"
@@ -6062,6 +6520,7 @@
   "lang": "ar",
   "latin": "waʿebeku",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وَعِبِكُو"
@@ -6074,6 +6533,7 @@
   "lang": "ar",
   "latin": "waʿebet",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "وَعِبِتْ"
@@ -6086,20 +6546,23 @@
   "lang": "ar",
   "latin": "waʿet",
   "passed": true,
+  "pinned": true,
   "score": 0.75,
   "seed": null,
   "text": "وَعِتْ"
  },
  "f:z=j": {
-  "file": "e84ea84e01f31f8fc7894307430c5d0f.mp3",
-  "heard_ar": "Say",
+  "file": "1c073fc091ed21629fb088928a8582e4.mp3",
+  "heard_ar": "سي.",
   "heard_en": "",
   "ipa": "si",
+  "lang": "ar",
   "latin": "si",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
-  "text": "سِي"
+  "text": "سِي |model:eleven_v3"
  },
  "f:zbw": {
   "file": "be94244ae4492697c1a4fc8eab1f0381.mp3",
@@ -6109,21 +6572,23 @@
   "lang": "ar",
   "latin": "sebu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِبُو"
  },
  "f:zbṯ.n=f": {
-  "file": "a7308a7e6658305e53213236515b9700.mp3",
-  "heard_ar": "سفشف",
+  "file": "3dc7eb62cc3a0395c2f52c1a5b7ff5d7.mp3",
+  "heard_ar": "سيبتشنيف",
   "heard_en": "",
   "ipa": "sɛbɛtʃɛnɛf",
   "lang": "ar",
   "latin": "sebetjenef",
   "passed": true,
-  "score": 0.6,
+  "pinned": true,
+  "score": 1.0,
   "seed": null,
-  "text": "سِبِچِنِفْ"
+  "text": "سِبِچِنِفْ |model:eleven_v3"
  },
  "f:zfṯ=f": {
   "file": "50dec6b69803a878998550f44cf064c2.mp3",
@@ -6133,6 +6598,7 @@
   "lang": "ar",
   "latin": "sefetjef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِفِچِفْ"
@@ -6145,6 +6611,7 @@
   "lang": "ar",
   "latin": "sefetji",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِفِچِي"
@@ -6157,6 +6624,7 @@
   "lang": "ar",
   "latin": "semani",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِمَانِي"
@@ -6168,6 +6636,7 @@
   "ipa": "sɛn",
   "latin": "sen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِنْ"
@@ -6180,6 +6649,7 @@
   "lang": "ar",
   "latin": "senenen",
   "passed": true,
+  "pinned": true,
   "score": 0.75,
   "seed": null,
   "text": "سِنِنِنْ"
@@ -6192,6 +6662,7 @@
   "lang": "ar",
   "latin": "senefesen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِنِفِسِنْ"
@@ -6204,6 +6675,7 @@
   "lang": "ar",
   "latin": "senetif",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِنِتِيفْ"
@@ -6215,6 +6687,7 @@
   "ipa": "sɛp",
   "latin": "sep",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِپْ"
@@ -6227,21 +6700,23 @@
   "lang": "ar",
   "latin": "sepef",
   "passed": true,
+  "pinned": true,
   "score": 0.67,
   "seed": null,
   "text": "سِپِفْ"
  },
  "f:zt-ḥmwt ḏwtj": {
-  "file": "33353614abbbf4da7f992867575632b1.mp3",
-  "heard_ar": "ست حموت جوتي",
+  "file": "07b10a465bf1c60d26cd7a7ab63db0c5.mp3",
+  "heard_ar": "سيد حمود جوتي",
   "heard_en": "",
   "ipa": "sɛt ħɛmut dʒuti",
   "lang": "ar",
   "latin": "set ḥemut djuti",
-  "passed": true,
-  "score": 1.0,
-  "seed": 23,
-  "text": "سِتْ حِمُوتْ جُوتِي"
+  "passed": false,
+  "pinned": true,
+  "score": 0.22,
+  "seed": 11,
+  "text": "سِتْ حَمُوتْ جُوتِي |model:eleven_v3"
  },
  "f:zšw": {
   "file": "2cf7b12e13562c83fcc2da5154173c58.mp3",
@@ -6251,6 +6726,7 @@
   "lang": "ar",
   "latin": "seshu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
   "text": "سِشُو"
@@ -6263,6 +6739,7 @@
   "lang": "ar",
   "latin": "sekheru",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سِخِرُو"
@@ -6275,6 +6752,7 @@
   "lang": "ar",
   "latin": "saf",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سَافْ"
@@ -6287,6 +6765,7 @@
   "lang": "ar",
   "latin": "sak",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "سَاكْ"
@@ -6299,6 +6778,7 @@
   "lang": "ar",
   "latin": "shek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "شِكْ"
@@ -6311,6 +6791,7 @@
   "lang": "ar",
   "latin": "shedeti",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "شِدِتِي"
@@ -6322,6 +6803,7 @@
   "ipa": "ʃɛm",
   "latin": "shem",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "شِمْ"
@@ -6334,6 +6816,7 @@
   "lang": "ar",
   "latin": "shemeku",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "شِمِكُو"
@@ -6346,20 +6829,23 @@
   "lang": "ar",
   "latin": "shemek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "شِمِكْ"
  },
  "f:šms": {
-  "file": "cd6b4cb534a34d1e28526120ab6c3f3b.mp3",
+  "file": "c37eb9fa8f354aba2a2d6ef773a14562.mp3",
   "heard_ar": "شمس",
   "heard_en": "",
   "ipa": "ʃɛmɛs",
+  "lang": "ar",
   "latin": "shemes",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
-  "text": "شِمِسْ"
+  "text": "شِمِسْ |model:eleven_v3"
  },
  "f:šmw": {
   "file": "5eabb78034ddc721c792ef6ec4e57612.mp3",
@@ -6369,6 +6855,7 @@
   "lang": "ar",
   "latin": "shemu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "شِمُو"
@@ -6396,6 +6883,7 @@
   "lang": "ar",
   "latin": "shenaʿi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "شِنَعِي"
@@ -6408,6 +6896,7 @@
   "lang": "ar",
   "latin": "shepeses",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "شِپِسِسْ"
@@ -6420,6 +6909,7 @@
   "lang": "ar",
   "latin": "shepesesesen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "شِپِسِسِسِنْ"
@@ -6432,6 +6922,7 @@
   "lang": "ar",
   "latin": "shepeset",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "شِپِسِتْ"
@@ -6444,6 +6935,7 @@
   "lang": "ar",
   "latin": "sher",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "شِرْ"
@@ -6455,6 +6947,7 @@
   "ipa": "ʃu",
   "latin": "shu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "شُو"
@@ -6467,6 +6960,7 @@
   "lang": "ar",
   "latin": "shubtiu",
   "passed": true,
+  "pinned": true,
   "score": 0.75,
   "seed": 11,
   "text": "شُوبْتِيو"
@@ -6479,6 +6973,7 @@
   "lang": "ar",
   "latin": "djebau",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جِبَاو"
@@ -6491,6 +6986,7 @@
   "lang": "ar",
   "latin": "djebaʿuf",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جِبَعُوفْ"
@@ -6503,6 +6999,7 @@
   "lang": "ar",
   "latin": "djebaʿuk",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جِبَعُوكْ"
@@ -6528,6 +7025,7 @@
   "lang": "ar",
   "latin": "djedinef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جِدِينِفْ"
@@ -6540,6 +7038,7 @@
   "lang": "ar",
   "latin": "djeden",
   "passed": true,
+  "pinned": true,
   "score": 0.75,
   "seed": null,
   "text": "جِدِنْ"
@@ -6551,6 +7050,7 @@
   "ipa": "dʒɛdɛnɛf",
   "latin": "djedenef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جِدِنِفْ"
@@ -6563,6 +7063,7 @@
   "lang": "ar",
   "latin": "djedeni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جِدِنِي"
@@ -6575,6 +7076,7 @@
   "lang": "ar",
   "latin": "djedenek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جِدِنِكْ"
@@ -6587,6 +7089,7 @@
   "lang": "ar",
   "latin": "djedenes",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جِدِنِسْ"
@@ -6599,6 +7102,7 @@
   "lang": "ar",
   "latin": "djedenesen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جِدِنِسِنْ"
@@ -6611,6 +7115,7 @@
   "lang": "ar",
   "latin": "djedet",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جِدِتْ"
@@ -6622,6 +7127,7 @@
   "ipa": "dʒɛdɛtu",
   "latin": "djedetu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جِدِتُو"
@@ -6634,6 +7140,7 @@
   "lang": "ar",
   "latin": "djedef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جِدِفْ"
@@ -6646,6 +7153,7 @@
   "lang": "ar",
   "latin": "djedi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جِدِي"
@@ -6658,6 +7166,7 @@
   "lang": "ar",
   "latin": "djedek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جِدِكْ"
@@ -6670,6 +7179,7 @@
   "lang": "ar",
   "latin": "djedesen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جِدِسِنْ"
@@ -6682,6 +7192,7 @@
   "lang": "ar",
   "latin": "djedetjen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جِدِچِنْ"
@@ -6694,6 +7205,7 @@
   "lang": "ar",
   "latin": "djededi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جِدِدِي"
@@ -6706,6 +7218,7 @@
   "lang": "ar",
   "latin": "djededet",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جِدِدِتْ"
@@ -6718,6 +7231,7 @@
   "lang": "ar",
   "latin": "djedet",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جِدِتْ"
@@ -6730,6 +7244,7 @@
   "lang": "ar",
   "latin": "djedetenef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جِدِتِنِفْ"
@@ -6741,6 +7256,7 @@
   "ipa": "dʒɛdu",
   "latin": "djedu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جِدُو"
@@ -6753,6 +7269,7 @@
   "lang": "ar",
   "latin": "djerinef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جِرِينِفْ"
@@ -6765,6 +7282,7 @@
   "lang": "ar",
   "latin": "djesi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جِسِي"
@@ -6777,6 +7295,7 @@
   "lang": "ar",
   "latin": "djeti",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جِتِي"
@@ -6791,6 +7310,7 @@
   "lang": "ar",
   "latin": "djewiu waʿ",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جِوِيو وَعْ"
@@ -6803,23 +7323,25 @@
   "lang": "ar",
   "latin": "djusi",
   "passed": true,
+  "pinned": true,
   "score": 0.67,
   "seed": null,
   "text": "جُوسِي"
  },
  "f:ḏwtjw": {
-  "file": "5a7766c8c7d3f4f9994445d1b771d31b.mp3",
+  "file": "36fafaee3fb12b0184ef186a35ddb81d.mp3",
   "framed": true,
-  "heard_ar": "Gutio",
+  "heard_ar": "جوتيو",
   "heard_en": "",
-  "heard_framed": "قل جوتيو",
+  "heard_framed": "هول جوثيو",
   "ipa": "dʒutiu",
   "lang": "ar",
   "latin": "djutiu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
-  "seed": 11,
-  "text": "جُوتِيو"
+  "seed": null,
+  "text": "جُوتِيو |model:eleven_v3"
  },
  "f:ḏḏ": {
   "file": "8698a692e26e090f979e661e63a38f0c.mp3",
@@ -6829,6 +7351,7 @@
   "lang": "ar",
   "latin": "djedj",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جِجْ"
@@ -6841,6 +7364,7 @@
   "lang": "ar",
   "latin": "djani",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جَانِي"
@@ -6853,6 +7377,7 @@
   "lang": "ar",
   "latin": "djaʿmu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جَعْمُو"
@@ -6865,6 +7390,7 @@
   "lang": "ar",
   "latin": "djaʿri",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "جَعْرِي"
@@ -6877,6 +7403,7 @@
   "lang": "ar",
   "latin": "ḥebeseni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حِبِسِنِي"
@@ -6889,6 +7416,7 @@
   "lang": "ar",
   "latin": "ḥebesusen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حَبِسُوسِنْ"
@@ -6901,6 +7429,7 @@
   "lang": "ar",
   "latin": "ḥebu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حَبُو"
@@ -6913,6 +7442,7 @@
   "lang": "ar",
   "latin": "ḥebuf",
   "passed": true,
+  "pinned": true,
   "score": 0.75,
   "seed": null,
   "text": "حِبُوفْ"
@@ -6925,6 +7455,7 @@
   "lang": "ar",
   "latin": "ḥefau sefekhu diu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حِفَاو سِفِخُو دِيو"
@@ -6938,6 +7469,7 @@
   "ipa": "ħɛm",
   "latin": "ḥem",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حِمْ"
@@ -6950,20 +7482,23 @@
   "lang": "ar",
   "latin": "ḥemek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 23,
   "text": "حِمِكْ"
  },
  "f:ḥmt=f": {
-  "file": "480ecd4b4aa7eb7d629bab262b6ccb9a.mp3",
-  "heard_ar": "حمدف",
+  "file": "8052692344045624d4ecffa41fd71e78.mp3",
+  "heard_ar": "حمديف",
   "heard_en": "",
   "ipa": "ħɛmɛtɛf",
+  "lang": "ar",
   "latin": "ḥemetef",
   "passed": true,
+  "pinned": true,
   "score": 0.8,
   "seed": null,
-  "text": "حَمِتِفْ"
+  "text": "حَمِتِفْ |model:eleven_multilingual_v2"
  },
  "f:ḥmt=k": {
   "file": "ecec790fbacbd3a71e265b1adda62dcb.mp3",
@@ -6973,21 +7508,23 @@
   "lang": "ar",
   "latin": "ḥemetek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حَمِتِكْ"
  },
  "f:ḥmw": {
-  "file": "da2b2e111e2eb34e68230f3fcbeb6152.mp3",
-  "heard_ar": "حمو",
+  "file": "fda35c0de2ef02441422104a2934eefe.mp3",
+  "heard_ar": "همم",
   "heard_en": "",
   "ipa": "ħɛmu",
   "lang": "ar",
   "latin": "ḥemu",
-  "passed": true,
-  "score": 1.0,
+  "passed": false,
+  "pinned": true,
+  "score": 0.33,
   "seed": null,
-  "text": "حَمُو"
+  "text": "حِمُو"
  },
  "f:ḥmwt": {
   "file": "0530ab1ff554664007d39f27d4728e9b.mp3",
@@ -6997,23 +7534,25 @@
   "lang": "ar",
   "latin": "ḥemut",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حِمُوتْ"
  },
  "f:ḥnskt=s": {
-  "file": "8394ac971b62fb80f312947cb7430ce8.mp3",
+  "file": "2085a2fd0f0e76229cbfd963df888d25.mp3",
   "framed": true,
-  "heard_ar": "Heniskits",
+  "heard_ar": "حيني سيكيتس",
   "heard_en": "",
-  "heard_framed": "قل حنسكتس",
+  "heard_framed": "قل حين سكتس",
   "ipa": "ħɛnɛsɛkɛtɛs",
   "lang": "ar",
   "latin": "ḥeneseketes",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
-  "seed": null,
-  "text": "حِنِسِكِتِسْ"
+  "seed": 11,
+  "text": "حِنِسِكِتِسْ |model:eleven_v3"
  },
  "f:ḥnskywt": {
   "file": "e4dc50842393785781082cc6ca357a2a.mp3",
@@ -7025,6 +7564,7 @@
   "lang": "ar",
   "latin": "ḥenesekiut",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حِنِسِكِيوتْ"
@@ -7037,6 +7577,7 @@
   "lang": "ar",
   "latin": "ḥenewi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حَنِوِي"
@@ -7049,6 +7590,7 @@
   "lang": "ar",
   "latin": "ḥenutef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حِنُوتِفْ"
@@ -7061,6 +7603,7 @@
   "lang": "ar",
   "latin": "ḥenaʿek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حِنَعِكْ"
@@ -7073,20 +7616,22 @@
   "lang": "ar",
   "latin": "ḥenaʿesen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حِنَعِسِنْ"
  },
  "f:ḥr": {
-  "file": "d7565fb5b9b20925c2d05b30d0d2dea2.mp3",
-  "heard_ar": "حر",
+  "file": "7d539749d6b3034805c6a79c5b6877fb.mp3",
+  "heard_ar": "هر",
   "heard_en": "",
   "ipa": "ħɛr",
   "latin": "ḥer",
-  "passed": true,
-  "score": 1.0,
+  "passed": false,
+  "pinned": true,
+  "score": 0.33,
   "seed": null,
-  "text": "حَرْ"
+  "text": "حِرْ"
  },
  "f:ḥr nb": {
   "file": "116bc6f944e6342b3c54b49fcbec8273.mp3",
@@ -7096,6 +7641,7 @@
   "lang": "ar",
   "latin": "ḥer neb",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حِرْ نِبْ"
@@ -7108,6 +7654,7 @@
   "lang": "ar",
   "latin": "ḥer nebu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حِرْ نِبُو"
@@ -7119,6 +7666,7 @@
   "ipa": "ħɛrɛf",
   "latin": "ḥeref",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حَرِفْ"
@@ -7133,6 +7681,7 @@
   "lang": "ar",
   "latin": "ḥeri",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حِرِي"
@@ -7145,21 +7694,23 @@
   "lang": "ar",
   "latin": "ḥerek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حِرِكْ"
  },
  "f:ḥrj-tp=f": {
-  "file": "91a9f3f681aea972b0cd3643f17c382d.mp3",
-  "heard_ar": "حري، تيف",
-  "heard_en": "Harry Tippett",
+  "file": "3d3f508f0a76cf345fa84c9c6d11a099.mp3",
+  "heard_ar": "حريتيف",
+  "heard_en": "Hari Tipif",
   "ipa": "ħɛri tɛpɛf",
   "lang": "ar",
   "latin": "ḥeri tepef",
   "passed": true,
+  "pinned": true,
   "score": 0.83,
   "seed": null,
-  "text": "حِرِي تِپِفْ"
+  "text": "حَرِي تِپِفْ |model:eleven_v3"
  },
  "f:ḥrw": {
   "file": "81fc441e36604a326b34de1ff1b928f6.mp3",
@@ -7168,23 +7719,25 @@
   "ipa": "ħɛru",
   "latin": "ḥeru",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 23,
   "text": "حَرُو"
  },
  "f:ḥt.n=s": {
-  "file": "a54b6e76f1e976cf7dd2d4d699c3b3bf.mp3",
+  "file": "29ce2f69e61a12a110baea2b997ad1e7.mp3",
   "framed": true,
-  "heard_ar": "هتنس",
+  "heard_ar": "hittiness",
   "heard_en": "",
-  "heard_framed": "قل حَتْنِس",
+  "heard_framed": "قل هتنس",
   "ipa": "ħɛtɛnɛs",
   "lang": "ar",
   "latin": "ḥetenes",
-  "passed": true,
-  "score": 1.0,
+  "passed": false,
+  "pinned": true,
+  "score": 0.6,
   "seed": null,
-  "text": "حَتِنِسْ"
+  "text": "حِتِنِسْ"
  },
  "f:ḥtpwt": {
   "file": "978c0ad4f1861447e09cd3300135ec8b.mp3",
@@ -7194,6 +7747,7 @@
   "lang": "ar",
   "latin": "ḥeteput",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
   "text": "حَتِپُوتْ"
@@ -7205,6 +7759,7 @@
   "ipa": "ħu",
   "latin": "ḥu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حُو"
@@ -7217,6 +7772,7 @@
   "lang": "ar",
   "latin": "ḥuti",
   "passed": true,
+  "pinned": true,
   "score": 0.67,
   "seed": null,
   "text": "حُوتِي"
@@ -7229,6 +7785,7 @@
   "lang": "ar",
   "latin": "ḥewia",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حِوِيآ"
@@ -7241,6 +7798,7 @@
   "lang": "ar",
   "latin": "ḥut",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حُوتْ"
@@ -7253,6 +7811,7 @@
   "lang": "ar",
   "latin": "ḥesut",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حِسُوتْ"
@@ -7265,6 +7824,7 @@
   "lang": "ar",
   "latin": "ḥesuu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حَسُوو"
@@ -7277,6 +7837,7 @@
   "lang": "ar",
   "latin": "ḥeseset",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حِسِسِتْ"
@@ -7291,6 +7852,7 @@
   "lang": "ar",
   "latin": "ḥedjenes",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حَجِنِسْ"
@@ -7303,6 +7865,7 @@
   "lang": "ar",
   "latin": "ḥami",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حَامِي"
@@ -7315,6 +7878,7 @@
   "lang": "ar",
   "latin": "ḥatef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حَاتِفْ"
@@ -7327,6 +7891,7 @@
   "lang": "ar",
   "latin": "ḥatiʿai",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حَاتِيعَي"
@@ -7339,6 +7904,7 @@
   "lang": "ar",
   "latin": "ḥatiyi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حَاتِييِي"
@@ -7351,6 +7917,7 @@
   "lang": "ar",
   "latin": "ḥaʿuf",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حَعُوفْ"
@@ -7363,6 +7930,7 @@
   "lang": "ar",
   "latin": "ḥaʿuk",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "حَعُوكْ"
@@ -7375,6 +7943,7 @@
   "lang": "ar",
   "latin": "ḥaʿusen",
   "passed": true,
+  "pinned": true,
   "score": 0.83,
   "seed": null,
   "text": "حَعُوسِنْ"
@@ -7387,6 +7956,7 @@
   "lang": "ar",
   "latin": "khebesutef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "خِبِسُوتِفْ"
@@ -7399,6 +7969,7 @@
   "lang": "ar",
   "latin": "khefet ḥer",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "خِفِتْ حِرْ"
@@ -7411,6 +7982,7 @@
   "lang": "ar",
   "latin": "khefaautef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "خِفَااوتِفْ"
@@ -7423,6 +7995,7 @@
   "lang": "ar",
   "latin": "khemeni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "خِمِنِي"
@@ -7435,6 +8008,7 @@
   "lang": "ar",
   "latin": "khemaʿut",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "خِمَعُوتْ"
@@ -7447,6 +8021,7 @@
   "lang": "ar",
   "latin": "kheperen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "خِپِرِنْ"
@@ -7459,6 +8034,7 @@
   "lang": "ar",
   "latin": "kheperetef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
   "text": "خِپِرِتِفْ"
@@ -7471,6 +8047,7 @@
   "lang": "ar",
   "latin": "khepereti",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "خِپِرِتِي"
@@ -7483,6 +8060,7 @@
   "lang": "ar",
   "latin": "kheperu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "خِپِرُو"
@@ -7495,6 +8073,7 @@
   "lang": "ar",
   "latin": "kheperet",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "خِپِرِتْ"
@@ -7507,6 +8086,7 @@
   "lang": "ar",
   "latin": "kheperu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "خِپِرُو"
@@ -7519,6 +8099,7 @@
   "lang": "ar",
   "latin": "kheperewi",
   "passed": true,
+  "pinned": true,
   "score": 0.65,
   "seed": null,
   "text": "خِپِرِوِي"
@@ -7531,21 +8112,23 @@
   "lang": "ar",
   "latin": "kherek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "خِرِكْ"
  },
  "f:ḫsf=j": {
-  "file": "f01250143b0569e1099a4cd656374c03.mp3",
+  "file": "e5ed7cbca576ed1ea70d616ba602205b.mp3",
   "heard_ar": "خسفي",
   "heard_en": "",
   "ipa": "χɛsɛfi",
   "lang": "ar",
   "latin": "khesefi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
-  "text": "خِسِفِي"
+  "text": "خِسِفِي |model:eleven_v3"
  },
  "f:ḫtw": {
   "file": "23be7f157eace6bed448e8a538513232.mp3",
@@ -7555,6 +8138,7 @@
   "lang": "ar",
   "latin": "khetu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "خِتُو"
@@ -7569,6 +8153,7 @@
   "lang": "ar",
   "latin": "khewi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "خِوِي"
@@ -7581,6 +8166,7 @@
   "lang": "ar",
   "latin": "tjenek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "چِنِكْ"
@@ -7593,6 +8179,7 @@
   "lang": "ar",
   "latin": "tjenu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "چِنُو"
@@ -7605,6 +8192,7 @@
   "lang": "ar",
   "latin": "tjeseset",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "چِسِسِتْ"
@@ -7617,6 +8205,7 @@
   "lang": "ar",
   "latin": "tjeseni",
   "passed": true,
+  "pinned": true,
   "score": 0.67,
   "seed": null,
   "text": "چِسِنِي"
@@ -7629,6 +8218,7 @@
   "lang": "ar",
   "latin": "tjesemu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "چِسِمُو"
@@ -7641,6 +8231,7 @@
   "lang": "ar",
   "latin": "tjesusen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "چِسُوسِنْ"
@@ -7653,6 +8244,7 @@
   "lang": "ar",
   "latin": "kheneneten",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 23,
   "text": "خِنِنِتِنْ"
@@ -7665,6 +8257,7 @@
   "lang": "ar",
   "latin": "khenemu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 23,
   "text": "خِنِمُو"
@@ -7677,6 +8270,7 @@
   "lang": "ar",
   "latin": "khenenesen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "خِنِنِسِنْ"
@@ -7688,6 +8282,7 @@
   "ipa": "çɛnɛt",
   "latin": "khenet",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "خِنِتْ"
@@ -7700,6 +8295,7 @@
   "lang": "ar",
   "latin": "kheneti",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "خِنِتِي"
@@ -7714,6 +8310,7 @@
   "lang": "ar",
   "latin": "kheres",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "خِرِسْ"
@@ -7726,6 +8323,7 @@
   "lang": "ar",
   "latin": "kheredu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
   "text": "خِرِدُو"
@@ -7738,6 +8336,7 @@
   "lang": "ar",
   "latin": "khereduf",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "خِرِدُوفْ"
@@ -7750,6 +8349,7 @@
   "lang": "ar",
   "latin": "khereduk",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "خِرِدُوكْ"
@@ -7762,6 +8362,7 @@
   "lang": "ar",
   "latin": "kheredusen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "خِرِدُوسِنْ"
@@ -7774,6 +8375,7 @@
   "lang": "ar",
   "latin": "kheretef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "خِرِتِفْ"
@@ -7786,6 +8388,7 @@
   "lang": "ar",
   "latin": "khereti",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "خِرِتِي"
@@ -7798,21 +8401,23 @@
   "lang": "ar",
   "latin": "kheti",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "خِتِي"
  },
  "f:ẖꜣwt=sn": {
-  "file": "c9c673bda29f6d99ab2c25be99664ccc.mp3",
-  "heard_ar": "خاوظن",
+  "file": "3baf9b361edbb7548e982a518dd9bbfb.mp3",
+  "heard_ar": "خاوتسن",
   "heard_en": "",
   "ipa": "çautɛsɛn",
   "lang": "ar",
   "latin": "khautesen",
   "passed": true,
-  "score": 0.6,
+  "pinned": true,
+  "score": 1.0,
   "seed": null,
-  "text": "خَاوتِسِنْ"
+  "text": "خَاوتِسِنْ |model:eleven_v3"
  },
  "f:ꜣbd fdw": {
   "file": "b991cfcf2ef96824be12d5bb7697d831.mp3",
@@ -7822,6 +8427,7 @@
   "lang": "ar",
   "latin": "abed fedu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "آبِدْ فِدُو"
@@ -7834,6 +8440,7 @@
   "lang": "ar",
   "latin": "abed senewi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "آبِدْ سِنِوِي"
@@ -7846,6 +8453,7 @@
   "lang": "ar",
   "latin": "amenesen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "آمِنِسِنْ"
@@ -7858,6 +8466,7 @@
   "lang": "ar",
   "latin": "apdu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "آپْدُو"
@@ -7870,6 +8479,7 @@
   "lang": "ar",
   "latin": "asu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "آسُو"
@@ -7882,6 +8492,7 @@
   "lang": "ar",
   "latin": "at",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "آتْ"
@@ -7894,6 +8505,7 @@
   "lang": "ar",
   "latin": "aus",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "آوسْ"
@@ -7906,6 +8518,7 @@
   "lang": "ar",
   "latin": "akhet",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "آخِتْ"
@@ -7918,21 +8531,23 @@
   "lang": "ar",
   "latin": "akhu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "آخُو"
  },
  "f:ꜣṯp.n=j": {
-  "file": "1c9b4efe1fc7fcd003ad95eb2a1a2495.mp3",
-  "heard_ar": "آرتش پنی",
-  "heard_en": "Archpenny",
+  "file": "e9c24c910a644eeee2a3e576015724fd.mp3",
+  "heard_ar": "أتشبني",
+  "heard_en": "A chip penny",
   "ipa": "ʔatʃɛpɛni",
   "lang": "ar",
   "latin": "atjepeni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
-  "seed": null,
-  "text": "آچِپِنِي"
+  "seed": 23,
+  "text": "آچِپِنِي |model:eleven_v3"
  },
  "f:ꜥ=f": {
   "file": "93d2aed8158da1d0384175894694478f.mp3",
@@ -7942,6 +8557,7 @@
   "lang": "ar",
   "latin": "ʿaf",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "عَفْ"
@@ -7953,6 +8569,7 @@
   "ipa": "ʕak",
   "latin": "ʿak",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "عَكْ"
@@ -7965,6 +8582,7 @@
   "lang": "ar",
   "latin": "ʿabwi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "عَبْوِي"
@@ -7977,6 +8595,7 @@
   "lang": "ar",
   "latin": "ʿam mut",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "عَمْ مُوتْ"
@@ -7989,32 +8608,36 @@
   "lang": "ar",
   "latin": "ʿanef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "عَنِفْ"
  },
  "f:ꜥnḫ wḏꜣ snb": {
-  "file": "56ae7560aebadb6d957ea149b3ef0e81.mp3",
-  "heard_ar": "عنخ وجا سنب",
+  "file": "3b507f8bf92711789e24fbf02cc0b36d.mp3",
+  "heard_ar": "عن خوجة سِنب",
   "heard_en": "",
   "ipa": "ʕanχ wɛdʒa sɛnɛb",
+  "lang": "ar",
   "latin": "ʿankh wedja seneb",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
-  "text": "عَنْخْ وِجَا سِنِبْ"
+  "text": "عَنْخْ وِجَا سِنِبْ |model:eleven_multilingual_v2"
  },
  "f:ꜥnḫ=f": {
-  "file": "6f7737e66235c737e175c3878efdbbd3.mp3",
-  "heard_ar": "عنخف",
+  "file": "2ce10ec2a0ab724cda90455c1af295e6.mp3",
+  "heard_ar": "عني خف",
   "heard_en": "",
   "ipa": "ʕanɛχɛf",
   "lang": "ar",
   "latin": "ʿanekhef",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
-  "text": "عَنِخِفْ"
+  "text": "عَنِخِفْ |model:eleven_multilingual_v2"
  },
  "f:ꜥnḫ=j": {
   "file": "b998f3d2d0debba1907c1a7a3b6daae5.mp3",
@@ -8024,33 +8647,36 @@
   "lang": "ar",
   "latin": "ʿankhi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "عَنْخِي"
  },
  "f:ꜥnḫ=k": {
-  "file": "514e5980a7ca655a48fd1400a128791b.mp3",
-  "heard_ar": "عنخك",
+  "file": "438b2e97ef2d41df3997efd15e4daff0.mp3",
+  "heard_ar": "عن أخيك",
   "heard_en": "",
   "ipa": "ʕanɛχɛk",
   "lang": "ar",
   "latin": "ʿanekhek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
-  "seed": null,
-  "text": "عَنِخِكْ"
+  "seed": 23,
+  "text": "عَنِخِكْ |model:eleven_v3"
  },
  "f:ꜥnḫt": {
-  "file": "80e7c1dfd644f0971fa118105b65f911.mp3",
-  "heard_ar": "عنيخت",
+  "file": "ebb73f324e26a63e0bcef0a6ffa99b27.mp3",
+  "heard_ar": "أن يخط.",
   "heard_en": "",
   "ipa": "ʕanɛχɛt",
   "lang": "ar",
   "latin": "ʿanekhet",
-  "passed": true,
-  "score": 1.0,
+  "passed": false,
+  "pinned": true,
+  "score": 0.67,
   "seed": null,
-  "text": "عَنِخِتْ"
+  "text": "عَنِخِتْ |model:eleven_v3"
  },
  "f:ꜥnḫw": {
   "file": "868b9f5a9efe7db0f22549f8b5ff719c.mp3",
@@ -8060,6 +8686,7 @@
   "lang": "ar",
   "latin": "ʿankhu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "عَنْخُو"
@@ -8074,6 +8701,7 @@
   "lang": "ar",
   "latin": "ʿankhiu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "عَنْخِيو"
@@ -8088,6 +8716,7 @@
   "lang": "ar",
   "latin": "ʿaqku",
   "passed": false,
+  "pinned": true,
   "score": 0.6,
   "seed": null,
   "text": "عَقْكُو"
@@ -8100,6 +8729,7 @@
   "lang": "ar",
   "latin": "ʿaqni",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "عَقْنِي"
@@ -8112,6 +8742,7 @@
   "lang": "ar",
   "latin": "ʿaqenek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "عَقِنِكْ"
@@ -8124,6 +8755,7 @@
   "lang": "ar",
   "latin": "ʿaquf",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "عَقُوفْ"
@@ -8136,6 +8768,7 @@
   "lang": "ar",
   "latin": "ʿawi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "عَوِي"
@@ -8148,6 +8781,7 @@
   "lang": "ar",
   "latin": "ʿawiyi",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "عَوِييِي"
@@ -8160,6 +8794,7 @@
   "lang": "ar",
   "latin": "ʿauti",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "عَوتِي"
@@ -8172,6 +8807,7 @@
   "lang": "ar",
   "latin": "ʿashat",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "عَشَاتْ"
@@ -8184,6 +8820,7 @@
   "lang": "ar",
   "latin": "ʿadjti",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "عَجْتِي"
@@ -8196,6 +8833,7 @@
   "lang": "ar",
   "latin": "ʿadjtuk",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "عَجْتُوكْ"
@@ -8210,6 +8848,7 @@
   "lang": "ar",
   "latin": "ʿaḥek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "عَحِكْ"
@@ -8222,6 +8861,7 @@
   "lang": "ar",
   "latin": "ʿaḥaʿni",
   "passed": false,
+  "pinned": true,
   "score": 0.43,
   "seed": null,
   "text": "عَحَعْنِي"
@@ -8236,6 +8876,7 @@
   "lang": "ar",
   "latin": "ʿaḥaʿenes",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": 11,
   "text": "عَحَعِنِسْ"
@@ -8264,6 +8905,7 @@
   "ipa": "ʕaħaʕusɛn",
   "latin": "ʿaḥaʿusen",
   "passed": false,
+  "pinned": true,
   "score": 0.75,
   "seed": null,
   "text": "عَحَعُوسِنْ"
@@ -8289,6 +8931,7 @@
   "lang": "ar",
   "latin": "ʿaak",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "عَاكْ"
@@ -8301,6 +8944,7 @@
   "lang": "ar",
   "latin": "ʿaat",
   "passed": true,
+  "pinned": true,
   "score": 0.67,
   "seed": null,
   "text": "عَاتْ"
@@ -8390,6 +9034,7 @@
   "lang": "ar",
   "latin": "ʿaḥaʿen djedenef",
   "passed": false,
+  "pinned": true,
   "score": 0.67,
   "seed": null,
   "text": "عَحَعِنْ جِدِنِفْ"
@@ -8635,16 +9280,17 @@
   "text": "إِينْ حِمْ إِنْ نِسُوتْ بِيتِي خِپِرْ كَا رَعْ"
  },
  "p:an28": {
-  "file": "e289d5e24b689f4655f0a6ccd86f8740.mp3",
-  "heard_ar": "سارة حسن وسرت عن خجت",
+  "file": "6ba3547753cc5130ec0d95051176014a.mp3",
+  "heard_ar": "سارة سن وسرت أنختجت",
   "heard_en": "",
   "ipa": "sa raʕ sɛnwɛsɛrɛt ʕanχ dʒɛt",
   "lang": "ar",
   "latin": "sa raʿ senweseret ʿankh djet",
   "passed": false,
-  "score": 0.33,
-  "seed": null,
-  "text": "سَا رَعْ سِنْوِسِرِتْ عَنْخْ جِتْ"
+  "pinned": true,
+  "score": 0.78,
+  "seed": 23,
+  "text": "سَا رَعْ، سِنْوِسِرِتْ، عَنْخْ جِتْ |model:eleven_v3"
  },
  "p:an29": {
   "file": "d7e92e78192a5af7dd11106e684e2836.mp3",
@@ -8843,6 +9489,7 @@
   "lang": "ar",
   "latin": "ʿaḥaʿen seba hau",
   "passed": false,
+  "pinned": true,
   "score": 0.6,
   "seed": null,
   "text": "عَحَعِنْ سِبَا هَاو"
@@ -8855,6 +9502,7 @@
   "lang": "ar",
   "latin": "peren na em khet emʿaf",
   "passed": false,
+  "pinned": true,
   "score": 0.83,
   "seed": null,
   "text": "پِرِنْ نَا إِمْ خِتْ إِمْعَفْ"
@@ -8867,6 +9515,7 @@
   "lang": "ar",
   "latin": "kheperen res nen wi ḥenaʿ",
   "passed": false,
+  "pinned": true,
   "score": 0.87,
   "seed": null,
   "text": "خِپِرِنْ رِسْ نِنْ وِي حَنَعْ"
@@ -8890,6 +9539,7 @@
   "lang": "ar",
   "latin": "ʿaḥaʿni meteku nesen",
   "passed": false,
+  "pinned": true,
   "score": 0.69,
   "seed": 11,
   "text": "عَحَعْنِي مِتِكُو نِسِنْ"
@@ -9227,6 +9877,7 @@
   "ipa": "mɛk wi rɛχɛku tʃɛn nɛbu maʕat",
   "latin": "mek wi rekheku tjen nebu maʿat",
   "passed": false,
+  "pinned": true,
   "score": 0.87,
   "seed": null,
   "text": "مِكْ وِي رِخِكُو چِنْ نِبُو مَاعَتْ"
@@ -9673,6 +10324,7 @@
   "lang": "ar",
   "latin": "ʿabwi ʿabu benu pewi ʿaa neti em nen nesut",
   "passed": false,
+  "pinned": true,
   "score": 0.81,
   "seed": 11,
   "text": "عَبْوِي عَبُو بِنُو پِوِي عَا نِتِي إِمْ نِنْ نِسُوتْ"
@@ -9684,6 +10336,7 @@
   "ipa": "ħɛr nɛtɛt inɛk fɛnɛdʒ pɛwi ɛn nɛb tʃau",
   "latin": "ḥer netet inek fenedj pewi en neb tjau",
   "passed": false,
+  "pinned": true,
   "score": 0.78,
   "seed": null,
   "text": "حِرْ نِتِتْ إِينِكْ فِنِجْ پِوِي إِنْ نِبْ چَاو"
@@ -9695,6 +10348,7 @@
   "ipa": "iwi rɛχɛku tʃu rɛχɛku rɛnɛk",
   "latin": "iwi rekheku tju rekheku renek",
   "passed": false,
+  "pinned": true,
   "score": 0.69,
   "seed": null,
   "text": "إِيوِي رِخِكُو چُو رِخِكُو رِنِكْ"
@@ -9810,15 +10464,17 @@
   "text": "وِنِنِيو حَنَعَكْ إِمْ وِسِخِتْ نِتْ مَاعَتِي"
  },
  "p:hall8": {
-  "file": "d692583a8bc0e338d49cdc7f45f744a4.mp3",
-  "heard_ar": "عنخيو إمسوت قوتيو",
+  "file": "5ac578e0ae23f7c88670ac6402cdae30.mp3",
+  "heard_ar": "Anchio M South Jutio",
   "heard_en": "",
   "ipa": "ʕanχiu ɛm saut dʒutiu",
+  "lang": "ar",
   "latin": "ʿankhiu em saut djutiu",
   "passed": false,
-  "score": 0.82,
+  "pinned": true,
+  "score": 0.64,
   "seed": 23,
-  "text": "عَنْخِيو إِمْ سَاوتْ جُوتِيو"
+  "text": "عَنْخِيو إِمْ سَاوتْ جُوتِيو |model:eleven_v3"
  },
  "p:hall9": {
   "file": "de3c17d3e3d924fa9921c23cd24ed14b.mp3",
@@ -9854,16 +10510,17 @@
   "text": "إِمْ سِخِنِشْ رِنِي إِنْ شِنِيتْ"
  },
  "p:heart11": {
-  "file": "0b7cbe3bb51c79e82c9fadba0a0ce693.mp3",
-  "heard_ar": "إيرر رمج إم أعو",
+  "file": "cb4de20d31315b3fa573579d6e0965f8.mp3",
+  "heard_ar": "ير رو رميت إم عهوه",
   "heard_en": "",
   "ipa": "irru rɛmɛtʃ ɛm ʕaħaʕu",
   "lang": "ar",
   "latin": "irru remetj em ʿaḥaʿu",
   "passed": false,
+  "pinned": true,
   "score": 0.67,
-  "seed": 11,
-  "text": "إِيرْرُو رِمِچْ إِمْ عَحَعُو"
+  "seed": 23,
+  "text": "إِيرْرُو رِمِچْ إِمْ عَحَعُو |model:eleven_v3"
  },
  "p:heart12": {
   "file": "7f87919192816d58a96078667c420809.mp3",
@@ -9976,6 +10633,7 @@
   "lang": "ar",
   "latin": "em ir requk ri embaḥ iri mekhat",
   "passed": false,
+  "pinned": true,
   "score": 0.56,
   "seed": 11,
   "text": "إِمْ إِيرْ رِقُوكْ رِي إِمْبَاحْ إِيرِي مِخَاتْ"
@@ -10010,6 +10668,7 @@
   "lang": "ar",
   "latin": "perek er bu nefer ḥen nen im",
   "passed": false,
+  "pinned": true,
   "score": 0.71,
   "seed": null,
   "text": "پِرِكْ إِرْ بُو نِفِرْ حِنْ نِنْ إِيمْ"
@@ -10147,16 +10806,17 @@
   "text": "حَرْ وَعَرِتْ رِدِيتْ حَتِپُوتْ"
  },
  "p:im5": {
-  "file": "3e01ba101e3798317c02dd6d968e4d7c.mp3",
-  "heard_ar": "إرس باح عين هاكر",
+  "file": "7b03236095c38b1f38e339bee35b191f.mp3",
+  "heard_ar": "أرسى بعاء إنهاكر",
   "heard_en": "",
   "ipa": "ɛr sɛba ʕaa ɛn hakɛr",
   "lang": "ar",
   "latin": "er seba ʿaa en haker",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
-  "text": "إِرْ سِبَا عَا إِنْ هَاكِرْ"
+  "text": "إِرْ سِبَا عَا إِنْ هَاكِرْ |model:eleven_v3"
  },
  "p:im6": {
   "file": "64a7bac921a401959d0f3733b3fa0a2c.mp3",
@@ -10259,6 +10919,7 @@
   "ipa": "inɛk sak",
   "latin": "inek sak",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
   "text": "إِينِكْ سَاكْ"
@@ -10398,16 +11059,17 @@
   "text": "إِيو مُو إِيمِفْ"
  },
  "p:jwramtpt": {
-  "file": "4f8bcfef16c70c9d375b1f860609e509.mp3",
-  "heard_ar": "إيو راح امبت",
-  "heard_en": "Io, rah impet",
+  "file": "2bce5ac4c8a4dea279b64cfb333e95e8.mp3",
+  "heard_ar": "EU raw input",
+  "heard_en": "EU-ROMBIT",
   "ipa": "iu raʕ ɛm pɛt",
   "lang": "ar",
   "latin": "iu raʿ em pet",
   "passed": false,
-  "score": 0.67,
+  "pinned": true,
+  "score": 0.52,
   "seed": null,
-  "text": "إِيو رَعْ إِمْ پِتْ"
+  "text": "إِيُو رَعْ إِمْ پِتْ |model:eleven_v3"
  },
  "p:ky1": {
   "file": "1fa579fd1851a7bc89664d67023fbea5.mp3",
@@ -10416,6 +11078,7 @@
   "ipa": "nɛtʃɛr ʕaa nɛb ʔabdʒu",
   "latin": "netjer ʿaa neb abdju",
   "passed": false,
+  "pinned": true,
   "score": 0.8,
   "seed": null,
   "text": "نِچِرْ عَا نِبْ آبْجُو"
@@ -10461,6 +11124,7 @@
   "lang": "ar",
   "latin": "weḥemu ki mesin mereti maʿa kheru",
   "passed": false,
+  "pinned": true,
   "score": 0.88,
   "seed": null,
   "text": "وَحَمُو كِي مِسِينْ مِرِتِي مَاعَ خِرُو"
@@ -10495,6 +11159,7 @@
   "lang": "ar",
   "latin": "debeḥet ḥetep",
   "passed": false,
+  "pinned": true,
   "score": 0.67,
   "seed": null,
   "text": "دِبِحِتْ حِتِپْ"
@@ -10779,15 +11444,17 @@
   "text": "حِتِپْ دِي نِسُوتْ وِسِيرْ نِبْ جِدُو"
  },
  "p:offering2": {
-  "file": "b9e9760a4b9298a82ad5d24d071b8ad5.mp3",
-  "heard_ar": "ديف بيريت خيروت حقيقة عابد",
-  "heard_en": "Dev period خروت حقیقت کا عابد",
+  "file": "805bb65c70b4daff48ef89bf96641a37.mp3",
+  "heard_ar": "دف پرد خروط حنیقت کا آپید",
+  "heard_en": "Def perit khirot-e haneeqat ka apid",
   "ipa": "dif pɛrɛt χɛru tɛ ħɛnɛqɛt ka ʔapɛd",
+  "lang": "ar",
   "latin": "dif peret kheru te ḥeneqet ka aped",
-  "passed": true,
-  "score": 0.83,
-  "seed": null,
-  "text": "دِيفْ پِرِتْ خِرُو تِ حَنِقِتْ كَا آپِدْ"
+  "passed": false,
+  "pinned": true,
+  "score": 0.89,
+  "seed": 11,
+  "text": "دِفْ پِرِتْ خِرُو تِ حَنِقِتْ كَا آپِدْ"
  },
  "p:offering3": {
   "file": "01edf9d7fc26fede02619565dbfba21a.mp3",
@@ -10876,6 +11543,7 @@
   "lang": "ar",
   "latin": "ir sep en maʿat iri shepesesesen pu",
   "passed": false,
+  "pinned": true,
   "score": 0.82,
   "seed": 11,
   "text": "إِيرْ سِپْ إِنْ مَاعَتْ إِيرِي شِپِسِسِسِنْ پُو"
@@ -10986,6 +11654,7 @@
   "ipa": "ir χɛpɛr sɛp nɛfɛr ɛmʕa wɛnɛn ɛm ħɛri tɛp",
   "latin": "ir kheper sep nefer emʿa wenen em ḥeri tep",
   "passed": false,
+  "pinned": true,
   "score": 0.91,
   "seed": 23,
   "text": "إِيرْ خِپِرْ سِپْ نِفِرْ إِمْعَ وِنِنْ إِمْ حِرِي تِپْ"
@@ -11044,20 +11713,23 @@
   "lang": "ar",
   "latin": "saatu rekh ḥer rekhetenef",
   "passed": false,
+  "pinned": true,
   "score": 0.64,
   "seed": null,
   "text": "سَااتُو رِخْ حِرْ رِخِتِنِفْ"
  },
  "p:pt343": {
-  "file": "ac9f38635614611ed49846247a83aa8c.mp3",
-  "heard_ar": "إنسر حر سيف نيف مع نيب في نفس",
-  "heard_en": "إنسر حر سيف نيف مع نيب في نفس",
+  "file": "549ac9772ca7ebcf67174f62f51c3bf3.mp3",
+  "heard_ar": "إن سر حر سيف نفر معن إيف نسف",
+  "heard_en": "In Sir Har Sipif Nifirmain Ibif Nisif",
   "ipa": "in sɛr ħɛr sɛpɛf nɛfɛr maʕɛn ibɛf nɛsɛf",
+  "lang": "ar",
   "latin": "in ser ḥer sepef nefer maʿen ibef nesef",
   "passed": false,
-  "score": 0.52,
-  "seed": 11,
-  "text": "إِينْ سِرْ حَرْ سِپِفْ نِفِرْ مَعَنْ إِيبِفْ نِسِفْ"
+  "pinned": true,
+  "score": 0.81,
+  "seed": null,
+  "text": "إِينْ سِرْ حَرْ سِپِفْ نِفِرْ مَعِنْ إِيبِفْ نِسِفْ |model:eleven_v3"
  },
  "p:pt344": {
   "file": "426574674963ab95ad1084c10b485447.mp3",
@@ -11267,6 +11939,7 @@
   "lang": "ar",
   "latin": "en nenemen sekheref neb",
   "passed": false,
+  "pinned": true,
   "score": 0.42,
   "seed": null,
   "text": "إِنْ نِنِمِنْ سِخِرِفْ نِبْ"
@@ -11283,15 +11956,17 @@
   "text": "سِبَاكْ إِمْ سَاكْ سِجِمُو"
  },
  "p:pt367b": {
-  "file": "72f7967b7615a8cba3fa5bf5dd983af8.mp3",
-  "heard_ar": "يكرتفي حر إب إنسر",
+  "file": "1f94d1feb623451f44be07781cdb048f.mp3",
+  "heard_ar": "يُقَرِّ تِيفِي حَرِّ بْإِنْسِرُّ.",
   "heard_en": "",
   "ipa": "iqɛrɛtifi ħɛr ib ɛn sɛru",
+  "lang": "ar",
   "latin": "iqeretifi ḥer ib en seru",
-  "passed": false,
-  "score": 0.83,
-  "seed": null,
-  "text": "إِيقِرِتِيفِي حِرْ إِيبْ إِنْ سِرُو"
+  "passed": true,
+  "pinned": true,
+  "score": 1.0,
+  "seed": 11,
+  "text": "إِيقِرِتِيفِي حَرْ إِيبْ إِنْ سِرُو |model:eleven_v3"
  },
  "p:pt368": {
   "file": "fc2e16ba2abe97876f0513798031458d.mp3",
@@ -11371,16 +12046,17 @@
   "text": "نِنْ إِيرِنِفْ خِتْ نِبِتْ"
  },
  "p:pt373a": {
-  "file": "a828f0a69185db7c3beaf7c8f33f5e8b.mp3",
-  "heard_ar": "ما فرغ امكم echt ام mint",
+  "file": "f490b8223e2641ccff9cbcb6398c1e09.mp3",
+  "heard_ar": "ما فرخ ام خيم أخذت ام منيت",
   "heard_en": "",
   "ipa": "maf rɛχ ɛm χɛm ʔaχɛt ɛm mɛnɛt",
   "lang": "ar",
   "latin": "maf rekh em khem akhet em menet",
-  "passed": false,
-  "score": 0.62,
+  "passed": true,
+  "pinned": true,
+  "score": 1.0,
   "seed": null,
-  "text": "مَافْ رِخْ إِمْ خِمْ آخِتْ إِمْ مِنِتْ"
+  "text": "مَافْ رِخْ إِمْ خِمْ آخِتْ إِمْ مِنِتْ |model:eleven_v3"
  },
  "p:pt373b": {
   "file": "d911e638afd9f22b29eb08dea99dd367.mp3",
@@ -11394,16 +12070,17 @@
   "text": "إِيرِرِفْ خِبِجِتْ نِبِتْ"
  },
  "p:pt373c": {
-  "file": "9434f098863f6f182467116669862833.mp3",
-  "heard_ar": "إرتشسست إمفراهناب",
+  "file": "b063e0b4200ca59b67b032ebfff263cd.mp3",
+  "heard_ar": "يرتشسست إيمف راع نب.",
   "heard_en": "",
   "ipa": "ɛr tʃɛsɛsɛt imɛf raʕ nɛb",
   "lang": "ar",
   "latin": "er tjeseset imef raʿ neb",
-  "passed": false,
-  "score": 0.83,
+  "passed": true,
+  "pinned": true,
+  "score": 1.0,
   "seed": null,
-  "text": "إِرْ چِسِسِتْ إِيمِفْ رَعْ نِبْ"
+  "text": "إِرْ چِسِسِتْ إِيمِفْ رَعْ نِبْ |model:eleven_multilingual_v2"
  },
  "p:pt374": {
   "file": "b089d93b13ef6dabe5083e3d8aa0acd8.mp3",
@@ -11456,6 +12133,7 @@
   "ipa": "sɛwatu ħɛr sɛpuf",
   "latin": "sewatu ḥer sepuf",
   "passed": false,
+  "pinned": true,
   "score": 0.78,
   "seed": null,
   "text": "سِوَاتُو حَرْ سِپُوفْ"
@@ -11512,6 +12190,7 @@
   "lang": "ar",
   "latin": "sedjedef emmitet en khereduf em semawi sebau itef",
   "passed": false,
+  "pinned": true,
   "score": 0.39,
   "seed": null,
   "text": "سِجِدِفْ إِمْمِيتِتْ إِنْ خِرِدُوفْ إِمْ سِمَاوِي سِبَاو إِيتِفْ"
@@ -11528,16 +12207,17 @@
   "text": "سِ نِبْ سِبَا مِي إِيرِفْ سِجِدِفْ خِرْ مِسُو"
  },
  "p:pt382": {
-  "file": "3365deb392106bb38286d4857d442c57.mp3",
-  "heard_ar": "Ich gidesen in Chridosin",
+  "file": "5d5d8ccc79f1a762cda8a800acbfe8cf.mp3",
+  "heard_ar": "إخ جدسن إن خريضوسن",
   "heard_en": "",
   "ipa": "iχ dʒɛdɛsɛn ɛn çɛrɛdusɛn",
   "lang": "ar",
   "latin": "ikh djedesen en kheredusen",
-  "passed": false,
-  "score": 0.71,
+  "passed": true,
+  "pinned": true,
+  "score": 1.0,
   "seed": null,
-  "text": "إِيخْ جِدِسِنْ إِنْ خِرِدُوسِنْ |model:eleven_v3"
+  "text": "إِيخْ جِدِسِنْ إِنْ خِرِدُوسِنْ |model:eleven_multilingual_v2"
  },
  "p:pt383": {
   "file": "b462525bab86d0e01f4ee84943a52f55.mp3",
@@ -11616,6 +12296,7 @@
   "lang": "ar",
   "latin": "maa bu neb segereḥ ʿashat",
   "passed": false,
+  "pinned": true,
   "score": 0.86,
   "seed": null,
   "text": "مَاا بُو نِبْ سِگِرَحْ عَشَاتْ"
@@ -11632,16 +12313,17 @@
   "text": "نِنْ كِمْ إِنْ شِپِسِسْ إِمْخِمِتِسِنْ"
  },
  "p:pt389": {
-  "file": "49f0042e1c0d7ce1824a9490f7cb095a.mp3",
-  "heard_ar": "MH Mitt MNC",
+  "file": "5ba0c1fddba9c88a1006cde46364b966.mp3",
+  "heard_ar": "إم إيت ميديت إم إين سي",
   "heard_en": "",
   "ipa": "ɛm itʃ mɛdɛt ɛm in si",
   "lang": "ar",
   "latin": "em itj medet em in si",
-  "passed": false,
-  "score": 0.5,
-  "seed": null,
-  "text": "إِمْ إِيچْ مِدِتْ إِمْ إِينْ سِي"
+  "passed": true,
+  "pinned": true,
+  "score": 1.0,
+  "seed": 23,
+  "text": "إِمْ إِيچْ مِدِتْ إِمْ إِينْ سِي |model:eleven_v3"
  },
  "p:pt390": {
   "file": "46c72a83b71d8e72665bf5599704c5c5.mp3",
@@ -11673,6 +12355,7 @@
   "lang": "ar",
   "latin": "sau tu er djed rekh khet",
   "passed": false,
+  "pinned": true,
   "score": 0.83,
   "seed": null,
   "text": "سَاو تُو إِرْ جِدْ رِخْ خِتْ"
@@ -11700,15 +12383,15 @@
   "text": "مِدِوِيكْ عَقِنِكْ إِمْ سِپْ إِنْ حِمُوو"
  },
  "p:pt395a": {
-  "file": "5c4c94afaedad7c76d4ab1718bcac936.mp3",
-  "heard_ar": "مدك Irsep Incan",
-  "heard_en": "Muduk Irsep Inken",
+  "file": "9645c43425ee4a91db2b2591c1e941db.mp3",
+  "heard_ar": "مدوك إرسيب إنكان",
+  "heard_en": "Meduk Irsep Inkan",
   "ipa": "mɛduk ɛr sɛp ɛn qɛn",
-  "lang": "ar",
   "latin": "meduk er sep en qen",
   "passed": false,
+  "pinned": true,
   "score": 0.8,
-  "seed": null,
+  "seed": 11,
   "text": "مِدُوكْ إِرْ سِپْ إِنْ قِنْ"
  },
  "p:pt395b": {
@@ -11741,6 +12424,7 @@
   "lang": "ar",
   "latin": "ḥen rek",
   "passed": false,
+  "pinned": true,
   "score": 0.6,
   "seed": null,
   "text": "حِنْ رِكْ"
@@ -11913,15 +12597,17 @@
   "text": "رِدِي حَاو حِرْ جِدِدِتْ نِفْ خِرْ نِبِفْ"
  },
  "p:pt408c": {
-  "file": "6ebeb04dbc1aec2e5d88df277cd8dcc1.mp3",
-  "heard_ar": "إف مات إر نفير نوميتيف",
+  "file": "1bbf0c2250e665df176b29ff38728c89.mp3",
+  "heard_ar": "إيريف معت إيرين إيبف إرنيميتيف",
   "heard_en": "",
   "ipa": "irɛf maʕat irɛn ibɛf ɛr nɛmɛtɛtɛf",
+  "lang": "ar",
   "latin": "iref maʿat iren ibef er nemetetef",
-  "passed": false,
-  "score": 0.31,
+  "passed": true,
+  "pinned": true,
+  "score": 0.94,
   "seed": null,
-  "text": "إِيرِفْ مَاعَتْ إِيرِنْ إِيبِفْ إِرْ نِمِتِتِفْ"
+  "text": "إِيرِفْ مَاعَتْ إِيرِنْ إِيبِفْ إِرْ نِمِتِتِفْ |model:eleven_multilingual_v2"
  },
  "p:pt409a": {
   "file": "0378906b01b6f3b6c449774ce1e374bb.mp3",
@@ -11946,16 +12632,17 @@
   "text": "نِسُوتْ حِتِپْ إِمْ خِپِرِتْ نِبِتْ"
  },
  "p:pt409c": {
-  "file": "e410f0b6e5f44f27ae90ccaa28a26855.mp3",
-  "heard_ar": "H Krampot M Ang",
-  "heard_en": "H Krampot, M Ang",
+  "file": "94e4882834e492e89840dbddd3cb1f98.mp3",
+  "heard_ar": "إيتشيك ريني بوت إم أنخ",
+  "heard_en": "Ichek riniput em anh",
   "ipa": "itʃɛk rɛnɛput ɛm ʕanχ",
   "lang": "ar",
   "latin": "itjek reneput em ʿankh",
   "passed": false,
-  "score": 0.17,
+  "pinned": true,
+  "score": 0.83,
   "seed": null,
-  "text": "إِيچِكْ رِنِپُوتْ إِمْ عَنْخْ"
+  "text": "إِيچِكْ رِنِپُوتْ إِمْ عَنْخْ |model:eleven_v3"
  },
  "p:pt410": {
   "file": "735e228d33c73708cdf43663ab9336c5.mp3",
@@ -12293,6 +12980,7 @@
   "lang": "ar",
   "latin": "ʿaḥaʿen sebetjenef imi em nen djedeni",
   "passed": false,
+  "pinned": true,
   "score": 0.8,
   "seed": null,
   "text": "عَحَعِنْ سِبِچِنِفْ إِيمِي إِمْ نِنْ جِدِنِي"
@@ -12405,6 +13093,7 @@
   "lang": "ar",
   "latin": "ʿaḥaʿni shemeku",
   "passed": false,
+  "pinned": true,
   "score": 0.64,
   "seed": null,
   "text": "عَحَعْنِي شِمِكُو"
@@ -12439,6 +13128,7 @@
   "lang": "ar",
   "latin": "ʿaḥaʿen shemeku er semit set",
   "passed": false,
+  "pinned": true,
   "score": 0.76,
   "seed": null,
   "text": "عَحَعِنْ شِمِكُو إِرْ سِمِيتْ سِتْ"
@@ -12506,6 +13196,7 @@
   "lang": "ar",
   "latin": "ʿaḥaʿen redini wi ḥer kheti",
   "passed": false,
+  "pinned": true,
   "score": 0.76,
   "seed": null,
   "text": "عَحَعَنْ رِدِينِي وِي حَرْ خِتِي"
@@ -12531,6 +13222,7 @@
   "lang": "ar",
   "latin": "ʿaḥaʿen redinef ni sebet em ʿantiu ḥekenu iudeneb khesait",
   "passed": false,
+  "pinned": true,
   "score": 0.81,
   "seed": null,
   "text": "عَحَعِنْ رِدِينِفْ نِي سِبِتْ إِمْ عَنْتِيو حِكِنُو إِيودِنِبْ خِسَايتْ"
@@ -12554,6 +13246,7 @@
   "lang": "ar",
   "latin": "mererit ʿaat net senetjer nedjeḥit net abu tjesemu gufu kiu",
   "passed": false,
+  "pinned": true,
   "score": 0.93,
   "seed": null,
   "text": "مِرِرِيتْ عَاتْ نِتْ سِنِچِرْ نِجِحِيتْ نِتْ آبُو چِسِمُو گُوفُو كِيو"
@@ -12577,6 +13270,7 @@
   "lang": "ar",
   "latin": "ʿaḥaʿen atjepeni set er depet ten",
   "passed": false,
+  "pinned": true,
   "score": 0.78,
   "seed": null,
   "text": "عَحَعِنْ آچِپِنِي سِتْ إِرْ دِپِتْ تِنْ"
@@ -12622,6 +13316,7 @@
   "lang": "ar",
   "latin": "ʿaḥaʿen haku er merit emhau depet ten",
   "passed": false,
+  "pinned": true,
   "score": 0.75,
   "seed": null,
   "text": "عَحَعِنْ هَاكُو إِرْ مِرِيتْ إِمْهَاو دِپِتْ تِنْ"
@@ -12633,6 +13328,7 @@
   "ipa": "ʕaħaʕni ħɛr iaʃ ɛn mɛʃaʕ nɛti ɛm dɛpɛt tɛn",
   "latin": "ʿaḥaʿni ḥer iash en meshaʿ neti em depet ten",
   "passed": false,
+  "pinned": true,
   "score": 0.62,
   "seed": null,
   "text": "عَحَعْنِي حَرْ إِياشْ إِنْ مِشَعْ نِتِي إِمْ دِپِتْ تِنْ"
@@ -12677,6 +13373,7 @@
   "ipa": "sɛpɛrɛnɛn ɛr çɛnu ħɛr ʔabɛd sɛnɛwi mi dʒɛdɛtɛnɛf nɛbɛt",
   "latin": "seperenen er khenu ḥer abed senewi mi djedetenef nebet",
   "passed": false,
+  "pinned": true,
   "score": 0.89,
   "seed": null,
   "text": "سِپِرِنِنْ إِرْ خِنُو حِرْ آبِدْ سِنِوِي مِي جِدِتِنِفْ نِبِتْ"
@@ -12688,6 +13385,7 @@
   "ipa": "ʕaħaʕɛn ʕaqku ħɛr iti",
   "latin": "ʿaḥaʿen ʿaqku ḥer iti",
   "passed": false,
+  "pinned": true,
   "score": 0.56,
   "seed": 11,
   "text": "عَحَعَنْ عَقْكُو حَرْ إِيتِي"
@@ -12710,6 +13408,7 @@
   "ipa": "ʕaħaʕɛn dɛwanɛf ni nɛtʃɛr",
   "latin": "ʿaḥaʿen dewanef ni netjer",
   "passed": false,
+  "pinned": true,
   "score": 0.73,
   "seed": null,
   "text": "عَحَعِنْ دِوَانِفْ نِي نِچِرْ"
@@ -12721,6 +13420,7 @@
   "ipa": "ʕaħaʕɛn rɛdiku ɛr ʃɛmɛsu saħku ɛm tɛpu ʃɛti",
   "latin": "ʿaḥaʿen rediku er shemesu saḥku em tepu sheti",
   "passed": false,
+  "pinned": true,
   "score": 0.84,
   "seed": null,
   "text": "عَحَعِنْ رِدِيكُو إِرْ شِمِسُو سَاحْكُو إِمْ تِپُو شِتِي"
@@ -13038,16 +13738,16 @@
   "text": "مِكْ رِفْ إِنْ إِييِنْ إِمْ حِتِپْ"
  },
  "p:sa13": {
-  "file": "e8228a68d7cb8f7f971070ee214313df.mp3",
-  "heard_ar": "تان بهينزو",
-  "heard_en": "Tan Phenso",
+  "file": "f3a63a99b4b20124ae32ab51f47e4e09.mp3",
+  "heard_ar": "دان فهنسو",
+  "heard_en": "Dan pahansu",
   "ipa": "tan pɛħɛn su",
-  "lang": "ar",
   "latin": "tan peḥen su",
   "passed": false,
-  "score": 0.71,
+  "pinned": true,
+  "score": 0.57,
   "seed": null,
-  "text": "تَانْ پِحِنْ سُو"
+  "text": "تَانْ پَحَنْ سُو"
  },
  "p:sa14": {
   "file": "55c434a266387f335322f1d3192bed58.mp3",
@@ -13057,6 +13757,7 @@
   "lang": "ar",
   "latin": "sedjem rek ni ḥatiʿa",
   "passed": false,
+  "pinned": true,
   "score": 0.83,
   "seed": null,
   "text": "سِجِمْ رِكْ نِي حَاتِيعَ"
@@ -13150,27 +13851,30 @@
   "text": "إِيو إِرْ إِنْ سِ نَحَمِفْ سُو"
  },
  "p:sa22": {
-  "file": "73c83bbc537f3aef7633944f3961d11c.mp3",
-  "heard_ar": "إيوه مدو في ديف تشام نف حير",
+  "file": "7167aeb44e5690a508324badbd71a20c.mp3",
+  "heard_ar": "يوم يدوف دفعم نفحر",
   "heard_en": "",
   "ipa": "iu mɛduf dif tʃam nɛf ħɛr",
+  "lang": "ar",
   "latin": "iu meduf dif tjam nef ḥer",
   "passed": true,
-  "score": 1.0,
+  "pinned": true,
+  "score": 0.92,
   "seed": null,
-  "text": "إِيو مِدُوفْ دِيفْ چَامْ نِفْ حِرْ"
+  "text": "إِيو مِدُوفْ دِفْ چَامْ نِفْ حِرْ |model:eleven_v3"
  },
  "p:sa23": {
-  "file": "d21880816a9b3b1c550eccec8c41b840.mp3",
-  "heard_ar": "قيرك ام خرت قيبك",
+  "file": "3797dcdcb896f4124de508eabc0c00d8.mp3",
+  "heard_ar": "إررك امخرت إبك",
   "heard_en": "",
   "ipa": "irɛrɛk ɛm χɛrɛt ibɛk",
   "lang": "ar",
   "latin": "irerek em kheret ibek",
-  "passed": false,
-  "score": 0.3,
-  "seed": 11,
-  "text": "إِيرِرِكْ إِمْ خِرِتْ إِيبِكْ"
+  "passed": true,
+  "pinned": true,
+  "score": 1.0,
+  "seed": null,
+  "text": "إِيرِرِكْ إِمْ خِرِتْ إِيبِكْ |model:eleven_v3"
  },
  "p:sa24": {
   "file": "d72458438409de3fdcb9a7ca39329da1.mp3",
@@ -13195,13 +13899,13 @@
   "text": "شِسِپْ خِرِپُو"
  },
  "p:sa4": {
-  "file": "b10dcbf502e2b5cf4d726e3b6e03c3bf.mp3",
-  "heard_ar": "هو مين إت؟",
+  "file": "7d85bf0e0ea5dbc3ed253d85418273f2.mp3",
+  "heard_ar": "هو منيت",
   "heard_en": "",
   "ipa": "ħu mɛnit",
-  "lang": "ar",
   "latin": "ḥu menit",
   "passed": false,
+  "pinned": true,
   "score": 0.6,
   "seed": null,
   "text": "حُو مِنِيتْ"
@@ -13505,6 +14209,7 @@
   "ipa": "ʕaħaʕɛn rɛdinɛf wi ɛm rɛf",
   "latin": "ʿaḥaʿen redinef wi em ref",
   "passed": false,
+  "pinned": true,
   "score": 0.73,
   "seed": null,
   "text": "عَحَعَنْ رِدِينِفْ وِي إِمْ رِفْ"
@@ -13551,6 +14256,7 @@
   "ipa": "ʕaħaʕɛn dʒɛdɛnɛf ni",
   "latin": "ʿaḥaʿen djedenef ni",
   "passed": false,
+  "pinned": true,
   "score": 0.69,
   "seed": 23,
   "text": "عَحَعِنْ جِدِنِفْ نِي"
@@ -13674,6 +14380,7 @@
   "ipa": "ʕaħaʕɛn wɛʃɛbɛni nɛf sɛt",
   "latin": "ʿaḥaʿen weshebeni nef set",
   "passed": false,
+  "pinned": true,
   "score": 0.75,
   "seed": 23,
   "text": "عَحَعِنْ وِشِبِنِي نِفْ سِتْ"
@@ -13776,6 +14483,7 @@
   "lang": "ar",
   "latin": "ʿaḥaʿen inekewi er iu pen in wau waʿ en wadj wer",
   "passed": false,
+  "pinned": true,
   "score": 0.75,
   "seed": null,
   "text": "عَحَعِنْ إِينِكِوِي إِرْ إِيو پِنْ إِينْ وَاو وَعْ إِنْ وَاجْ وِرْ"
@@ -13832,6 +14540,7 @@
   "lang": "ar",
   "latin": "sedjedi ref nek mitet iri kheper emʿai djesi",
   "passed": false,
+  "pinned": true,
   "score": 0.91,
   "seed": null,
   "text": "سِجِدِي رِفْ نِكْ مِيتِتْ إِيرِي خِپِرْ إِمْعَي جِسِي"
@@ -13859,15 +14568,17 @@
   "text": "هَاكُو إِرْ وَاجْ وِرْ إِمْ دِپِتْ"
  },
  "p:vo27b": {
-  "file": "771ff4cddd6add786d5b35c3fb07db51.mp3",
-  "heard_ar": "نت محشد جوتي إم أوس محيمو إم سخوس",
+  "file": "e953b0864d42227572efa619a57c34ba.mp3",
+  "heard_ar": "نتمحشت جوتي إم أوسمحمو إم سيخوس",
   "heard_en": "",
   "ipa": "nɛt mɛħ ʃɛt dʒuti ɛm ʔaus mɛħ ħɛmu ɛm sɛχus",
+  "lang": "ar",
   "latin": "net meḥ shet djuti em aus meḥ ḥemu em sekhus",
   "passed": false,
-  "score": 0.79,
-  "seed": null,
-  "text": "نِتْ مِحْ شِتْ جُوتِي إِمْ آوسْ مِحْ حِمُو إِمْ سِخُوسْ"
+  "pinned": true,
+  "score": 0.92,
+  "seed": 11,
+  "text": "نِتْ مِحْ شِتْ جُوتِي إِمْ آوسْ مِحْ حِمُو إِمْ سِخُوسْ |model:eleven_v3"
  },
  "p:vo28": {
   "file": "d54a50b3bfd98607c91cd2207a30c689.mp3",
@@ -13936,6 +14647,7 @@
   "lang": "ar",
   "latin": "djaʿ per iun em wadj wer",
   "passed": false,
+  "pinned": true,
   "score": 0.85,
   "seed": 11,
   "text": "جَعْ پِرْ إِيونْ إِمْ وَاجْ وِرْ"
@@ -13947,6 +14659,7 @@
   "ipa": "tɛpʕa saħɛn ta",
   "latin": "tepʿa saḥen ta",
   "passed": false,
+  "pinned": true,
   "score": 0.67,
   "seed": 11,
   "text": "تِپْعَ سَاحَنْ تَا"
@@ -13992,6 +14705,7 @@
   "lang": "ar",
   "latin": "ʿaḥaʿen depet met",
   "passed": false,
+  "pinned": true,
   "score": 0.67,
   "seed": null,
   "text": "عَحَعَنْ دِپِتْ مِتْ"
@@ -14004,6 +14718,7 @@
   "lang": "ar",
   "latin": "netiu imes en sep waʿ im",
   "passed": false,
+  "pinned": true,
   "score": 0.82,
   "seed": null,
   "text": "نِتِيو إِيمِسْ إِنْ سِپْ وَعْ إِيمْ"
@@ -14016,6 +14731,7 @@
   "lang": "ar",
   "latin": "ʿaḥaʿni rediku er iu in wau en wadj wer",
   "passed": false,
+  "pinned": true,
   "score": 0.79,
   "seed": null,
   "text": "عَحَعْنِي رِدِيكُو إِرْ إِيو إِينْ وَاو إِنْ وَاجْ وِرْ"
@@ -14087,6 +14803,7 @@
   "lang": "ar",
   "latin": "er rekh diti em ri",
   "passed": false,
+  "pinned": true,
   "score": 0.75,
   "seed": null,
   "text": "إِرْ رِخْ دِيتِي إِمْ رِي"
@@ -14165,6 +14882,7 @@
   "lang": "ar",
   "latin": "ʿaḥaʿen sesan wi",
   "passed": false,
+  "pinned": true,
   "score": 0.64,
   "seed": null,
   "text": "عَحَعِنْ سِسَانْ وِي"
@@ -14190,6 +14908,7 @@
   "lang": "ar",
   "latin": "shedeti dja",
   "passed": false,
+  "pinned": true,
   "score": 0.67,
   "seed": null,
   "text": "شِدِتِي جَا"
@@ -14206,27 +14925,30 @@
   "text": "سِخِپِرِنِي خِتْ"
  },
  "p:vo48b": {
-  "file": "869c9a34dd3fdc7fbb51a7a1b47dae6c.mp3",
-  "heard_ar": "يرني سبنسيخت إن ناترو",
+  "file": "1ca4cb8495ce33e6a53f16538dec739f.mp3",
+  "heard_ar": "ارني سبع سجد إن كنت صادقاً",
   "heard_en": "",
   "ipa": "irni sɛbɛnsɛdʒɛt ɛn nɛtʃɛru",
   "lang": "ar",
   "latin": "irni sebensedjet en netjeru",
   "passed": false,
-  "score": 0.85,
-  "seed": null,
-  "text": "إِيرْنِي سِبِنْسِجِتْ إِنْ نِچِرُو"
+  "pinned": true,
+  "score": 0.46,
+  "seed": 23,
+  "text": "إِيرْنِي سِبِنْسِجِتْ إِنْ نِچِرُو |model:eleven_v3"
  },
  "p:vo49": {
-  "file": "2175d8e2fcbbfdbeda72dc2043bdbf06.mp3",
-  "heard_ar": "أحين سيجي مني خير وقري",
+  "file": "c1e9a742dabbcb32fca8edcd7eb1e29f.mp3",
+  "heard_ar": "أحان سيجي مينى خرو كوري",
   "heard_en": "",
   "ipa": "ʕaħaʕɛn sɛdʒɛmɛni χɛru qɛri",
+  "lang": "ar",
   "latin": "ʿaḥaʿen sedjemeni kheru qeri",
   "passed": false,
-  "score": 0.78,
+  "pinned": true,
+  "score": 0.67,
   "seed": null,
-  "text": "عَحَعِنْ سِجِمِنِي خِرُو قِرِي"
+  "text": "عَحَعَنْ سِجِمِنِي خِرُو قِرِي |model:eleven_v3"
  },
  "p:vo50": {
   "file": "13074dbbf18e3e74f9f496f81d7fd0ac.mp3",
@@ -14247,6 +14969,7 @@
   "lang": "ar",
   "latin": "khetu ḥer gemegem",
   "passed": false,
+  "pinned": true,
   "score": 0.8,
   "seed": null,
   "text": "خِتُو حِرْ گِمِگِمْ"
@@ -14363,15 +15086,17 @@
   "text": "وِجِنْ حِمِفْ"
  },
  "p:wc100": {
-  "file": "f563cb12e8aee07e592f6be78c2df2a9.mp3",
-  "heard_ar": "إيوك هارما ساشو نيرو نوشوك",
+  "file": "9a2a2634fe2a7f83853ecfdd50b2b570.mp3",
+  "heard_ar": "يوقحر ماسيشون فيرونوشك",
   "heard_en": "",
   "ipa": "iuk ħɛr maa sɛʃu nɛfɛru nu ʃɛk",
+  "lang": "ar",
   "latin": "iuk ḥer maa seshu neferu nu shek",
   "passed": false,
-  "score": 0.8,
-  "seed": 11,
-  "text": "إِيوكْ حَرْ مَاا سِشُو نِفِرُو نُو شِكْ"
+  "pinned": true,
+  "score": 0.07,
+  "seed": null,
+  "text": "إِيوكْ حِرْ مَاا سِشُو نِفِرُو نُو شِكْ |model:eleven_v3"
  },
  "p:wc101": {
   "file": "e926d2cfda6ed7de48034b2a4771d4ce.mp3",
@@ -14407,16 +15132,17 @@
   "text": "إِيوِي حَمْ إِرْ إِيرِتْ خِنِتِي"
  },
  "p:wc104a": {
-  "file": "95be3ba5c66206d889ebee99e2a6e1cd.mp3",
-  "heard_ar": "إمي إنتوني وسرو غوتي نو هبني باك إمني بو",
+  "file": "d3b8e615a51b667558b299c25b3e59a0.mp3",
+  "heard_ar": "إمي إنتو ني وسر وجودي. نوهبني باك إمنبو",
   "heard_en": "",
   "ipa": "imi intu ni wɛsɛru dʒuti nu hɛbɛni bak ɛm nɛbu",
   "lang": "ar",
   "latin": "imi intu ni weseru djuti nu hebeni bak em nebu",
-  "passed": false,
-  "score": 0.89,
+  "passed": true,
+  "pinned": true,
+  "score": 0.95,
   "seed": null,
-  "text": "إِيمِي إِينْتُو نِي وِسِرُو جُوتِي نُو هِبِنِي بَاكْ إِمْ نِبُو"
+  "text": "إِيمِي إِينْتُو نِي وِسِرُو جُوتِي نُو هِبِنِي بَاكْ إِمْ نِبُو |model:eleven_v3"
  },
  "p:wc104b": {
   "file": "10f1c52247cbd56d47d56a4b6c8e71fc.mp3",
@@ -14430,15 +15156,17 @@
   "text": "خِمَعُوتْ إِيرِي إِمْ سِقِبْ بَاكْ إِمْ جَعْمُو"
  },
  "p:wc105a": {
-  "file": "752f55ebe5b9ed577d36c57f2714e8de.mp3",
-  "heard_ar": "إيه مين تو نيست حموت قوتي أم ن فروت نتحوسن؟",
+  "file": "5d069e7142420df11760678dd2ce068b.mp3",
+  "heard_ar": "إيمي إنتوني ستحموت جوتي، إمن في روت نتحا وسن",
   "heard_en": "",
   "ipa": "imi intu ni sɛt ħɛmut dʒuti ɛm nɛfɛrut nɛt ħaʕusɛn",
+  "lang": "ar",
   "latin": "imi intu ni set ḥemut djuti em neferut net ḥaʿusen",
   "passed": false,
-  "score": 0.85,
+  "pinned": true,
+  "score": 0.92,
   "seed": null,
-  "text": "إِيمِي إِينْتُو نِي سِتْ حِمُوتْ جُوتِي إِمْ نِفِرُوتْ نِتْ حَعُوسِنْ"
+  "text": "إِيمِي إِينْتُو نِي سِتْ حَمُوتْ جُوتِي، إِمْ نِفِرُوتْ نِتْ حَعُوسِنْ |model:eleven_multilingual_v2"
  },
  "p:wc105b": {
   "file": "38bb3e1cef5da7fd3d697c3c10b0b113.mp3",
@@ -14452,15 +15180,17 @@
   "text": "إِمْ بِنِتُوتْ حَنِسِكِيوتْ نِتِي إِنْ وِپِتِسِنْ إِمْ مِسُوتْ"
  },
  "p:wc105c": {
-  "file": "5c171657c7887549626bd982049f6267.mp3",
-  "heard_ar": "حين عُرضت إنتوني إيادوت غوتي",
+  "file": "f0c60e3c0bf9314316db6a81157d29aa.mp3",
+  "heard_ar": "حين عرضت إنتو ني إيادو جوتي",
   "heard_en": "",
   "ipa": "ħɛnaʕ rɛdit intu ni iadut dʒuti",
+  "lang": "ar",
   "latin": "ḥenaʿ redit intu ni iadut djuti",
   "passed": false,
-  "score": 0.88,
+  "pinned": true,
+  "score": 0.81,
   "seed": null,
-  "text": "حِنَعْ رِدِيتْ إِينْتُو نِي إِيادُوتْ جُوتِي"
+  "text": "حِنَعْ رِدِيتْ إِينْتُو نِي إِيادُوتْ جُوتِي |model:eleven_v3"
  },
  "p:wc105d": {
   "file": "db586299c13438975ddb9534e9c32f01.mp3",
@@ -14470,6 +15200,7 @@
   "lang": "ar",
   "latin": "ḥenaʿ redit nen iadut en nen ḥemut waḥ ḥebesusen",
   "passed": false,
+  "pinned": true,
   "score": 0.54,
   "seed": null,
   "text": "حَنَعْ رِدِيتْ نِنْ إِيادُوتْ إِنْ نِنْ حَمُوتْ وَاحْ حَبِسُوسِنْ"
@@ -14482,6 +15213,7 @@
   "lang": "ar",
   "latin": "ʿaḥaʿen ir mi wedjet nebet ḥemef",
   "passed": false,
+  "pinned": true,
   "score": 0.8,
   "seed": null,
   "text": "عَحَعَنْ إِيرْ مِي وِجِتْ نِبِتْ حَمِفْ"
@@ -14516,6 +15248,7 @@
   "lang": "ar",
   "latin": "ʿaḥaʿen waʿet netet er shetiu ḥetenes em ḥeneseketes",
   "passed": false,
+  "pinned": true,
   "score": 0.23,
   "seed": null,
   "text": "عَحَعِنْ وَعِتْ نِتِتْ إِرْ شِتِيو حِتِنِسْ إِمْ حِنِسِكِتِسْ"
@@ -14527,21 +15260,23 @@
   "ipa": "ʕaħaʕɛn nɛχau ɛn mɛfɛkat maut χɛr ħɛr mu",
   "latin": "ʿaḥaʿen nekhau en mefekat maut kher ḥer mu",
   "passed": false,
+  "pinned": true,
   "score": 0.75,
   "seed": 11,
   "text": "عَحَعِنْ نِخَاو إِنْ مِفِكَاتْ مَاوتْ خِرْ حِرْ مُو"
  },
  "p:wc111": {
-  "file": "33c942d1be90e4de96dea2fa196ed132.mp3",
-  "heard_ar": "أحانس غرتي ننخنت",
+  "file": "ad3ca7c37216df1a8c2f07c85a3b0153.mp3",
+  "heard_ar": "أهينس قيرتي نين خينت",
   "heard_en": "",
   "ipa": "ʕaħaʕɛnɛs gɛrɛti nɛn çɛnɛt",
   "lang": "ar",
   "latin": "ʿaḥaʿenes gereti nen khenet",
   "passed": false,
-  "score": 0.76,
-  "seed": null,
-  "text": "عَحَعِنِسْ گِرِتِي نِنْ خِنِتْ"
+  "pinned": true,
+  "score": 0.65,
+  "seed": 11,
+  "text": "عَحَعِنِسْ گِرِتِي نِنْ خِنِتْ |model:eleven_v3"
  },
  "p:wc112": {
   "file": "ac79ede26da1c8b02012faa5b52810b1.mp3",
@@ -14566,28 +15301,30 @@
   "text": "إِينْ إِنْ خِنِنِتِنْ"
  },
  "p:wc115": {
-  "file": "1e57c9c45f1609f0270c8a0f8c073373.mp3",
-  "heard_ar": "أعين جيدين سن",
+  "file": "69afaee0e7511b07403ca8cba4e824c3.mp3",
+  "heard_ar": "أحان جيدينيسن",
   "heard_en": "",
   "ipa": "ʕaħaʕɛn dʒɛdɛnɛsɛn",
   "lang": "ar",
   "latin": "ʿaḥaʿen djedenesen",
   "passed": false,
+  "pinned": true,
   "score": 0.69,
   "seed": null,
-  "text": "عَحَعِنْ جِدِنِسِنْ"
+  "text": "عَحَعَنْ جِدِنِسِنْ"
  },
  "p:wc116": {
-  "file": "90c150685ca2de82fb550a0819682a82.mp3",
-  "heard_ar": "تاينش تيت غريتين إنكينت",
+  "file": "e5dd7cb90da23f9f15c7d2a5f5d448b5.mp3",
+  "heard_ar": "تينشيتيت كيريتينن خنت",
   "heard_en": "",
   "ipa": "tain ʃɛtit gɛrɛti nɛn çɛnɛt",
   "lang": "ar",
   "latin": "tain shetit gereti nen khenet",
-  "passed": false,
-  "score": 0.87,
+  "passed": true,
+  "pinned": true,
+  "score": 1.0,
   "seed": null,
-  "text": "تَاينْ شِتِيتْ گِرِتِي نِنْ خِنِتْ"
+  "text": "تَاينْ شِتِيتْ گِرِتِي نِنْ خِنِتْ |model:eleven_multilingual_v2"
  },
  "p:wc117": {
   "file": "2632781767f378e710f8932781194b78.mp3",
@@ -14597,6 +15334,7 @@
   "lang": "ar",
   "latin": "ʿaḥaʿen djeden nes ḥemef",
   "passed": false,
+  "pinned": true,
   "score": 0.47,
   "seed": null,
   "text": "عَحَعَنْ جِدِنْ نِسْ حَمِفْ"
@@ -14620,6 +15358,7 @@
   "lang": "ar",
   "latin": "ʿaḥaʿen djedenes",
   "passed": false,
+  "pinned": true,
   "score": 0.67,
   "seed": null,
   "text": "عَحَعِنْ جِدِنِسْ"
@@ -14636,16 +15375,17 @@
   "text": "نِخَاو پُو إِنْ مِفِكَاتْ مَاوتْ خِرْ حَرْ مُو"
  },
  "p:wc121": {
-  "file": "4fab2cd253f6bbf07c6ed35fd7c49f8d.mp3",
-  "heard_ar": "أحان ريدنف سي أيرشتيو",
+  "file": "3ff5b3a64a7d25bfe6358e5527f16f8b.mp3",
+  "heard_ar": "Ahaen Redinef C. Ershityu",
   "heard_en": "",
   "ipa": "ʕaħaʕɛn rɛdinɛf si ɛr ʃɛtiu",
   "lang": "ar",
   "latin": "ʿaḥaʿen redinef si er shetiu",
   "passed": false,
-  "score": 0.75,
-  "seed": null,
-  "text": "عَحَعِنْ رِدِينِفْ سِي إِرْ شِتِيو"
+  "pinned": true,
+  "score": 0.56,
+  "seed": 11,
+  "text": "عَحَعِنْ رِدِينِفْ سِي إِرْ شِتِيو |model:eleven_v3"
  },
  "p:wc122": {
   "file": "d4d9015bb12861e1007f46ae1b7b4bb7.mp3",
@@ -14676,19 +15416,21 @@
   "ipa": "mɛri ħɛnɛwi ɛr sɛnɛtif",
   "latin": "meri ḥenewi er senetif",
   "passed": false,
+  "pinned": true,
   "score": 0.82,
   "seed": null,
   "text": "مِرِي حِنِوِي إِرْ سِنِتِيفْ"
  },
  "p:wc127": {
-  "file": "05f71fa218e1e928015beba8eaa27ff8.mp3",
-  "heard_ar": "يس إني خري حبة تحري تبجة قام علخ",
-  "heard_en": "እስ እኔ ኲሪ ሐበት ሐሪ ተብጀጋ መዓለክ",
+  "file": "826af3827e67e723408994bc82f68b53.mp3",
+  "heard_ar": "إس إني خري حبة حرية بجاجة معنخ",
+  "heard_en": "يس إني خري حبة حرية بجاجة معنخ",
   "ipa": "is in ni çɛri ħɛbɛt ħɛri tɛp dʒadʒamʕanχ",
   "latin": "is in ni kheri ḥebet ḥeri tep djadjamʿankh",
   "passed": false,
-  "score": 0.69,
-  "seed": 23,
+  "pinned": true,
+  "score": 0.05,
+  "seed": 11,
   "text": "إِيسْ إِينْ نِي خِرِي حَبِتْ حَرِي تِپْ جَاجَامْعَنْخْ"
  },
  "p:wc130": {
@@ -14699,6 +15441,7 @@
   "lang": "ar",
   "latin": "djadjamʿankh seni iu irni mi na djedenek",
   "passed": false,
+  "pinned": true,
   "score": 0.9,
   "seed": 11,
   "text": "جَاجَامْعَنْخْ سِنِي إِيو إِيرْنِي مِي نَا جِدِنِكْ"
@@ -14759,6 +15502,7 @@
   "lang": "ar",
   "latin": "ʿaḥaʿen djedeni nes",
   "passed": false,
+  "pinned": true,
   "score": 0.69,
   "seed": null,
   "text": "عَحَعِنْ جِدِنِي نِسْ"
@@ -14770,6 +15514,7 @@
   "ipa": "ʕaħaʕɛn dʒɛdɛnɛs ni",
   "latin": "ʿaḥaʿen djedenes ni",
   "passed": false,
+  "pinned": true,
   "score": 0.69,
   "seed": null,
   "text": "عَحَعِنْ جِدِنِسْ نِي"
@@ -14804,6 +15549,7 @@
   "lang": "ar",
   "latin": "ʿaḥaʿen djeden kheri ḥebet ḥeri tep djadjamʿankh djedetenef em ḥekau",
   "passed": false,
+  "pinned": true,
   "score": 0.71,
   "seed": null,
   "text": "عَحَعِنْ جِدِنْ خِرِي حِبِتْ حِرِي تِپْ جَاجَامْعَنْخْ جِدِتِنِفْ إِمْ حِكَاو"
@@ -14816,6 +15562,7 @@
   "lang": "ar",
   "latin": "ʿaḥaʿen redinef remen en mu en pa esh ḥer waʿesen",
   "passed": false,
+  "pinned": true,
   "score": 0.64,
   "seed": null,
   "text": "عَحَعَنْ رِدِينِفْ رِمِنْ إِنْ مُو إِنْ پَا إِشْ حَرْ وَعَسِنْ"
@@ -14828,6 +15575,7 @@
   "lang": "ar",
   "latin": "gemenef pa nekhau waḥ ḥer paqet",
   "passed": false,
+  "pinned": true,
   "score": 0.89,
   "seed": null,
   "text": "گِمِنِفْ پَا نِخَاو وَاحْ حِرْ پَاقِتْ"
@@ -14875,6 +15623,7 @@
   "lang": "ar",
   "latin": "ʿaḥaʿen djedenef djedetenef em ḥekau",
   "passed": false,
+  "pinned": true,
   "score": 0.82,
   "seed": null,
   "text": "عَحَعَنْ جِدِنِفْ جِدِتِنِفْ إِمْ حَكَاو"
@@ -14886,6 +15635,7 @@
   "ipa": "ʕaħaʕɛn inɛnɛf na ɛn mu ɛn pa ɛʃ ɛr ʕaħaʕusɛn",
   "latin": "ʿaḥaʿen inenef na en mu en pa esh er ʿaḥaʿusen",
   "passed": false,
+  "pinned": true,
   "score": 0.69,
   "seed": 11,
   "text": "عَحَعِنْ إِينِنِفْ نَا إِنْ مُو إِنْ پَا إِشْ إِرْ عَحَعُوسِنْ"
@@ -14970,6 +15720,7 @@
   "ipa": "iwa waʕ sɛnɛtʃɛr padʒ sɛnɛwi ɛn ħɛm ɛn nɛsut biti sɛnɛfɛru maʕa χɛru",
   "latin": "iwa waʿ senetjer padj senewi en ḥem en nesut biti seneferu maʿa kheru",
   "passed": false,
+  "pinned": true,
   "score": 0.76,
   "seed": 11,
   "text": "إِيوَا وَعْ سِنِچِرْ پَاجْ سِنِوِي إِنْ حِمْ إِنْ نِسُوتْ بِيتِي سِنِفِرُو مَاعَ خِرُو"
@@ -14981,6 +15732,7 @@
   "ipa": "ħɛnaʕ rɛdit ditu ʃɛnɛs waʕ ħɛnɛqɛt dʒɛwiu waʕ sɛnɛtʃɛr padʒ",
   "latin": "ḥenaʿ redit ditu shenes waʿ ḥeneqet djewiu waʿ senetjer padj",
   "passed": false,
+  "pinned": true,
   "score": 0.81,
   "seed": null,
   "text": "حَنَعْ رِدِيتْ دِيتُو شِنِسْ وَعْ حَنِقِتْ جِوِيو وَعْ سِنِچِرْ پَاجْ"
@@ -15004,6 +15756,7 @@
   "lang": "ar",
   "latin": "iu mani sepef en rekh",
   "passed": false,
+  "pinned": true,
   "score": 0.78,
   "seed": 11,
   "text": "إِيو مَانِي سِپِفْ إِنْ رِخْ"
@@ -15020,16 +15773,17 @@
   "text": "إِيرِينْتُو مِي وِجِتْ نِبِتْ حِمِفْ"
  },
  "p:wc85": {
-  "file": "de93c3a1554b5dcf055863dfbbb3079c.mp3",
-  "heard_ar": "أهابوا إيرين بو فرا إرمدوت كدف",
-  "heard_en": "Aha po irin bao fra irme dood gedef",
+  "file": "f1c46e2203e4b7ea5e044f3614813b3e.mp3",
+  "heard_ar": "أحاپو إيرينبوف را إرميدو جيتيف",
+  "heard_en": "Ahabu Erenbauw Ra Irmidut Jidew",
   "ipa": "ʕaħaʕ pu irɛn bauf raʕ ɛr mɛdut dʒɛdɛf",
   "lang": "ar",
   "latin": "ʿaḥaʿ pu iren bauf raʿ er medut djedef",
   "passed": false,
-  "score": 0.59,
-  "seed": 11,
-  "text": "عَحَعْ پُو إِيرِنْ بَاوفْ رَعْ إِرْ مِدُوتْ جِدِفْ"
+  "pinned": true,
+  "score": 0.44,
+  "seed": null,
+  "text": "عَحَعْ پُو إِيرِنْ بَاوفْ رَعْ إِرْ مِدُوتْ جِدِفْ |model:eleven_v3"
  },
  "p:wc86a": {
   "file": "e2c6079c56879204706f9ce9d9d7a813.mp3",
@@ -15050,6 +15804,7 @@
   "ipa": "ɛm irit çɛri ħɛbɛt ħɛri tɛp dʒadʒamʕanχ",
   "latin": "em irit kheri ḥebet ḥeri tep djadjamʿankh",
   "passed": false,
+  "pinned": true,
   "score": 0.77,
   "seed": null,
   "text": "إِمْ إِيرِيتْ خِرِي حَبِتْ حَرِي تِپْ جَاجَامْعَنْخْ"
@@ -15073,6 +15828,7 @@
   "lang": "ar",
   "latin": "ʿat nebet net per nesut ʿankh wedja seneb",
   "passed": false,
+  "pinned": true,
   "score": 0.92,
   "seed": null,
   "text": "عَتْ نِبِتْ نِتْ پِرْ نِسُوتْ عَنْخْ وِجَا سِنِبْ"
@@ -15117,6 +15873,7 @@
   "ipa": "is in ni çɛri ħɛbɛt ħɛri tɛp sɛçau mɛdʒat dʒadʒamʕanχ",
   "latin": "is in ni kheri ḥebet ḥeri tep sekhau medjat djadjamʿankh",
   "passed": false,
+  "pinned": true,
   "score": 0.66,
   "seed": null,
   "text": "إِيسْ إِينْ نِي خِرِي حِبِتْ حِرِي تِپْ سِخَاو مِجَاتْ جَاجَامْعَنْخْ"
@@ -15150,6 +15907,7 @@
   "ipa": "iu dɛbɛnɛni ʕat nɛbɛt nɛt pɛr nɛsut ʕanχ wɛdʒa sɛnɛb",
   "latin": "iu debeneni ʿat nebet net per nesut ʿankh wedja seneb",
   "passed": false,
+  "pinned": true,
   "score": 0.89,
   "seed": null,
   "text": "إِيو دِبِنِنِي عَتْ نِبِتْ نِتْ پِرْ نِسُوتْ عَنْخْ وِجَا سِنِبْ"
@@ -15195,6 +15953,7 @@
   "lang": "ar",
   "latin": "ḥewia wedja ḥemek er esh en per ʿaa ʿankh wedja seneb",
   "passed": false,
+  "pinned": true,
   "score": 0.86,
   "seed": null,
   "text": "حَوِيآ وِجَا حَمِكْ إِرْ إِشْ إِنْ پِرْ عَا عَنْخْ وِجَا سِنِبْ"
@@ -15973,15 +16732,17 @@
   "text": "سَا"
  },
  "s:G4": {
-  "file": "3190e46a4371596bc3b6b550f7e4a1ae.mp3",
-  "heard_ar": "Two",
+  "file": "5336402237311fdea53e6be088d78dae.mp3",
+  "heard_ar": "Teal",
   "heard_en": "",
   "ipa": "tiu",
+  "lang": "ar",
   "latin": "tiu",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
-  "text": "تِيو"
+  "text": "تِيُو"
  },
  "s:G43": {
   "file": "fa40ccfd7508db983e249198e52548dc.mp3",
@@ -18922,6 +19683,7 @@
   "lang": "ar",
   "latin": "ʿaḥ",
   "passed": false,
+  "pinned": true,
   "score": 0.5,
   "seed": null,
   "text": "عَحْ"
@@ -18936,6 +19698,7 @@
   "lang": "ar",
   "latin": "ʿaḥa",
   "passed": false,
+  "pinned": true,
   "score": 0.5,
   "seed": null,
   "text": "عَحَا"
@@ -18948,6 +19711,7 @@
   "lang": "ar",
   "latin": "ʿaḥaʿ",
   "passed": false,
+  "pinned": true,
   "score": 0.33,
   "seed": 23,
   "text": "عَحَعْ"
@@ -19658,26 +20422,30 @@
   "text": "هَابْ"
  },
  "w:hAj": {
-  "file": "940d7f600ab46147ffae812e6d22646c.mp3",
-  "heard_ar": "Hey",
+  "file": "ad0954a71dc15d144e2fe3916a29331a.mp3",
+  "heard_ar": "Hi",
   "heard_en": "",
   "ipa": "hai",
+  "lang": "ar",
   "latin": "hai",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
-  "text": "هَاي"
+  "text": "هَايْ"
  },
  "w:hAkr": {
-  "file": "7e65acfd6c78f2b2a93d46b8f34ecb5c.mp3",
-  "heard_ar": "hacker",
+  "file": "542597605709a2bcc3da794c94f3d50c.mp3",
+  "heard_ar": "Hacker",
   "heard_en": "",
   "ipa": "hakɛr",
+  "lang": "ar",
   "latin": "haker",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
-  "text": "هَاكِرْ"
+  "text": "هَاكِرْ |model:eleven_v3"
  },
  "w:hbnj": {
   "file": "6aff1b93d4f3f703f64becf6c4c5de5d.mp3",
@@ -20110,14 +20878,16 @@
   "text": "إِينِي إِيتِفْ"
  },
  "w:jnk": {
-  "file": "eaba994b48dba162b111b4f079a85e83.mp3",
-  "heard_ar": "أينك؟",
+  "file": "dfe3a836176e2cf8a247bf202c809fe8.mp3",
+  "heard_ar": "إينيك",
   "heard_en": "",
   "ipa": "inɛk",
+  "lang": "ar",
   "latin": "inek",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
-  "seed": 11,
+  "seed": null,
   "text": "إِينِكْ"
  },
  "w:jnpw": {

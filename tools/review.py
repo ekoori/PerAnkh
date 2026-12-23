@@ -146,7 +146,8 @@ def status_of(row: dict, flags: list, review: dict | None) -> tuple[str, str]:
         return "retake", group
     if verdict == "skip":
         return "skipped", group
-    return ("todo" if group != "other" else "fine"), group
+    # A comment typed before the verdict on a returning clip must not take it out of the queue.
+    return ("todo" if group != "other" or (review or {}).get("history") else "fine"), group
 
 
 def rows_for_page() -> dict:
@@ -184,7 +185,7 @@ def save_review(body: dict) -> dict:
         if old:
             # Keep what was said before about earlier takes: it explains the retakes.
             history = old.pop("history", [])
-            if old.get("verdict") and old.get("chosen_then") != row["chosen"]:
+            if old.get("verdict") and (old.get("chosen_then") != row["chosen"] or status_of(row, [], old)[1] == "changed"):
                 history.append(old)
             if history:
                 entry["history"] = history

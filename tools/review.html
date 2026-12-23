@@ -313,14 +313,21 @@ function takesOf(c) {
   return out;
 }
 
+/** What the form starts from. A clip back for another listen starts clean: its last verdict was about
+ *  other takes, so it is shown as an earlier verdict instead of being filled in, and saved again, for the new ones. */
+function reviewOf(c) {
+  const r = c.review || {};
+  return c.status === "todo" && r.verdict ? { history: [...(r.history || []), r] } : r;
+}
+
 function select(id, opts = {}) {
   const c = state.byId.get(id);
   if (!c) return;
   state.current = id;
   history.replaceState(null, "", `#${encodeURIComponent(id)}`);
   const takes = takesOf(c);
-  const reviewedTake = c.review && c.review.take && takes.some((t) => t.file === c.review.take) ? c.review.take : null;
-  state.take = reviewedTake || c.chosen || (takes[0] && takes[0].file);
+  const reviewed = reviewOf(c).take;
+  state.take = (takes.some((t) => t.file === reviewed) && reviewed) || c.chosen || (takes[0] && takes[0].file);
   for (const li of $("list").children) li.setAttribute("aria-current", String(li.dataset.id === id));
   const cur = $("list").querySelector('[aria-current="true"]'); if (cur) cur.scrollIntoView({ block: "nearest" });
   renderClip(c);
@@ -354,7 +361,8 @@ function heardLine(t) {
 function renderClip(c) {
   const main = $("main");
   const takes = takesOf(c);
-  const review = c.review || {};
+  const review = reviewOf(c);
+  const last = c.status === "todo" && c.review && c.review.verdict ? c.review : null; // back for another listen
   // what it should say
   const say = h("section", { class: "card" },
     h("div", { class: "head" },
@@ -393,6 +401,8 @@ function renderClip(c) {
           h("span", { class: "label" }, label),
           t.file === c.chosen ? h("span", { class: "badge acc" }, "in the app now") : null,
           t.before ? h("span", { class: "badge warn" }, "before") : null,
+          last && t.file === last.take ? h("span", { class: "badge bad" }, last.verdict === "ok" ? "your last pick" : "you turned this down") : null,
+          last && !(last.takes_then || []).includes(t.file) ? h("span", { class: "badge acc" }, "new") : null,
           t.text ? h("span", { class: `badge ${t.passed ? "ok" : "bad"}` }, t.passed ? "passes check" : `fails check ${t.score ?? ""}`) : null,
           t.text ? h("span", { class: "badge" }, t.lang === "ar" ? "told: Arabic" : "older recording") : null,
           t.text && t.text.includes(" |model:") ? h("span", { class: "badge acc" }, t.text.split(" |model:")[1].replace("eleven_", "")) : null,
@@ -438,7 +448,7 @@ function renderClip(c) {
 let saveTimer = null;
 function queueSave() { clearTimeout(saveTimer); $("saved").textContent = "Saving…"; saveTimer = setTimeout(() => send(currentVerdict()), 600); }
 function flushSave() { clearTimeout(saveTimer); return send(currentVerdict()); }
-function currentVerdict() { const c = state.byId.get(state.current); return c && c.review ? c.review.verdict : null; }
+function currentVerdict() { const c = state.byId.get(state.current); return (c && reviewOf(c).verdict) || null; }
 
 async function send(v) {
   const c = state.byId.get(state.current);
