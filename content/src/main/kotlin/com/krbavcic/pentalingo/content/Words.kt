@@ -12,7 +12,8 @@ private fun word(
     accepts: List<String> = emptyList(),
     note: String? = null,
     det: String? = null,
-) = WordItem("w:$key", translit, mdc, gloss, pos, accepts, note, det)
+    person: Boolean = false,
+) = WordItem("w:$key", translit, mdc, gloss, pos, accepts, note, det, person = person)
 
 internal val WORDS: List<WordItem> = listOf(
     // ---- first words, spelled by sound ----------------------------------------------------------
@@ -155,7 +156,7 @@ internal val WORDS: List<WordItem> = listOf(
     word("HAtja", "ḥꜣtj-ꜥ", "F4:X1*Z4-D36", "count", Pos.NOUN, listOf("mayor", "governor", "nobleman"),
         note = "Literally “foremost of arm”: a provincial governor, or simply a nobleman."),
     word("xwnjnpw", "ḫw-n-jnpw", "Aa1-G43-N35-M17-N35:Q3-G43-E16-A1", "Khun-Anup", Pos.NAME,
-        listOf("Khunanup"), note = "“Protected by Anubis”: the eloquent peasant himself.", det = "A1"),
+        listOf("Khunanup"), note = "“Protected by Anubis”: the eloquent peasant himself.", det = "A1", person = true),
 
     // ---- the commonest words ------------------------------------------------------------------
     word("suff", "=f", "I9", "his", Pos.PRONOUN, listOf("him", "he", "its", "it"),
@@ -352,7 +353,7 @@ internal val WORDS: List<WordItem> = listOf(
     word("mAa", "mꜣꜥ", "U1-Aa11", "true", Pos.ADJECTIVE, listOf("truly", "real", "genuine", "right", "just"),
         note = "Sickle and plinth both write mꜣꜥ; together they leave no doubt. mꜣꜥt, Maat, is what is true."),
     word("Kay", "ky", "V31-M17-M17-A1", "Ky", Pos.NAME, listOf("Kay"),
-        note = "The herald’s name is written like ky, “another”, with the seated man to show it is a man’s.", det = "A1"),
+        note = "The herald’s name is written like ky, “another”, with the seated man to show it is a man’s.", det = "A1", person = true),
     word("Xrthrw", "ẖrt-hrw", "T28:D21-X1-N5", "daily course", Pos.NOUN,
         listOf("course of the day", "daily needs", "daily", "the course of the day"),
         note = "ẖrt, “what belongs to”, and hrw, “day”: what each day brings. ẖrt is spelled as usual; hrw is written with the sun disk alone. m ẖrt-hrw nt rꜥ nb, “in the course of every day”, means always."),
@@ -376,7 +377,7 @@ internal val WORDS: List<WordItem> = listOf(
     word("msj", "msj", "F31-S29", "to give birth", Pos.VERB, listOf("bear", "be born", "born of", "give birth to", "born"),
         note = "Three fox skins write ms. msj.n Mrtj, “whom Merti bore”: stelae name a man’s mother."),
     word("Mrtj", "mrtj", "U7:D21-X1-M17-B1", "Merti", Pos.NAME, listOf("Merit", "Meryti"),
-        note = "Ky’s mother.", det = "B1"),
+        note = "Ky’s mother.", det = "B1", person = true),
 
     // ---- Beloved of the god: Imeny’s praise of Osiris -------------------------------------------
     word("jAw", "jꜣw", "M17-G1-A30", "praise", Pos.NOUN, listOf("adoration", "worship", "hymn", "praises"),
@@ -410,13 +411,13 @@ internal val WORDS: List<WordItem> = listOf(
     word("mSa", "mšꜥ", "G17-N37:D36-A12", "army", Pos.NOUN, listOf("troops", "soldiers", "expedition", "the army"),
         note = "The soldier with bow and quiver marks it. Middle Kingdom armies also quarried stone and dragged it home.", det = "A12"),
     word("jmny", "jmny", "M17-Y5:N35-M17-M17-A1", "Imeny", Pos.NAME, listOf("Ameny", "Imeni"),
-        note = "Short for Amenemhat, the name of the king who founded the 12th Dynasty, and of many of his officials.", det = "A1"),
+        note = "Short for Amenemhat, the name of the king who founded the 12th Dynasty, and of many of his officials.", det = "A1", person = true),
     word("qbw", "qbw", "N29-D58-G43-B1", "Qebu", Pos.NAME, listOf("Kebu"),
-        note = "Imeny’s mother.", det = "B1"),
+        note = "Imeny’s mother.", det = "B1", person = true),
     word("jtt", "jtt", "M17-X1:X1-B1", "Itet", Pos.NAME, listOf("Itit", "Iteti"),
-        note = "Imeny’s wife.", det = "B1"),
+        note = "Imeny’s wife.", det = "B1", person = true),
     word("sAtjm", "sꜣt-jm", "G39-X1-M17-G17-B1", "Satim", Pos.NAME, listOf("Sat-im", "Satiam"),
-        note = "Itet’s mother. sꜣt is “daughter”: many women’s names begin with it.", det = "B1"),
+        note = "Itet’s mother. sꜣt is “daughter”: many women’s names begin with it.", det = "B1", person = true),
 
     // ---- may the officials say: the stela of Antef ----------------------------------------------
     word("sr", "sr", "S29-D21-A21", "official", Pos.NOUN, listOf("noble", "magistrate", "dignitary", "officials", "nobleman"),
@@ -510,9 +511,9 @@ internal val WORDS: List<WordItem> = listOf(
         note = "The inner rooms of the palace, where the king received his officials. Its overseer, jmj-rꜣ ꜥẖnwtj, was the chamberlain.",
         det = "O1"),
     word("jnjjtf", "jnj-jt=f", "W25-N35-X1-I9-A1", "Antef", Pos.NAME, listOf("Intef", "Inyotef"),
-        note = "“His father has brought him”: a Theban name, borne by kings of the 11th Dynasty and many officials after.", det = "A1"),
+        note = "“His father has brought him”: a Theban name, borne by kings of the 11th Dynasty and many officials after.", det = "A1", person = true),
     word("znt", "znt", "O34-N35:X1-B1", "Senet", Pos.NAME, listOf("Senit"),
-        note = "Antef’s mother.", det = "B1"),
+        note = "Antef’s mother.", det = "B1", person = true),
 
     // ---- Going forth by day: my heart, my mother ------------------------------------------------
     word("mn2", "mn", "Y5:N35-A1", "so-and-so", Pos.NOUN, listOf("N", "NN", "such-and-such", "so and so"),
@@ -1086,7 +1087,7 @@ internal val WORDS: List<WordItem> = listOf(
     word("zXAw", "zẖꜣw", "Y3-A1", "scribe", Pos.NOUN, listOf("writer", "writing", "the scribe"),
         note = "Palette, water pot and pen: zẖꜣ is writing, and the man who writes.", det = "A1"),
     word("jmnaA", "jmn-ꜥꜣ", "M17-Y5:N35-O29-D36-G1-Y1-A1", "Amenaa", Pos.NAME, listOf("Ameny-aa"),
-        note = "The scribe who copied the Shipwrecked Sailor, and signed it.", det = "A1"),
+        note = "The scribe who copied the Shipwrecked Sailor, and signed it.", det = "A1", person = true),
 
     // ---- The Teachings: words that last -----------------------------------------------------------
     word("sxr", "sḫr", "O34-Aa1-D21-Y1", "plan", Pos.NOUN, listOf("plans", "counsel", "conduct", "affairs"),
@@ -1204,11 +1205,11 @@ internal val WORDS: List<WordItem> = listOf(
 
     // ---- Westcar: a wonder in Sneferu’s time -------------------------------------------------------
     word("bAwfra", "bꜣw=f-rꜥ", "N5-G29*G29*G29-I9-A1", "Bauefre", Pos.NAME, listOf("Baufre", "Bauefra"),
-        note = "“His power is Ra’s”: a son of King Khufu. Ra is written first, out of respect.", det = "A1"),
+        note = "“His power is Ra’s”: a son of King Khufu. Ra is written first, out of respect.", det = "A1", person = true),
     word("snfrw", "snfrw", "<S29-F35-I9-D21-G43>", "Sneferu", Pos.NAME, listOf("Snefru", "Snofru"),
         note = "Khufu’s father, builder of the first true pyramids. In later stories, the kindly king."),
     word("DAdAmanx", "ḏꜣḏꜣ-m-ꜥnḫ", "U28-G1-U28-G1-D1:Z1-G17-S34-N35:Aa1-A1", "Djadjaemankh", Pos.NAME, listOf("Djadjaemonkh"),
-        note = "A magician: Sneferu’s chief lector priest. ḏꜣḏꜣ is the head, written with D1.", det = "A1"),
+        note = "A magician: Sneferu’s chief lector priest. ḏꜣḏꜣ is the head, written with D1.", det = "A1", person = true),
     word("at2", "ꜥt", "D36:X1-O1", "room", Pos.NOUN, listOf("chamber", "rooms", "hall"),
         note = "Written like ꜥt, “limb”, with the house O1: a room.", det = "O1"),
     word("bjAyt", "bjꜣyt", "D58-M17-W10-F18-M17-M17-X1-Y1-Z2", "wonder", Pos.NOUN, listOf("marvel", "miracle", "a wonder"),

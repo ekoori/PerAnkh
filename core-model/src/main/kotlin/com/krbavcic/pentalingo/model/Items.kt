@@ -90,6 +90,11 @@ data class WordItem(
     val determinative: String? = null,
     /** Other correct spellings, for spelling exercises. */
     val variants: List<String> = emptyList(),
+    /**
+     * Someone's own name: the herald Ky, his mother Merti, a scribe. Not a god's, a king's or a
+     * place's, so nobody knows it before it is taught, and it is never a word to sound out.
+     */
+    val person: Boolean = false,
 ) : Item {
     override val kind get() = ItemKind.WORD
 }

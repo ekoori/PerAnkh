@@ -413,12 +413,14 @@ internal class Planner(
      * An untaught word made only of signs the learner has met, to be sounded out — offered once
      * per lesson at most, and dropped at run time if the learner is struggling. Words sounded out
      * least often come first: early in the course only a few words qualify, and the same one
-     * lesson after lesson stops being a puzzle.
+     * lesson after lesson stops being a puzzle. Never someone's own name: sounded out, the herald
+     * Ky comes to ky, "Ky", which tells nobody anything. Gods, kings and places are names a
+     * learner can know, and the puzzles Champollion solved.
      */
     private fun stretchWord(newItems: List<String>): WordItem? {
         val met = (progress.memories.keys + newItems).toSet()
         val candidates = course.words.filter { w ->
-            w.id !in met && course.lessonTeaching(w.id) != null && Translit.letters(w.translit).size >= 2 &&
+            w.id !in met && !w.person && course.lessonTeaching(w.id) != null && Translit.letters(w.translit).size >= 2 &&
                 readsInOrder(course, w) &&
                 Mdc.parse(w.mdc).signs.all { code ->
                     val sign: SignItem? = course.signFor(code)

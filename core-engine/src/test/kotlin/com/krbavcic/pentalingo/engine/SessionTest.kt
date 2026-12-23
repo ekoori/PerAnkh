@@ -1,6 +1,9 @@
 package com.krbavcic.pentalingo.engine
 
+import com.krbavcic.pentalingo.model.Lesson
+import com.krbavcic.pentalingo.model.Pos
 import com.krbavcic.pentalingo.model.Progress
+import com.krbavcic.pentalingo.model.WordItem
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -168,6 +171,32 @@ class SessionTest {
         }
         assertTrue("never sounded anything out", offered.isNotEmpty())
         assertEquals(setOf("w:Hna"), offered.toSet())
+    }
+
+    @Test
+    fun `nobody's own name is a word to sound out`() {
+        // jtj, Iti, is written with signs met by lesson 3 and has never been sounded out, so it
+        // comes before ḥnꜥ, jn and pt; but only as long as it is not someone's own name.
+        val worn = mapOf(
+            ExerciseFactory.soundedOut("w:jn") to 3,
+            ExerciseFactory.soundedOut("w:pt") to 2,
+            ExerciseFactory.soundedOut("w:Hna") to 1,
+        )
+        val before = afterLessons("l1", "l2")
+        val p = before.copy(counters = before.counters + worn)
+        val now = t0 + 10 * day
+        fun offered(name: WordItem): Set<String> {
+            val unit = course.units.single()
+            val names = Lesson("l7", "Names", "Names", "A1", teach = listOf(name.id))
+            val withName = course.copy(units = listOf(unit.copy(lessons = unit.lessons + names)), items = course.items + name)
+            return (1L..8L).flatMap { seed ->
+                val s = Session.forLesson(withName, p, Fixture.lesson3, now, seed = seed, clock = { now })
+                play(s).map { it.first }.filter { it.kind == ExerciseKind.SOUND_OUT }.map { it.itemId }
+            }.toSet()
+        }
+        val iti = WordItem("w:jtj", "jtj", "M17-X1-M17-A1", "Iti", Pos.NAME, determinative = "A1")
+        assertEquals(setOf("w:jtj"), offered(iti.copy(person = false)))
+        assertEquals(setOf("w:Hna"), offered(iti.copy(person = true)))
     }
 
     @Test

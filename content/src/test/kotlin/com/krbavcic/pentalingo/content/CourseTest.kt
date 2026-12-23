@@ -12,6 +12,7 @@ import com.krbavcic.pentalingo.engine.solution
 import com.krbavcic.pentalingo.model.ConceptItem
 import com.krbavcic.pentalingo.model.LessonRecord
 import com.krbavcic.pentalingo.model.PhraseItem
+import com.krbavcic.pentalingo.model.Pos
 import com.krbavcic.pentalingo.model.Progress
 import com.krbavcic.pentalingo.model.SignItem
 import com.krbavcic.pentalingo.model.SignRole
@@ -184,6 +185,19 @@ class CourseTest {
             assertNotNull("${word.id}: no sign item for $det", sign)
             assertTrue("${word.id}: $det is not a determinative", sign!!.role == SignRole.DETERMINATIVE || sign.role == SignRole.LOGOGRAM)
         }
+    }
+
+    @Test
+    fun `a name written as a man's or a woman's is marked as someone's own`() {
+        // Sound it out never gives someone's own name, which nobody knows untaught. A name with the
+        // seated man or woman and no cartouche is one, unless it is a goddess's: Isis has the woman.
+        val goddesses = setOf("w:Ast")
+        val unmarked = course.words.filter { w ->
+            w.pos == Pos.NAME && w.determinative in setOf("A1", "B1") && '<' !in w.mdc && w.id !in goddesses && !w.person
+        }.map { it.id }
+        assertTrue("someone's own name, not marked: $unmarked", unmarked.isEmpty())
+        val misplaced = course.words.filter { it.person && (it.pos != Pos.NAME || '<' in it.mdc) }.map { it.id }
+        assertTrue("marked as someone's own name, but not one: $misplaced", misplaced.isEmpty())
     }
 
     @Test
