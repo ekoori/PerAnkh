@@ -2,6 +2,7 @@ package com.krbavcic.pentalingo.content
 
 import com.krbavcic.pentalingo.engine.Answer
 import com.krbavcic.pentalingo.engine.Arrange
+import com.krbavcic.pentalingo.engine.Checker
 import com.krbavcic.pentalingo.engine.ExerciseFactory
 import com.krbavcic.pentalingo.engine.ExerciseKind
 import com.krbavcic.pentalingo.engine.Knowledge
@@ -9,11 +10,14 @@ import com.krbavcic.pentalingo.engine.MultipleChoice
 import com.krbavcic.pentalingo.engine.Outcome
 import com.krbavcic.pentalingo.engine.ReadText
 import com.krbavcic.pentalingo.engine.Recording
+import com.krbavcic.pentalingo.engine.ReviewMode
 import com.krbavcic.pentalingo.engine.Session
+import com.krbavcic.pentalingo.engine.Spell
 import com.krbavcic.pentalingo.engine.Teach
 import com.krbavcic.pentalingo.engine.solution
 import com.krbavcic.pentalingo.model.ConceptItem
 import com.krbavcic.pentalingo.model.LessonRecord
+import com.krbavcic.pentalingo.model.Memory
 import com.krbavcic.pentalingo.model.PhraseItem
 import com.krbavcic.pentalingo.model.Pos
 import com.krbavcic.pentalingo.model.Progress
@@ -402,6 +406,46 @@ class CourseTest {
         // Chapter 5 is read in three parts; lines it repeats from before wait for the parts they stand in.
         assertEquals(upTo("t:punt", "p:pu130b"), shown.getValue("t:punt")[0])
         assertEquals(upTo("t:punt", "p:pu149"), shown.getValue("t:punt")[1])
+    }
+
+    @Test
+    fun `a hard review can ask every word and sentence, fairly and without help`() {
+        val known = Progress(memories = course.items.associate { it.id to Memory(20.0, 5.0, t0, t0, bestTier = 4) })
+        val factory = ExerciseFactory(course, Knowledge(course, known, t0), Random(5))
+        val checker = Checker(course)
+        fun means(w: WordItem) = (listOf(w.gloss) + w.accepts).map { it.lowercase() }
+        val problems = mutableListOf<String>()
+        for (mode in listOf(ReviewMode.ENGLISH, ReviewMode.TRANSLITERATION)) {
+            for (item in course.items.filter { it is WordItem || (it is PhraseItem && mode == ReviewMode.ENGLISH) }) {
+                for (reading in listOf(true, false)) for (tier in 1..4) {
+                    val ex = factory.makeHard(item, mode, reading, tier)
+                    if (ex == null) {
+                        problems += "$mode ${item.id}: nothing to ask"
+                        continue
+                    }
+                    val at = "$mode ${ex.kind} ${item.id}"
+                    if (checker.check(ex, ex.solution()).outcome != Outcome.CORRECT) problems += "$at: its own answer is not accepted"
+                    val prompt = when (ex) {
+                        is MultipleChoice -> ex.prompt
+                        is Arrange -> ex.prompt
+                        else -> (ex as Spell).prompt
+                    }
+                    val given = if (mode == ReviewMode.ENGLISH) prompt.translit ?: prompt.audio else prompt.text
+                    if (given != null) problems += "$at gives away $given"
+                    // Another word that fits the question must not be there to be marked wrong.
+                    if (item is WordItem && ex is MultipleChoice) for (choice in ex.choices.filterIndexed { i, _ -> i != ex.correct }) {
+                        val other = course.require(choice.itemId!!) as WordItem
+                        val fits = when {
+                            prompt.mdc != null -> other.mdc == item.mdc
+                            mode == ReviewMode.ENGLISH -> means(other).any { it in means(item) }
+                            else -> Translit.normalize(other.translit) == Translit.normalize(item.translit)
+                        }
+                        if (fits) problems += "$at: ${other.id} fits too"
+                    }
+                }
+            }
+        }
+        assertTrue(problems.distinct().take(20).joinToString("\n"), problems.isEmpty())
     }
 
     @Test

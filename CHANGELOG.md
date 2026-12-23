@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Hard review, a new button under the review on the Path once you have learned eight words: twelve
+  questions from everything learned, what you remember least first, with less to go on. Choose
+  hieroglyphs and English (words and sentences, with no transliteration and no sound until you have
+  answered) or hieroglyphs and transliteration (words, with no English). Half the questions show
+  you hieroglyphs and half ask for them; words you know well may have to be spelled, but only where
+  a single word can be meant: four words are "you".
+- In the Library, tap what a line says to open its card from the lesson: word by word, with the
+  sounds and the note, and which lesson it comes from.
+- In any question that asks for a word by its meaning, a word that can mean the same is no longer
+  among the wrong answers.
 - In the version from GitHub, turning on "Tell me when a new version is out" (Settings → About) no
   longer stops the app on Android 14 and later, after which it would not open again until its data
   was cleared. The daily look now has the permission Android asks of a job that waits for a

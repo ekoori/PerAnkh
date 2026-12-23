@@ -31,10 +31,13 @@ import com.krbavcic.pentalingo.core.ui.Chip
 import com.krbavcic.pentalingo.core.ui.Glyphs
 import com.krbavcic.pentalingo.core.ui.glyphPaint
 import com.krbavcic.pentalingo.core.ui.IconKind
+import com.krbavcic.pentalingo.core.ui.Interlinear
+import com.krbavcic.pentalingo.core.ui.LocalGlyphColours
 import com.krbavcic.pentalingo.core.ui.Palette
 import com.krbavcic.pentalingo.core.ui.ReportFlag
 import com.krbavcic.pentalingo.core.ui.RoundIconButton
 import com.krbavcic.pentalingo.core.ui.Rubric
+import com.krbavcic.pentalingo.core.ui.TintLegend
 import com.krbavcic.pentalingo.core.ui.Type
 import com.krbavcic.pentalingo.core.ui.Voice
 import com.krbavcic.pentalingo.core.ui.describeItem
@@ -42,6 +45,7 @@ import com.krbavcic.pentalingo.engine.Awards
 import com.krbavcic.pentalingo.engine.Knowledge
 import com.krbavcic.pentalingo.engine.Numerals
 import com.krbavcic.pentalingo.engine.distinctReadings
+import com.krbavcic.pentalingo.engine.grammarTints
 import com.krbavcic.pentalingo.engine.readingsInWord
 import com.krbavcic.pentalingo.engine.SignReading
 import com.krbavcic.pentalingo.engine.soundIn
@@ -49,7 +53,9 @@ import com.krbavcic.pentalingo.engine.soundTint
 import com.krbavcic.pentalingo.engine.itemTints
 import com.krbavcic.pentalingo.model.Award
 import com.krbavcic.pentalingo.model.ConceptItem
+import com.krbavcic.pentalingo.model.GlyphColours
 import com.krbavcic.pentalingo.model.Memory
+import com.krbavcic.pentalingo.model.PhraseItem
 import com.krbavcic.pentalingo.model.SignItem
 import com.krbavcic.pentalingo.model.SignRole
 import com.krbavcic.pentalingo.model.WordItem
@@ -186,6 +192,45 @@ fun WordDetail(k: Knowledge, word: WordItem, voice: Voice) {
     }
 }
 
+/** Which lesson taught an item. */
+@Composable
+private fun LessonLine(k: Knowledge, id: String) {
+    val lesson = k.course.lessonTeaching(id) ?: return
+    Text("From lesson ${lesson.id.removePrefix("l")}, ${lesson.title}", style = Type.small)
+}
+
+/**
+ * A line of a text, opened from the library: the card its lesson began with, for going back to how
+ * the line is built once the lesson is long done.
+ */
+@Composable
+fun PhraseDetail(k: Knowledge, phrase: PhraseItem, voice: Voice) {
+    val course = k.course
+    val tints = remember(phrase) { phrase.tokens.map { grammarTints(course, it) } }
+    SheetColumn {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Rubric("Phrase", Modifier.weight(1f))
+            ReportFlag({ mapOf("screen" to "reader", "card" to "phrase") + describeItem(course, phrase.id, voice) })
+        }
+        Interlinear(phrase, course, tints, voice)
+        if (LocalGlyphColours.current == GlyphColours.BY_ROLE) TintLegend(tints.flatten().toSet())
+        Text(phrase.translation.replaceFirstChar { it.uppercase() }, style = Type.title)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(Translit.display(phrase.translit), style = Type.translit)
+                Text("said “${Pronounce.latin(phrase.translit)}”", style = Type.bodySoft)
+            }
+            if (voice.has(phrase.id)) RoundIconButton(IconKind.SPEAKER, { voice.play(phrase.id) }, description = "Hear the line")
+        }
+        phrase.literal?.let { Text("Word for word: $it", style = Type.bodySoft.copy(fontStyle = FontStyle.Italic)) }
+        phrase.note?.let { Text(Translit.display(it), style = Type.body) }
+        Text("Tap a word to hear it alone.", style = Type.small)
+        // A line can be read before its own lesson, once all its words are known from elsewhere.
+        if (k.isIntroduced(phrase.id)) LessonLine(k, phrase.id)
+        MemoryLine(k, phrase.id)
+    }
+}
+
 @Composable
 fun AwardDetail(k: Knowledge, award: Award) {
     val earned = award.id in k.progress.awards
@@ -234,9 +279,7 @@ fun ConceptDetail(k: Knowledge, concept: ConceptItem, voice: Voice) {
         concept.mdc?.let { Glyphs(it, quadrat = 56.dp, mirrored = concept.mirrored, color = paint) }
         Text(Translit.display(concept.body), style = Type.body)
         concept.table?.let { com.krbavcic.pentalingo.core.ui.GrammarTableView(it, glyphColor = paint, course = k.course, voice = voice) }
-        k.course.lessonTeaching(concept.id)?.let { lesson ->
-            Text("From lesson ${lesson.id.removePrefix("l")}, ${lesson.title}", style = Type.small)
-        }
+        LessonLine(k, concept.id)
         MemoryLine(k, concept.id)
     }
 }

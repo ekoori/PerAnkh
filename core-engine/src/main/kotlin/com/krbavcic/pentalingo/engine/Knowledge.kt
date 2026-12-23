@@ -8,6 +8,7 @@ import com.krbavcic.pentalingo.model.MemoryState
 import com.krbavcic.pentalingo.model.PhraseItem
 import com.krbavcic.pentalingo.model.Progress
 import com.krbavcic.pentalingo.model.ReadingText
+import com.krbavcic.pentalingo.model.WordItem
 import com.krbavcic.pentalingo.script.Mdc
 
 /** How much of a text the learner could read right now. */
@@ -71,6 +72,15 @@ class Knowledge(val course: Course, val progress: Progress, val now: Long) {
         .filter { (_, m) -> m.retrievability(now) < DUE_RECALL }
         .sortedBy { (_, m) -> m.retrievability(now) }
         .mapNotNull { (id, _) -> course[id] }
+
+    /**
+     * Everything a review in [mode] can ask, what is remembered least first: a hard review is about
+     * words, and in English about sentences too. Asked again the same day it goes on to the next
+     * ones, because what was just answered is remembered best.
+     */
+    fun reviewable(mode: ReviewMode): List<Item> = progress.memories.keys.mapNotNull { course[it] }
+        .filter { mode == ReviewMode.MIXED || it is WordItem || (it is PhraseItem && mode == ReviewMode.ENGLISH) }
+        .sortedBy { recall(it.id) }
 
     fun fadingCount(): Int = progress.memories.values.count {
         it.state(now) == MemoryState.FADING

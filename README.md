@@ -28,6 +28,8 @@ and opens when you get there.
   still know it.
 - **Mistakes are part of it.** No hearts, no game over. Every mistake is explained, and a near
   miss, like the right signs in the wrong order, counts as a near miss rather than a failure.
+- **Test yourself without help.** A hard review asks for everything you have learned with the
+  transliteration left out, or the English, and shows you which words you really know.
 - **You work things out.** "Sound it out" shows you a word you were never taught, made of signs
   you know, and you read it, the way Champollion deciphered the script.
 - **Real texts, real progress.** The library holds real inscriptions with the words you know

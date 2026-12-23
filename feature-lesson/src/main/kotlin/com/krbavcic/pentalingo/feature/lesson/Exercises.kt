@@ -258,7 +258,7 @@ internal fun ChoiceExercise(
     }
 }
 
-private val AUDIO_KINDS = setOf(ExerciseKind.LISTEN_TO_SIGN, ExerciseKind.LISTEN_TO_WORD, ExerciseKind.SOUND_TO_SIGN)
+private val AUDIO_KINDS = setOf(ExerciseKind.LISTEN_TO_SIGN, ExerciseKind.LISTEN_TO_WORD, ExerciseKind.SOUND_TO_SIGN, ExerciseKind.SOUND_TO_WORD)
 
 @Composable
 private fun TileFaceSmall(choice: Choice, course: Course, glyphSize: androidx.compose.ui.unit.Dp = 38.dp) {

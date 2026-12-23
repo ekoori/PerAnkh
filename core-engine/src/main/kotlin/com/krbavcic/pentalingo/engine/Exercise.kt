@@ -19,6 +19,8 @@ enum class ExerciseKind(val tier: Int) {
     MEANING_TO_WORD(2),
     LISTEN_TO_WORD(2),
     SOUND_OUT(2),
+    WORD_TO_SOUND(1),
+    SOUND_TO_WORD(2),
     TRANSLITERATE(3),
     DETERMINATIVE(3),
     SPELL(4),
@@ -84,7 +86,7 @@ sealed interface Exercise {
 
 private val HINTABLE = setOf(
     ExerciseKind.WORD_TO_MEANING, ExerciseKind.TRANSLITERATE, ExerciseKind.PHRASE_TO_MEANING,
-    ExerciseKind.ARRANGE_TRANSLATION, ExerciseKind.READ_NUMBER,
+    ExerciseKind.ARRANGE_TRANSLATION, ExerciseKind.READ_NUMBER, ExerciseKind.WORD_TO_SOUND,
 )
 
 /** A card that teaches; not graded. */

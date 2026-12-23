@@ -63,6 +63,8 @@ import com.krbavcic.pentalingo.core.ui.RoundIconButton
 import com.krbavcic.pentalingo.core.ui.Rubric
 import com.krbavcic.pentalingo.core.ui.Type
 import com.krbavcic.pentalingo.engine.Knowledge
+import com.krbavcic.pentalingo.engine.ReviewMode
+import com.krbavcic.pentalingo.engine.Session
 import com.krbavcic.pentalingo.model.Course
 import com.krbavcic.pentalingo.model.CourseSection
 import com.krbavcic.pentalingo.model.CourseUnit
@@ -146,6 +148,7 @@ fun PathScreen(
     now: Long,
     onOpenLesson: (Lesson) -> Unit,
     onReview: () -> Unit,
+    onHardReview: () -> Unit,
     onSettings: () -> Unit,
     modifier: Modifier = Modifier,
     revealAll: Boolean = false,
@@ -187,7 +190,7 @@ fun PathScreen(
                 Header(knowledge, progress, next, onSettings)
             }
             item {
-                ReviewCard(knowledge, progress, onReview)
+                ReviewCard(knowledge, progress, onReview, onHardReview)
             }
             items(rows, key = { it.key }) { row ->
                 when (row) {
@@ -359,12 +362,15 @@ private fun Stat(sign: String, value: String, label: String, modifier: Modifier 
 /**
  * The review prompt. Fading ink is the metaphor and the truth: what is not revisited fades, and a
  * review re-inks it. Nothing is lost by skipping a day except a little colour.
+ *
+ * The hard review waits below it, fading or not: it is for finding out what is really known.
  */
 @Composable
-private fun ReviewCard(knowledge: Knowledge, progress: Progress, onReview: () -> Unit) {
+private fun ReviewCard(knowledge: Knowledge, progress: Progress, onReview: () -> Unit, onHardReview: () -> Unit) {
     if (progress.memories.isEmpty()) return
     val fading = knowledge.fadingCount()
     val due = knowledge.due().size
+    val hard = remember(knowledge) { knowledge.reviewable(ReviewMode.TRANSLITERATION).size >= Session.HARD_REVIEW_MIN }
     Column(
         Modifier
             .fillMaxWidth()
@@ -384,7 +390,17 @@ private fun ReviewCard(knowledge: Knowledge, progress: Progress, onReview: () ->
             PaintButton("Re-ink them", onReview, Modifier.fillMaxWidth())
         } else {
             Text("Nothing is fading.", style = Type.heading)
-            Text("Reviewing what you already remember well does little. Come back when the ink fades — or carry on below.", style = Type.bodySoft)
+            Text(
+                if (hard) "An ordinary review would do little now. Carry on below, or see what you still know with less help."
+                else "Reviewing what you already remember well does little. Come back when the ink fades — or carry on below.",
+                style = Type.bodySoft,
+            )
+        }
+        if (hard) {
+            PaintButton(
+                "Hard review", onHardReview, Modifier.fillMaxWidth(),
+                pigment = Palette.Pigment(Palette.sheetDeep, Palette.edge, Palette.sheet), textColor = Palette.lapisDeep,
+            )
         }
     }
 }

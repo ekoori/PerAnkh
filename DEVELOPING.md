@@ -76,6 +76,14 @@ built from their tiles as a learner would) and a careless one (nothing may get s
   "Sound it out" never gives a private person's name (`WordItem.person`). Where several words share
   one English meaning, as the four for "you" do, the explanation adds the word's note, which says
   who is meant.
+- **Hard reviews hold something back.** Lesson questions lean on each other: a sentence shows its
+  transliteration, a word to transliterate its meaning. `ReviewMode.ENGLISH` asks words and
+  sentences with no transliteration or sound, `ReviewMode.TRANSLITERATION` asks words with no
+  English (`Session.forHardReview`). The pool is everything learned, weakest first
+  (`Knowledge.reviewable`), so sitting after sitting reaches every word; questions read the signs
+  and write them by turns (`Planned.reading`). Without the other half some words have twins, so
+  `ExerciseFactory` spells only a word that nothing else could be meant by, and never offers a
+  synonym or homophone as wrong. `CourseTest` asks every word and sentence of the course both ways.
 - **Transfer, not just recall.** "Sound it out" exercises show a word you were never taught, built
   only from signs you know — Champollion's method — preferring the words sounded out least.
 - **Progress that means something.** The path counts signs, words and *texts you can read*. The

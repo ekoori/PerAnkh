@@ -15,7 +15,29 @@ import kotlin.random.Random
 /** Why an exercise is in the queue; it decides how hard the exercise is. */
 enum class Origin { TEACH, NEW_FIRST, NEW_SECOND, REVIEW, REASK, PAIRS, STRETCH, READ }
 
-data class Planned(val itemId: String, val origin: Origin, val textId: String? = null)
+/**
+ * @property reading in a hard review, whether the signs are the question (true) or the answer. Such
+ *   a review asks both ways round, by turns.
+ */
+data class Planned(val itemId: String, val origin: Origin, val textId: String? = null, val reading: Boolean = true)
+
+/**
+ * What a review asks, and what it holds back.
+ *
+ * A lesson's questions lean on each other: a sentence shows its transliteration above the English,
+ * a word to transliterate shows its meaning. That helps while learning, and hides which words are
+ * not really known. A hard review leaves one of the two out until the question is answered.
+ */
+enum class ReviewMode {
+    /** The everyday review, of what is fading: every kind of question. */
+    MIXED,
+
+    /** Hieroglyphs and English, both ways, words and sentences: no transliteration and no sound. */
+    ENGLISH,
+
+    /** Hieroglyphs and transliteration, both ways, words only: no English. */
+    TRANSLITERATION,
+}
 
 /** One graded answer, per item credited. */
 data class Attempt(val itemId: String, val tier: Int, val outcome: Outcome, val at: Long)
@@ -65,6 +87,8 @@ class Session private constructor(
     private val rng: Random,
     private val clock: () -> Long,
     plan: List<Planned>,
+    /** For a review, which kind; a lesson is always [ReviewMode.MIXED]. */
+    val mode: ReviewMode = ReviewMode.MIXED,
 ) {
     private val knowledge = Knowledge(course, start, startedAt)
     private val taughtNow = linkedSetOf<String>()
@@ -79,6 +103,7 @@ class Session private constructor(
     private val firstOutcome = mutableMapOf<String, Outcome>()
     private val recent = ArrayDeque<Outcome>()
     private var lastKind: ExerciseKind? = null
+    private var asking: Planned? = null
 
     private val attempts = mutableListOf<Attempt>()
     private val confusions = mutableListOf<Pair<String, String>>()
@@ -132,6 +157,7 @@ class Session private constructor(
             appearances.merge(next.itemId, 1, Int::plus)
             if (exercise !is Teach && exercise !is ReadText) lastKind = exercise.kind
             current = exercise
+            asking = next
             return exercise
         }
         return null
@@ -204,7 +230,7 @@ class Session private constructor(
         // learner's head, short enough that the correction is fresh.
         val at = min(REASK_GAP, queue.size)
         val beforeRead = queue.indexOfFirst { it.origin == Origin.READ }.let { if (it < 0) queue.size else it }
-        queue.add(min(at, beforeRead), Planned(itemId, Origin.REASK))
+        queue.add(min(at, beforeRead), Planned(itemId, Origin.REASK, reading = asking?.reading ?: true))
     }
 
     private fun generate(p: Planned): Exercise? {
@@ -225,11 +251,17 @@ class Session private constructor(
                 }
                 factory.make(item, tier, avoid = lastKindFor[p.itemId] ?: lastKind)
             }
-            Origin.REVIEW -> factory.make(item ?: return null, reviewTier(p.itemId), avoid = lastKind)
+            Origin.REVIEW -> {
+                item ?: return null
+                val tier = reviewTier(p.itemId)
+                if (mode == ReviewMode.MIXED) factory.make(item, tier, avoid = lastKind)
+                else factory.makeHard(item, mode, p.reading, tier)
+            }
             Origin.REASK -> {
                 item ?: return null
                 val tier = ((lastTier[p.itemId] ?: 1) - 1).coerceAtLeast(1)
-                factory.make(item, tier, avoid = lastKindFor[p.itemId])
+                if (mode == ReviewMode.MIXED) factory.make(item, tier, avoid = lastKindFor[p.itemId])
+                else factory.makeHard(item, mode, p.reading, tier)
             }
             Origin.PAIRS -> factory.pairs(pairCandidates())
             Origin.STRETCH -> if (struggling) null else (item as? WordItem)?.let(factory::soundOut)
@@ -318,6 +350,27 @@ class Session private constructor(
             val rng = Random(seed)
             val plan = Planner(course, progress, now, rng).review() ?: return null
             return Session(course, progress, null, now, rng, clock, plan)
+        }
+
+        /** Fewer learned words than this are the last lesson over again, not a review worth its own button. */
+        const val HARD_REVIEW_MIN = 8
+
+        /**
+         * A hard review: everything learned that [mode] can ask, weakest first, fading or not. Null
+         * if too little is learned yet (see [HARD_REVIEW_MIN]).
+         */
+        fun forHardReview(
+            course: Course,
+            progress: Progress,
+            mode: ReviewMode,
+            now: Long,
+            seed: Long = now,
+            clock: () -> Long = { System.currentTimeMillis() },
+        ): Session? {
+            require(mode != ReviewMode.MIXED) { "forReview plans the mixed review" }
+            val rng = Random(seed)
+            val plan = Planner(course, progress, now, rng).hardReview(mode) ?: return null
+            return Session(course, progress, null, now, rng, clock, plan, mode)
         }
     }
 }
@@ -483,5 +536,12 @@ internal class Planner(
         val plan = chosen.map { Planned(it, Origin.REVIEW) }.toMutableList()
         if (chosen.size >= 6) plan.add(plan.size / 2, Planned(chosen.first(), Origin.PAIRS))
         return plan
+    }
+
+    /** The weakest of all that is learned, reading the signs and writing them by turns. No pairs: they are easy. */
+    fun hardReview(mode: ReviewMode, size: Int = 12): List<Planned>? {
+        val pool = knowledge.reviewable(mode)
+        if (pool.size < Session.HARD_REVIEW_MIN) return null
+        return pool.take(size).shuffled(rng).mapIndexed { i, item -> Planned(item.id, Origin.REVIEW, reading = i % 2 == 0) }
     }
 }

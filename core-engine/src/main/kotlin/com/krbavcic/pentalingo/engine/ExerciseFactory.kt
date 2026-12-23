@@ -109,7 +109,39 @@ class ExerciseFactory(
         return null
     }
 
-    fun build(item: Item, kind: ExerciseKind, hard: Boolean): Exercise? = when (item) {
+    /**
+     * The kinds of question a hard review asks about [item], the one to try first in front.
+     *
+     * @param reading whether the signs are the question or the answer.
+     */
+    private fun hardKinds(item: Item, mode: ReviewMode, reading: Boolean, tier: Int): List<ExerciseKind> = when {
+        item is WordItem && mode == ReviewMode.ENGLISH ->
+            if (reading) listOf(ExerciseKind.WORD_TO_MEANING) else orSpell(ExerciseKind.MEANING_TO_WORD, tier)
+        item is WordItem && mode == ReviewMode.TRANSLITERATION ->
+            if (reading) listOfNotNull(ExerciseKind.TRANSLITERATE.takeIf { tier >= 2 }, ExerciseKind.WORD_TO_SOUND)
+            else orSpell(ExerciseKind.SOUND_TO_WORD, tier)
+        item is PhraseItem && mode == ReviewMode.ENGLISH -> when {
+            !reading && tier >= 3 -> listOf(ExerciseKind.ARRANGE_GLYPHS)
+            tier >= 3 -> listOf(ExerciseKind.ARRANGE_TRANSLATION)
+            else -> listOf(ExerciseKind.PHRASE_TO_MEANING, ExerciseKind.ARRANGE_TRANSLATION).shuffled(rng)
+        }
+        else -> emptyList()
+    }
+
+    /** Choosing a word's signs, and for a word known well, about as often spelling it out. */
+    private fun orSpell(choose: ExerciseKind, tier: Int): List<ExerciseKind> =
+        if (tier >= 4) listOf(choose, ExerciseKind.SPELL).shuffled(rng) else listOf(choose)
+
+    /**
+     * A question for a hard review: its [mode] says what is held back until it is answered. A word
+     * that cannot be asked the way round wanted (a one-sign word has nothing to spell) is asked the
+     * other way.
+     */
+    fun makeHard(item: Item, mode: ReviewMode, reading: Boolean, tier: Int): Exercise? =
+        (hardKinds(item, mode, reading, tier) + hardKinds(item, mode, !reading, tier))
+            .firstNotNullOfOrNull { build(item, it, hard = true, mode = mode) }
+
+    fun build(item: Item, kind: ExerciseKind, hard: Boolean, mode: ReviewMode = ReviewMode.MIXED): Exercise? = when (item) {
         is SignItem -> when (kind) {
             ExerciseKind.SIGN_TO_SOUND -> signToSound(item, hard)
             ExerciseKind.SIGN_TO_MEANING -> signToMeaning(item, hard)
@@ -121,18 +153,23 @@ class ExerciseFactory(
             else -> null
         }
         is WordItem -> when (kind) {
-            ExerciseKind.WORD_TO_MEANING -> wordToMeaning(item, showTranslit = !hard && rng.nextBoolean() || knowledge.memory(item.id) == null)
+            ExerciseKind.WORD_TO_MEANING -> wordToMeaning(
+                item,
+                showTranslit = mode == ReviewMode.MIXED && (!hard && rng.nextBoolean() || knowledge.memory(item.id) == null),
+            )
+            ExerciseKind.WORD_TO_SOUND -> wordToSound(item)
+            ExerciseKind.SOUND_TO_WORD -> soundToWord(item)
             ExerciseKind.MEANING_TO_WORD -> meaningToWord(item, hard)
             ExerciseKind.LISTEN_TO_WORD -> listenToWord(item, hard)
-            ExerciseKind.TRANSLITERATE -> transliterate(item)
+            ExerciseKind.TRANSLITERATE -> transliterate(item, mode)
             ExerciseKind.DETERMINATIVE -> determinative(item)
-            ExerciseKind.SPELL -> spell(item)
+            ExerciseKind.SPELL -> spell(item, mode)
             else -> null
         }
         is PhraseItem -> when (kind) {
-            ExerciseKind.PHRASE_TO_MEANING -> phraseToMeaning(item, showTranslit = !hard)
-            ExerciseKind.ARRANGE_TRANSLATION -> arrangeTranslation(item)
-            ExerciseKind.ARRANGE_GLYPHS -> arrangeGlyphs(item)
+            ExerciseKind.PHRASE_TO_MEANING -> phraseToMeaning(item, showTranslit = !hard, spoken = mode == ReviewMode.MIXED)
+            ExerciseKind.ARRANGE_TRANSLATION -> arrangeTranslation(item, helped = mode == ReviewMode.MIXED)
+            ExerciseKind.ARRANGE_GLYPHS -> arrangeGlyphs(item, spoken = mode == ReviewMode.MIXED)
             else -> null
         }
         is ConceptItem -> if (kind == ExerciseKind.CONCEPT_QUIZ) conceptQuiz(item) else null
@@ -441,12 +478,14 @@ class ExerciseFactory(
         key: (WordItem) -> String,
     ): List<WordItem> {
         val pool = course.words.filter { it.id != word.id && !exclude(it) }
+        val own = glossKeys(word)
         val taken = mutableSetOf(key(word))
-        taken += glossKeys(word)
+        taken += own
         val out = mutableListOf<WordItem>()
         for (candidate in pick(pool, pool.size) { wordWeight(word, it, hard) }) {
             val k = key(candidate)
-            if (k in taken || candidate.gloss.lowercase() in glossKeys(word)) continue
+            // A word that can mean the same is a right answer too, never a wrong one.
+            if (k in taken || glossKeys(candidate).any { it in own }) continue
             taken += k
             out += candidate
             if (out.size == 3) break
@@ -491,6 +530,46 @@ class ExerciseFactory(
         )
     }
 
+    private fun soundOf(word: WordItem) = Translit.normalize(word.translit)
+
+    /** How a word is read, among the readings of others: for words whose letters cannot be spelled out one by one. */
+    private fun wordToSound(word: WordItem): MultipleChoice? {
+        val distractors = distinctWords(word, hard = true, exclude = { it.mdc == word.mdc || soundOf(it) == soundOf(word) }) { soundOf(it) }
+        if (distractors.size < 3) return null
+        val (choices, correct) = shuffleWithAnswer(
+            Choice(translit = word.translit, itemId = word.id),
+            distractors.map { Choice(translit = it.translit, itemId = it.id) },
+        )
+        return MultipleChoice(
+            itemId = word.id,
+            kind = ExerciseKind.WORD_TO_SOUND,
+            instruction = "How is this word read?",
+            prompt = Display(mdc = word.mdc),
+            choices = choices,
+            correct = correct,
+            explain = wordExplanation(word),
+        )
+    }
+
+    /** Which signs write a reading. Its homophones are never wrong answers: kꜣ is the ka and the ox. */
+    private fun soundToWord(word: WordItem): MultipleChoice? {
+        val distractors = distinctWords(word, hard = true, exclude = { soundOf(it) == soundOf(word) }) { it.mdc }
+        if (distractors.size < 3) return null
+        val (choices, correct) = shuffleWithAnswer(
+            Choice(mdc = word.mdc, itemId = word.id),
+            distractors.map { Choice(mdc = it.mdc, itemId = it.id) },
+        )
+        return MultipleChoice(
+            itemId = word.id,
+            kind = ExerciseKind.SOUND_TO_WORD,
+            instruction = "Which of these is read like this?",
+            prompt = Display(translit = word.translit, audio = word.id),
+            choices = choices,
+            correct = correct,
+            explain = wordExplanation(word),
+        )
+    }
+
     private fun listenToWord(word: WordItem, hard: Boolean): MultipleChoice? {
         // Homophones are indistinguishable by ear: kꜣ "ka" and kꜣ "ox" cannot be told apart here.
         val distractors = distinctWords(word, hard, exclude = { Pronounce.arabic(it.translit) == Pronounce.arabic(word.translit) }) { it.mdc }
@@ -518,9 +597,12 @@ class ExerciseFactory(
         return (family.shuffled(rng).take(n) + others.shuffled(rng)).take(n)
     }
 
-    private fun transliterate(word: WordItem): Arrange? {
+    private fun transliterate(word: WordItem, mode: ReviewMode): Arrange? {
         val letters = Translit.letters(word.translit)
         if (letters.size < 2) return null
+        val bare = mode == ReviewMode.TRANSLITERATION
+        // Without the English, signs that write two words with different sounds could be either.
+        if (bare && course.words.any { it.mdc == word.mdc && soundOf(it) != soundOf(word) }) return null
         // A sound no sign writes, like the m of rmṯ or the second r of šrr, can't be read off the
         // signs: not a fair question. Only the weak j often goes unwritten, as in jrj, “to do”.
         if (word.irregular) return null
@@ -533,7 +615,7 @@ class ExerciseFactory(
             itemId = word.id,
             kind = ExerciseKind.TRANSLITERATE,
             instruction = "Transliterate this word",
-            prompt = Display(mdc = word.mdc, text = word.gloss),
+            prompt = Display(mdc = word.mdc, text = word.gloss.takeUnless { bare }),
             tiles = tiles,
             answers = listOf(letters.map { it.toString() }),
             solution = Display(translit = word.translit),
@@ -569,9 +651,18 @@ class ExerciseFactory(
         )
     }
 
-    private fun spell(word: WordItem): Spell? {
+    private fun spell(word: WordItem, mode: ReviewMode): Spell? {
         val signs = signsOf(word.mdc)
         if (signs.size < 2) return null
+        // Asked by meaning or sound alone, a word that shares it with another has two right
+        // spellings, and there is no telling which is wanted: four words are “you”.
+        val others = course.words.filter { it.id != word.id && it.mdc != word.mdc }
+        val shared = when (mode) {
+            ReviewMode.MIXED -> false
+            ReviewMode.ENGLISH -> others.any { word.gloss.lowercase() in glossKeys(it) }
+            ReviewMode.TRANSLITERATION -> others.any { soundOf(it) == soundOf(word) }
+        }
+        if (shared) return null
         val wordSigns = signs.toSet()
         val wordItems = wordSigns.mapNotNull { course.signFor(it) }
         val pool = course.signs.filter { it.code !in wordSigns && it.role != SignRole.NUMERAL }
@@ -587,8 +678,12 @@ class ExerciseFactory(
         }.map { it.code }
         return Spell(
             itemId = word.id,
-            instruction = "Spell “${word.gloss}” in hieroglyphs",
-            prompt = Display(text = word.gloss, translit = word.translit, audio = word.id),
+            instruction = "Spell ${if (mode == ReviewMode.TRANSLITERATION) word.translit else "“${word.gloss}”"} in hieroglyphs",
+            prompt = Display(
+                text = word.gloss.takeUnless { mode == ReviewMode.TRANSLITERATION },
+                translit = word.translit.takeUnless { mode == ReviewMode.ENGLISH },
+                audio = word.id.takeUnless { mode == ReviewMode.ENGLISH },
+            ),
             palette = (wordSigns.toList() + extra).shuffled(rng),
             answers = listOf(signs) + word.variants.map(::signsOf),
             mdc = word.mdc,
@@ -693,13 +788,13 @@ class ExerciseFactory(
 
     // ---- phrases ---------------------------------------------------------------------------
 
-    private fun phraseDisplay(phrase: PhraseItem, translit: Boolean) = Display(
+    private fun phraseDisplay(phrase: PhraseItem, translit: Boolean, spoken: Boolean = true) = Display(
         words = phrase.tokens.map { it.mdc },
         translit = phrase.translit.takeIf { translit },
-        audio = phrase.id,
+        audio = phrase.id.takeIf { spoken },
     )
 
-    private fun phraseToMeaning(phrase: PhraseItem, showTranslit: Boolean): MultipleChoice? {
+    private fun phraseToMeaning(phrase: PhraseItem, showTranslit: Boolean, spoken: Boolean): MultipleChoice? {
         val pool = course.items.filterIsInstance<PhraseItem>().filter {
             it.id != phrase.id && it.translation != phrase.translation
         }
@@ -713,7 +808,7 @@ class ExerciseFactory(
             itemId = phrase.id,
             kind = ExerciseKind.PHRASE_TO_MEANING,
             instruction = "What does this say?",
-            prompt = phraseDisplay(phrase, showTranslit),
+            prompt = phraseDisplay(phrase, showTranslit, spoken),
             choices = choices,
             correct = correct,
             explain = phraseExplanation(phrase),
@@ -726,7 +821,8 @@ class ExerciseFactory(
         append('.')
     }
 
-    private fun arrangeTranslation(phrase: PhraseItem): Arrange {
+    /** @param helped whether the line is transliterated, and can be heard, before it is translated. */
+    private fun arrangeTranslation(phrase: PhraseItem, helped: Boolean): Arrange {
         val own = phrase.tiles.map { it.lowercase() }.toSet()
         val pool = course.items.filterIsInstance<PhraseItem>()
             .filter { it.id != phrase.id }
@@ -739,7 +835,7 @@ class ExerciseFactory(
             itemId = phrase.id,
             kind = ExerciseKind.ARRANGE_TRANSLATION,
             instruction = "Translate this",
-            prompt = phraseDisplay(phrase, translit = true),
+            prompt = phraseDisplay(phrase, translit = helped, spoken = helped),
             tiles = (phrase.tiles + extra).shuffled(rng).map { Choice(label = it) },
             answers = listOf(phrase.tiles) + phrase.tileOrders,
             solution = Display(text = phrase.translation),
@@ -747,7 +843,7 @@ class ExerciseFactory(
         )
     }
 
-    private fun arrangeGlyphs(phrase: PhraseItem): Arrange? {
+    private fun arrangeGlyphs(phrase: PhraseItem, spoken: Boolean): Arrange? {
         if (phrase.tokens.size < 2) return null
         val own = phrase.tokens.map { it.mdc }.toSet()
         val extra = course.words.filter { it.mdc !in own && seen(it.id) }.shuffled(rng).take(2)
@@ -757,7 +853,7 @@ class ExerciseFactory(
             itemId = phrase.id,
             kind = ExerciseKind.ARRANGE_GLYPHS,
             instruction = "Write this in hieroglyphs",
-            prompt = Display(text = phrase.translation, audio = phrase.id),
+            prompt = Display(text = phrase.translation, audio = phrase.id.takeIf { spoken }),
             tiles = tiles.shuffled(rng),
             answers = listOf(phrase.tokens.map { it.mdc }),
             solution = phraseDisplay(phrase, translit = true),

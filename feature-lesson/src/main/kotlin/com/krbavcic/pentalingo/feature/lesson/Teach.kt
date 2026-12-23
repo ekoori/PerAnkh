@@ -2,19 +2,13 @@ package com.krbavcic.pentalingo.feature.lesson
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,7 +21,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.krbavcic.pentalingo.core.ui.Chip
@@ -35,6 +28,7 @@ import com.krbavcic.pentalingo.core.ui.GlyphLine
 import com.krbavcic.pentalingo.core.ui.GrammarTableView
 import com.krbavcic.pentalingo.core.ui.Glyphs
 import com.krbavcic.pentalingo.core.ui.IconKind
+import com.krbavcic.pentalingo.core.ui.Interlinear
 import com.krbavcic.pentalingo.core.ui.Palette
 import com.krbavcic.pentalingo.core.ui.RoundIconButton
 import com.krbavcic.pentalingo.core.ui.Rubric
@@ -200,45 +194,12 @@ private fun WordCard(word: WordItem, course: Course, voice: Voice, firstTime: Bo
     word.note?.let { Text(Translit.display(it), style = Type.bodySoft.copy(fontStyle = FontStyle.Italic)) }
 }
 
-/** A phrase laid out interlinear: each word's signs, sounds and meaning stacked in a column. */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-fun Interlinear(phrase: PhraseItem, voice: Voice, course: Course? = null) {
-    FlowRow(
-        Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
-    ) {
-        for (token in phrase.tokens) {
-            Column(
-                Modifier
-                    .widthIn(min = 64.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .then(
-                        if (voice.tokenClip(token) != null) {
-                            Modifier.clickable { voice.playToken(token) }
-                        } else Modifier,
-                    )
-                    .padding(6.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                val tints = remember(token, course) { course?.let { grammarTints(it, token) }.orEmpty() }
-                Glyphs(token.mdc, quadrat = 46.dp, color = glyphPaint(course) { s -> tints.getOrNull(s.index) })
-                Spacer(Modifier.height(4.dp))
-                Text(Translit.display(token.translit), style = Type.translit.copy(fontSize = 17.sp))
-                Text(token.gloss, style = Type.small, textAlign = TextAlign.Center)
-            }
-        }
-    }
-}
-
 @Composable
 private fun PhraseCard(phrase: PhraseItem, course: Course, voice: Voice) {
     Rubric("New phrase")
-    Framed { Interlinear(phrase, voice, course) }
-    if (LocalGlyphColours.current == GlyphColours.BY_ROLE) {
-        TintLegend(remember(phrase) { phrase.tokens.flatMap { grammarTints(course, it) }.toSet() })
-    }
+    val tints = remember(phrase) { phrase.tokens.map { grammarTints(course, it) } }
+    Framed { Interlinear(phrase, course, tints, voice) }
+    if (LocalGlyphColours.current == GlyphColours.BY_ROLE) TintLegend(tints.flatten().toSet())
     Text(phrase.translation.replaceFirstChar { it.uppercase() }, style = Type.title)
     SoundLine(phrase.translit, Pronounce.latin(phrase.translit), phrase.id, voice)
     phrase.literal?.let { Text("Word for word: $it", style = Type.bodySoft.copy(fontStyle = FontStyle.Italic)) }

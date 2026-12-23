@@ -32,6 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.dp
 import com.krbavcic.pentalingo.core.ui.Chip
@@ -165,9 +166,18 @@ private fun TextCard(knowledge: Knowledge, text: ReadingText, onOpen: (ReadingTe
 /**
  * One text, with every word you know painted and tappable, and every word you don't left in
  * faint ink — so the page itself shows what there is still to learn.
+ *
+ * @param onPhrase opens a line's card, from any line that shows what it says.
  */
 @Composable
-fun ReaderScreen(knowledge: Knowledge, text: ReadingText, voice: Voice, onBack: () -> Unit, modifier: Modifier = Modifier) {
+fun ReaderScreen(
+    knowledge: Knowledge,
+    text: ReadingText,
+    voice: Voice,
+    onBack: () -> Unit,
+    onPhrase: (PhraseItem) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val course = knowledge.course
     var selected by remember { mutableStateOf<Pair<String, Int>?>(null) }
     Column(
@@ -240,11 +250,20 @@ fun ReaderScreen(knowledge: Knowledge, text: ReadingText, voice: Voice, onBack: 
                     )
                 }
                 if (knowledge.opensLine(phrase)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(Translit.display(phrase.translit), style = Type.translit, modifier = Modifier.weight(1f))
-                        if (voice.has(phrase.id)) RoundIconButton(IconKind.SPEAKER, { voice.play(phrase.id) }, size = 40.dp, description = "Hear the line")
+                    Column(
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .clickable(onClickLabel = "Open this line’s card", role = Role.Button) { onPhrase(phrase) },
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(Translit.display(phrase.translit), style = Type.translit, modifier = Modifier.weight(1f))
+                            if (voice.has(phrase.id)) RoundIconButton(IconKind.SPEAKER, { voice.play(phrase.id) }, size = 40.dp, description = "Hear the line")
+                        }
+                        Text(phrase.translation, style = Type.heading)
+                        Text("Word by word ›", style = Type.small.copy(color = Palette.lapisDeep))
                     }
-                    Text(phrase.translation, style = Type.heading)
                 } else {
                     val missing = readable.count { !it }
                     Text("Learn $missing more ${if (missing == 1) "word" else "words"} to read this line.", style = Type.bodySoft)

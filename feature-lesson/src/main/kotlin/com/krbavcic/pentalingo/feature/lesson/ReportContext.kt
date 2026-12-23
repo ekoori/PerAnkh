@@ -12,6 +12,7 @@ import com.krbavcic.pentalingo.engine.MultipleChoice
 import com.krbavcic.pentalingo.engine.Pairs
 import com.krbavcic.pentalingo.engine.ReadNumber
 import com.krbavcic.pentalingo.engine.ReadText
+import com.krbavcic.pentalingo.engine.ReviewMode
 import com.krbavcic.pentalingo.engine.Session
 import com.krbavcic.pentalingo.engine.Spell
 import com.krbavcic.pentalingo.engine.Teach
@@ -37,6 +38,7 @@ internal fun lessonReport(
         if (!value.isNullOrBlank()) out[key] = value
     }
     put("screen", if (session.lesson != null) "lesson" else "review")
+    if (session.mode != ReviewMode.MIXED) put("review", "hard: ${session.mode.name.lowercase()}")
     session.lesson?.let { put("lesson", "${it.id} · ${it.title}") }
     // Pages are counted from 1: the first page is shown after one advance.
     put("step", "${step.coerceAtLeast(1)}")

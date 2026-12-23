@@ -15,6 +15,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -73,11 +74,13 @@ import com.krbavcic.pentalingo.data.ReportUploader
 import com.krbavcic.pentalingo.data.Settings
 import com.krbavcic.pentalingo.engine.Knowledge
 import com.krbavcic.pentalingo.engine.Recording
+import com.krbavcic.pentalingo.engine.ReviewMode
 import com.krbavcic.pentalingo.engine.Session
 import com.krbavcic.pentalingo.engine.SessionResult
 import com.krbavcic.pentalingo.feature.codex.AwardDetail
 import com.krbavcic.pentalingo.feature.codex.CodexScreen
 import com.krbavcic.pentalingo.feature.codex.ConceptDetail
+import com.krbavcic.pentalingo.feature.codex.PhraseDetail
 import com.krbavcic.pentalingo.model.ConceptItem
 import com.krbavcic.pentalingo.feature.codex.LibraryScreen
 import com.krbavcic.pentalingo.feature.codex.ReaderScreen
@@ -87,12 +90,14 @@ import com.krbavcic.pentalingo.feature.codex.WordDetail
 import com.krbavcic.pentalingo.feature.lesson.LessonScreen
 import com.krbavcic.pentalingo.feature.lesson.Summary
 import com.krbavcic.pentalingo.feature.lesson.SummaryScreen
+import com.krbavcic.pentalingo.feature.path.HardReviewSheet
 import com.krbavcic.pentalingo.feature.path.LessonSheet
 import com.krbavcic.pentalingo.feature.path.PathScreen
 import com.krbavcic.pentalingo.feature.path.RevealScreen
 import com.krbavcic.pentalingo.model.Award
 import com.krbavcic.pentalingo.model.CourseSection
 import com.krbavcic.pentalingo.model.Lesson
+import com.krbavcic.pentalingo.model.PhraseItem
 import com.krbavcic.pentalingo.model.Progress
 import com.krbavcic.pentalingo.model.ReadingText
 import com.krbavcic.pentalingo.model.SignItem
@@ -123,6 +128,9 @@ private sealed interface Overlay {
     data class SignInfo(val sign: SignItem) : Overlay
     data class WordInfo(val word: WordItem) : Overlay
     data class ConceptInfo(val concept: ConceptItem) : Overlay
+    /** The one sheet that opens over the reader rather than over the tabs. */
+    data class PhraseInfo(val phrase: PhraseItem) : Overlay
+    data object HardReview : Overlay
     data class AwardInfo(val award: Award) : Overlay
     data object SettingsSheet : Overlay
     data class Message(val text: String) : Overlay
@@ -322,7 +330,7 @@ private fun AppScreens() {
         }
     }
 
-    fun record(result: SessionResult, lesson: Lesson?, show: Boolean) {
+    fun record(result: SessionResult, lesson: Lesson?, mode: ReviewMode, show: Boolean) {
         scope.launch {
             var awards = emptyList<Award>()
             var after: Progress? = null
@@ -343,6 +351,7 @@ private fun AppScreens() {
             screen = Screen.Done(
                 Summary(
                     heading = when {
+                        mode != ReviewMode.MIXED -> "Hard review done"
                         lesson == null -> "Review done"
                         finished -> "Lesson complete"
                         else -> "Part done"
@@ -369,9 +378,11 @@ private fun AppScreens() {
         screen = Screen.Playing(Session.forLesson(course, progress, lesson, stamp), lesson)
     }
 
-    fun startReview() {
+    fun startReview(mode: ReviewMode = ReviewMode.MIXED) {
+        overlay = null
         val stamp = System.currentTimeMillis()
-        val session = Session.forReview(course, progress, stamp)
+        val session = if (mode == ReviewMode.MIXED) Session.forReview(course, progress, stamp)
+        else Session.forHardReview(course, progress, mode, stamp)
         if (session == null) {
             overlay = Overlay.Message("Learn a few signs first — then there will be something to review.")
         } else {
@@ -386,8 +397,8 @@ private fun AppScreens() {
                     session = s.session,
                     soundEffects = settings.sounds,
                     autoplay = settings.autoplay,
-                    onLeave = { result -> record(result, s.lesson, show = false) },
-                    onFinish = { result -> record(result, s.lesson, show = true) },
+                    onLeave = { result -> record(result, s.lesson, s.session.mode, show = false) },
+                    onFinish = { result -> record(result, s.lesson, s.session.mode, show = true) },
                     debugSolve = settings.tester && settings.answerButton,
                 )
                 return@CompositionLocalProvider
@@ -402,7 +413,15 @@ private fun AppScreens() {
                 Box(Modifier.fillMaxSize().papyrus()) {
                     // Each text keeps its place too, for when it is opened again.
                     holder.SaveableStateProvider("reader:${s.text.id}") {
-                        ReaderScreen(knowledge, s.text, voice, onBack = { screen = Screen.Home })
+                        ReaderScreen(
+                            knowledge, s.text, voice,
+                            onBack = { screen = Screen.Home },
+                            onPhrase = { overlay = Overlay.PhraseInfo(it) },
+                        )
+                    }
+                    val card = overlay as? Overlay.PhraseInfo
+                    BottomSheet(open = card != null, onClose = { overlay = null }) {
+                        card?.let { PhraseDetail(knowledge, it.phrase, voice) }
                     }
                 }
                 return@CompositionLocalProvider
@@ -441,7 +460,8 @@ private fun AppScreens() {
                                     overlay = Overlay.Preview(it)
                                     scope.launch { store.setPathLesson(it.id) }
                                 },
-                                onReview = ::startReview,
+                                onReview = { startReview() },
+                                onHardReview = { overlay = Overlay.HardReview },
                                 onSettings = { overlay = Overlay.SettingsSheet },
                                 revealAll = revealAll,
                                 focusLesson = settings.pathLesson,
@@ -463,17 +483,7 @@ private fun AppScreens() {
             }
 
             val current = overlay
-            if (current != null) {
-                BackHandler { overlay = null }
-                Scrim { overlay = null }
-            }
-            // On a tablet a sheet is as wide as the page above it, not the whole screen.
-            AnimatedVisibility(
-                visible = current != null,
-                enter = slideInVertically { it } + fadeIn(),
-                exit = slideOutVertically { it } + fadeOut(),
-                modifier = Modifier.align(Alignment.BottomCenter).widthIn(max = PageWidth),
-            ) {
+            BottomSheet(open = current != null, onClose = { overlay = null }) {
                 when (current) {
                     is Overlay.Preview -> LessonSheet(
                         course, progress, current.lesson,
@@ -483,6 +493,8 @@ private fun AppScreens() {
                     is Overlay.SignInfo -> SignDetail(knowledge, current.sign, voice)
                     is Overlay.WordInfo -> WordDetail(knowledge, current.word, voice)
                     is Overlay.ConceptInfo -> ConceptDetail(knowledge, current.concept, voice)
+                    is Overlay.PhraseInfo -> PhraseDetail(knowledge, current.phrase, voice)
+                    is Overlay.HardReview -> HardReviewSheet(knowledge, onStart = ::startReview)
                     is Overlay.AwardInfo -> AwardDetail(knowledge, current.award)
                     is Overlay.SettingsSheet -> SettingsSheet(
                         settings,
@@ -582,6 +594,24 @@ private fun AppScreens() {
             }
         }
     }
+}
+
+/**
+ * A sheet over the page: the page dims behind it, and back or a tap beside it closes it. On a
+ * tablet it is as wide as the page, not the whole screen.
+ */
+@Composable
+private fun BoxScope.BottomSheet(open: Boolean, onClose: () -> Unit, content: @Composable () -> Unit) {
+    if (open) {
+        BackHandler(onBack = onClose)
+        Scrim(onClose)
+    }
+    AnimatedVisibility(
+        visible = open,
+        enter = slideInVertically { it } + fadeIn(),
+        exit = slideOutVertically { it } + fadeOut(),
+        modifier = Modifier.align(Alignment.BottomCenter).widthIn(max = PageWidth),
+    ) { content() }
 }
 
 @Composable
