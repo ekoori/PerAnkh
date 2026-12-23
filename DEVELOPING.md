@@ -57,6 +57,9 @@ built from their tiles as a learner would) and a careless one (nothing may get s
 - **Repeat, but not too much.** Same-day repetitions are capped by the scheduler
   (`Scheduler.SHORT_TERM_CEILING`): drilling an item ten times in one sitting cannot fake a month
   of memory. A wrong answer brings the item back three exercises later, at most twice per sitting.
+  A lesson's practice words (`Lesson.practice`) are left out while they are known and fresh, and
+  a lesson of several sittings asks each of them in one (`Planner.practiceNow`); a sitting left
+  thin by that is filled up to `Planner.MIN_GRADED` questions.
 - **Difficulty that climbs with the item.** Each exercise kind has a tier — recognise, recall,
   produce. An item moves up the ladder as its memory strengthens (never more than one rung above
   the hardest it has passed), and a struggling learner drops a tier while a cruising one gets
@@ -67,19 +70,32 @@ built from their tiles as a learner would) and a careless one (nothing may get s
 - **Distractors that learn.** Wrong options are drawn from what you have actually met, sized like
   the answer, and weighted towards look-alikes and sound-alikes once an item is known. Any pair you
   confuse is recorded and keeps being offered side by side until you stop confusing it.
+- **Only what can be worked out.** A word is spelled out in Transliterate only if its signs write
+  every letter asked for: only a weak j may be missing. `ExerciseFactory.transliterate` checks the
+  count, and `WordItem.irregular` marks a word whose signs mislead in some other way (ḫntj-jmntjw).
+  "Sound it out" never gives a private person's name (`WordItem.person`). Where several words share
+  one English meaning, as the four for "you" do, the explanation adds the word's note, which says
+  who is meant.
 - **Transfer, not just recall.** "Sound it out" exercises show a word you were never taught, built
   only from signs you know — Champollion's method — preferring the words sounded out least.
 - **Progress that means something.** The path counts signs, words and *texts you can read*. The
-  library shows real inscriptions with the words you know painted in. The codex fills with the
+  library shows real inscriptions with the words you know painted in, and says what a line means
+  once the line is learned or every word in it can be read (`Knowledge.opensLine`), also in a text
+  read before. The codex fills with the
   colours of a tomb wall as you learn, and fades back to ink as memory fades, and says how much of
   a real page your words fill — word frequencies counted in the Thesaurus Linguae Aegyptiae's
   Middle Egyptian sentences (the whole course reaches 74%). Amulets mark abilities (telling the
   four h's apart, relearning what you forgot, reading the offering formula, knowing a quarter of
-  every page), each with its own piece of Egyptian lore.
+  every page), each with its own piece of Egyptian lore. An exercise can count towards one
+  (`Exercise.tallies`): the Wedjat Eye counts every right answer that had another h on offer,
+  whether for a sign alone or in a whole word.
 - **Sections, sealed until you get there.** `CourseSection`s after the first wait at the end of
   the path as a sealed door with a name and a promise; finishing everything before one breaks its
   seal with a one-time reveal (`Progress.revealed`), and until then its items, texts and amulets
   are held back from the codex, the library and the treasury.
+- **Tables on the cards.** `GrammarTables.kt` holds them. A form's signs may use only signs met by
+  its card's lesson (`CourseTest` checks); a form that needs a later one has an empty cell, drawn
+  as a dash. A new spelling follows AES or the grammars, never a guess.
 - **Sounds Egyptian really had.** Pronunciation follows the Egyptological convention, generated
   from the transliteration by `core-script` `Pronounce.kt`: e between consonants, and ḥ, ꜥ, ḫ, ẖ, q
   kept distinct (ptḥ is "peteḥ", not "Ptah"). A sign on its own is said as its sound: ꜣ and ꜥ as

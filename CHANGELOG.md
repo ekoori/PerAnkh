@@ -7,6 +7,9 @@
   was cleared. The daily look now has the permission Android asks of a job that waits for a
   network; and should Android ever refuse it all the same, the setting turns itself off and says
   so, and the app opens as usual.
+- 97 new recordings: 61 words as they stand in a sentence, 32 lines, three words (jnk, hꜣj, hꜣkr)
+  and the buzzard, tjw. The old ones swallowed a sound, said ḏ as a hard g or had an English
+  accent. All 837 recordings that needed a listener have now been approved by ear.
 - The Wedjat Eye can be earned. Only questions about a single h sign counted towards its twelve,
   and those stop coming once the four h's are known, so it stayed at a few of twelve for good. Now
   the right h also counts when you spell out a word's sounds or sound out a new word with another

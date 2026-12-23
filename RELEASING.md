@@ -131,7 +131,10 @@ listing instead. The donation link goes into the `github` flavour only.
    `PerAnkh-X.Y.Z-mapping.txt`: it reads that version's stack traces back. Google Play keeps the
    bundle's own mapping.
 7. Resolve the reports fixed in this version: `tools/reports.sh resolve ID --in X.Y.Z` (find them
-   with `tools/reports.sh list --app perankh`; BushLines reports to the same server).
+   with `tools/reports.sh list --app perankh`; BushLines reports to the same server). Reports
+   closed as `fixed` before the release have no version yet, and are no longer in that list:
+   `tools/reports.sh export --app perankh --status fixed` has them, with `"resolved_in": null`.
+   `resolve` keeps the note they were closed with unless given a new one.
 8. On a phone with the previous release, Settings → About offers the new version, and within half
    an hour so does `https://perankh.hrana.app/v1/latest`, the copy for phones that cannot reach
    GitHub.

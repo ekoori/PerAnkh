@@ -108,6 +108,7 @@ tools/reports.sh list --app bushlines       # one app's (perankh or bushlines)
 tools/reports.sh list --item s:G17          # everything about one sign
 tools/reports.sh show 3f2a9c                # one report in full: note, screen, answer, clip
 tools/reports.sh status 3f2a9c in_progress
+tools/reports.sh status 3f2a9c fixed --note "clip re-recorded"  # fixed, but not released yet
 tools/reports.sh resolve 3f2a9c --in 0.2.1 --note "clip re-recorded"
 tools/reports.sh duplicate 77ab01 --of 3f2a9c
 tools/reports.sh export > open.json         # JSON for investigating locally

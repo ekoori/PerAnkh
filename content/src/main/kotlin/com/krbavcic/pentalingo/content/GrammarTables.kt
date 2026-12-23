@@ -8,9 +8,10 @@ import com.krbavcic.pentalingo.model.GrammarTable.Cell
  * card in its lesson and kept in the codex. Spellings are the course's own (the words' entries and
  * the forms its sentences write); jnn, ntṯn and ntsn, which it writes nowhere else, are spelled as
  * the grammars and the texts have them. A form that needs a sign not met by then is left blank,
- * and a dash is drawn. A space in a spelling parts its words, where a long one may wrap. Every Egyptian form can be heard: tapped, it plays the recording of the word, sign or
- * sentence that says it, or its own (`ExportSpeech.tableForms`). Paradigms follow Allen's Middle
- * Egyptian and Gardiner's Egyptian Grammar, in the course's transliteration (=ṯ, not =t).
+ * and a dash is drawn. A space in a spelling parts its words, where a long one may wrap. Every
+ * Egyptian form can be heard: tapped, it plays the recording of the word, sign or sentence that
+ * says it, or its own (`ExportSpeech.tableForms`). Paradigms follow Allen's Middle Egyptian and
+ * Gardiner's Egyptian Grammar, in the course's transliteration (=ṯ, not =t).
  */
 private val SIGNS_SAID_MEANING = listOf(Cell.GLYPHS, Cell.TRANSLIT, Cell.TEXT)
 
