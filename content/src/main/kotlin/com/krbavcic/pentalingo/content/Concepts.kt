@@ -180,7 +180,7 @@ internal val CONCEPTS: List<ConceptItem> = listOf(
         "Who gives the offering in ḥtp dj nswt?",
         "The king",
         listOf("The priest", "The dead person", "The passer-by"),
-        "nswt, the king — written first out of respect."),
+        "nswt, the king — written first out of respect. He gives to the gods, and they pass the offering on to the dead person it is for."),
     concept("literature", "The classics",
         "The Middle Kingdom (about 2055–1650 BC) produced Egypt’s classics: Sinuhe, the Shipwrecked Sailor, the Eloquent Peasant. Scribes copied them for a thousand years, and Middle Egyptian stayed the language of monuments long after nobody spoke it — as Latin did in Europe.",
         "Why is Middle Egyptian called classical?",

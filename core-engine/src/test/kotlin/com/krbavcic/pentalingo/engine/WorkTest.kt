@@ -37,6 +37,19 @@ class WorkTest {
     }
 
     @Test
+    fun `the library opens a line that was learned or can be read, not every line of a text once read`() {
+        val sky = Fixture.phrases.first { it.id == "p:mpt" }
+        fun opens(p: Progress, now: Long = t0) = Knowledge(course, p, now).opensLine(sky)
+        // Read as far as it went then: the text has grown a line since.
+        val read = Progress(memories = learned("p:rnf"), textsRead = setOf("t:one", "t:two", "t:demo"))
+        assertFalse(opens(read))
+        assertFalse("one word of two", opens(read.copy(memories = learned("p:rnf", "w:m"))))
+        assertTrue("both its words", opens(read.copy(memories = learned("p:rnf", "w:m", "w:pt"))))
+        assertTrue("the line itself", opens(read.copy(memories = learned("p:mpt"))))
+        assertTrue("learned and faded since", opens(Progress(memories = learned("p:mpt")), t0 + 400 * 86_400_000L))
+    }
+
+    @Test
     fun `a text is read whole only once every line is learned`() {
         val text = ReadingText("t:long", "Long", "Fixture", listOf("p:rnf", "p:mpt"), "")
         val whole = Award("a:whole", "Whole", "šdj", "Y1", "Read it all", "Lore", Requirement.ReadWhole("t:long"))

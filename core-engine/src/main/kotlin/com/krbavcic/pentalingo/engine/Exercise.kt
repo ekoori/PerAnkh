@@ -72,6 +72,9 @@ sealed interface Exercise {
 
     val tier: Int get() = kind.tier
 
+    /** Tallies to bump on a correct answer, for awards. */
+    val tallies: List<String> get() = emptyList()
+
     /**
      * Whether tapping a sign may reveal what it is. Not where the sign *is* the question —
      * revealing the sound of the one sign on screen would simply be the answer.
@@ -110,8 +113,7 @@ data class MultipleChoice(
     /** Why the answer is the answer, shown after answering either way. */
     val explain: String? = null,
     override val credits: List<String> = listOf(itemId),
-    /** Tallies to bump on a correct answer, for awards. */
-    val tallies: List<String> = emptyList(),
+    override val tallies: List<String> = emptyList(),
 ) : Exercise
 
 /**
@@ -129,6 +131,7 @@ data class Arrange(
     val answers: List<List<String>>,
     val solution: Display,
     val explain: String? = null,
+    override val tallies: List<String> = emptyList(),
 ) : Exercise
 
 /** Spell a word by choosing its signs in order from a palette. */

@@ -183,7 +183,7 @@ class Session private constructor(
             else -> ex.credits.forEach { attempts += Attempt(it, ex.tier, v.outcome, now) }
         }
 
-        if (v.outcome == Outcome.CORRECT && ex is MultipleChoice) {
+        if (v.outcome == Outcome.CORRECT) {
             ex.tallies.forEach { tallies.merge(it, 1, Int::plus) }
         }
         v.confusedWith?.let { other ->
@@ -333,6 +333,9 @@ internal class Planner(
 
     companion object {
         const val MAX_NEW = 5
+
+        /** The fewest questions a sitting is planned with, while there is anything to practise. */
+        const val MIN_GRADED = 8
     }
 
     fun lesson(lesson: Lesson): List<Planned> {
@@ -349,6 +352,7 @@ internal class Planner(
                 }
             }
         val newItems = batch(remaining)
+        val learnable = newItems.count { course[it] !is ConceptItem }
         val finalBatch = newItems.size == remaining.size
         val replays = lesson.teach.filter { progress.isIntroduced(it) }
 
@@ -357,14 +361,17 @@ internal class Planner(
             unit?.lessons.orEmpty().flatMap { it.teach }.filter(progress::isIntroduced)
                 .sortedBy(knowledge::recall)
         } else {
-            val practice = (lesson.practice + replays).filter { progress.isIntroduced(it) || it in newItems }
-                .filter { it !in newItems }
+            val practice = (practiceNow(lesson, replays, remaining) + replays).filter { it !in newItems }
             val unitIds = course.unitOf(lesson.id)?.lessons.orEmpty().flatMap { it.teach + it.practice }.toSet()
             val due = knowledge.due().map { it.id }.filter { it !in newItems && it !in practice }
                 .sortedByDescending { if (it in unitIds) 1 else 0 }
-            (practice + due).distinct()
+            // What the lesson would practise but the learner has fresh comes last, and only to fill
+            // a sitting that teaches little: a lesson of numbers is all practice.
+            val pool = (practice + due).distinct()
+            val spare = lesson.practice.filter { progress.isIntroduced(it) && it !in newItems && it !in pool }
+                .sortedBy(knowledge::recall)
+            pool + spare.take((MIN_GRADED - 2 * learnable - pool.size).coerceAtLeast(0))
         }
-        val learnable = newItems.count { course[it] !is ConceptItem }
         val reviewCount = if (lesson.checkpoint) 14 else (12 - 2 * learnable).coerceIn(3, 8)
         val reviews = ArrayDeque(reviewPool.take(reviewCount))
 
@@ -390,6 +397,23 @@ internal class Planner(
         // The text is read once all its lines have been taught, at the end of the last sitting.
         if (finalBatch) lesson.reading?.let { textId -> plan += Planned(textId, Origin.READ, textId) }
         return spaced(plan)
+    }
+
+    /**
+     * The words and signs a lesson practises, whether or not they are due, that are worth asking
+     * now: not one known and still fresh, and not one already asked in an earlier sitting of the
+     * same lesson. Without this nfr and nb, known for weeks, were asked in both sittings of a
+     * lesson whose new sentence uses them, and a learner wondered why they never went away.
+     */
+    private fun practiceNow(lesson: Lesson, replays: List<String>, remaining: List<String>): List<String> {
+        // Midway through a lesson: some of what it teaches is learned, some still to come.
+        val began = if (remaining.isEmpty()) null else replays.mapNotNull { progress.memory(it)?.firstSeen }.minOrNull()
+        return lesson.practice.filter { id ->
+            val memory = progress.memory(id) ?: return@filter false
+            val fresh = knowledge.recall(id) >= Knowledge.DUE_RECALL
+            val asked = began != null && memory.lastReview >= began
+            !(fresh && (knowledge.isKnown(id) || asked))
+        }
     }
 
     /**

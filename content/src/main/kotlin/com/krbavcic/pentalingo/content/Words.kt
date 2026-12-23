@@ -13,7 +13,8 @@ private fun word(
     note: String? = null,
     det: String? = null,
     person: Boolean = false,
-) = WordItem("w:$key", translit, mdc, gloss, pos, accepts, note, det, person = person)
+    irregular: Boolean = false,
+) = WordItem("w:$key", translit, mdc, gloss, pos, accepts, note, det, person = person, irregular = irregular)
 
 internal val WORDS: List<WordItem> = listOf(
     // ---- first words, spelled by sound ----------------------------------------------------------
@@ -124,9 +125,11 @@ internal val WORDS: List<WordItem> = listOf(
 
     // ---- grammar words -----------------------------------------------------------------------
     word("jnk", "jnk", "M17-N35:V31-A1", "I", Pos.PRONOUN, listOf("me")),
-    word("ntk", "ntk", "N35:X1-V31", "you", Pos.PRONOUN, listOf("you (to a man)")),
+    word("ntk", "ntk", "N35:X1-V31", "you", Pos.PRONOUN, listOf("you (to a man)"),
+        note = "“You” at the head of a sentence, to a man. To a woman it is ntṯ."),
     // Glossed "you" like ntk, so neither is ever offered as a wrong answer for the other.
-    word("ntT", "ntṯ", "N35:X1-V13", "you", Pos.PRONOUN, listOf("you (to a woman)")),
+    word("ntT", "ntṯ", "N35:X1-V13", "you", Pos.PRONOUN, listOf("you (to a woman)"),
+        note = "“You” at the head of a sentence, to a woman. To a man it is ntk."),
     word("ntf", "ntf", "N35:X1-I9", "he", Pos.PRONOUN, listOf("him")),
     word("nts", "nts", "N35:X1-S29", "she", Pos.PRONOUN, listOf("her")),
     word("jw", "jw", "E9-G43", "is", Pos.PARTICLE,
@@ -384,7 +387,8 @@ internal val WORDS: List<WordItem> = listOf(
         note = "Raised arms are the gesture of praise. rdjt jꜣw n, “giving praise to”, opens hymns.", det = "A30"),
     word("xntjjmntjw", "ḫntj-jmntjw", "W17-R14-G4", "Foremost of the Westerners", Pos.NAME,
         listOf("Khentiamentiu", "Khentyimentyu", "first of the westerners", "foremost of the west"),
-        note = "Once a jackal god of the Abydos cemetery, then a name of Osiris: first among the dead, who live in the West."),
+        note = "Once a jackal god of the Abydos cemetery, then a name of Osiris: first among the dead, who live in the West. Its three signs write ḫnt, jmnt and tjw: the j of ḫntj is left out, and the t written twice is read once.",
+        irregular = true),
     word("wAg", "wꜣg", "V4-G1-W11-W3", "the Wag festival", Pos.NAME, listOf("Wag", "Wag feast", "Wag-festival"),
         note = "A festival of the dead early in the year, when families brought offerings to the tombs.", det = "W3"),
     word("wart", "wꜥrt", "D56-X1-N23", "district", Pos.NOUN, listOf("region", "area", "quarter"),

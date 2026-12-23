@@ -1,6 +1,7 @@
 package com.krbavcic.pentalingo.engine
 
 import com.krbavcic.pentalingo.model.Lesson
+import com.krbavcic.pentalingo.model.Memory
 import com.krbavcic.pentalingo.model.Pos
 import com.krbavcic.pentalingo.model.Progress
 import com.krbavcic.pentalingo.model.WordItem
@@ -197,6 +198,42 @@ class SessionTest {
         val iti = WordItem("w:jtj", "jtj", "M17-X1-M17-A1", "Iti", Pos.NAME, determinative = "A1")
         assertEquals(setOf("w:jtj"), offered(iti.copy(person = false)))
         assertEquals(setOf("w:Hna"), offered(iti.copy(person = true)))
+    }
+
+    /** The items a sitting of lesson 3 asks about, one question each; it practises s:I9 and s:D21. */
+    private fun askedInLesson3(p: Progress, now: Long, seed: Long): Pair<List<String>, Progress> {
+        val s = Session.forLesson(course, p, Fixture.lesson3, now, seed = seed, clock = { now })
+        val asked = play(s).map { it.first }.filter { it !is Teach && it.kind != ExerciseKind.PAIRS }.map { it.itemId }
+        return asked to Recording.apply(course, p, s.result()).progress
+    }
+
+    @Test
+    fun `a lesson does not practise what is known and fresh`() {
+        val before = afterLessons("l1", "l2")
+        val now = t0 + 60 * day
+        fun with(viper: Memory) = before.copy(
+            memories = before.memories.mapValues { (_, m) -> m.copy(stability = 60.0, lastReview = now - day) } + ("s:I9" to viper),
+        )
+        val known = before.memory("s:I9")!!.copy(stability = 60.0, lastReview = now - day)
+        for (seed in 1L..8L) {
+            assertFalse("known and fresh, asked all the same", "s:I9" in askedInLesson3(with(known), now, seed).first)
+            assertTrue("faded, not asked", "s:I9" in askedInLesson3(with(known.copy(lastReview = t0 - 300 * day)), now, seed).first)
+            assertTrue("not known yet, not asked", "s:I9" in askedInLesson3(with(known.copy(stability = 1.0, lastReview = now - day / 4)), now, seed).first)
+        }
+    }
+
+    @Test
+    fun `a word practised in one sitting of a lesson is not practised again in the next`() {
+        val before = afterLessons("l1", "l2")
+        val now = t0 + 60 * day
+        val p = before.copy(memories = before.memories.mapValues { (_, m) -> m.copy(stability = 1.0, lastReview = now - day / 4) })
+        for (seed in 1L..8L) {
+            val (first, after) = askedInLesson3(p, now, seed)
+            assertTrue("s:I9" in first && "s:D21" in first)
+            assertFalse("one sitting is enough for lesson 3", after.isCompleted("l3"))
+            val (second, _) = askedInLesson3(after, now + 60_000, seed + 100)
+            assertTrue("asked again: $second", "s:I9" !in second && "s:D21" !in second)
+        }
     }
 
     @Test

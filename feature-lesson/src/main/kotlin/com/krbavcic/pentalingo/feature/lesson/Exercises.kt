@@ -32,6 +32,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -266,15 +267,20 @@ private fun TileFaceSmall(choice: Choice, course: Course, glyphSize: androidx.co
         )
         choice.translit != null -> Text(
             Translit.display(choice.translit!!), style = Type.translit.copy(fontSize = 24.sp),
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp), textAlign = TextAlign.Center,
         )
-        else -> Text(choice.label.orEmpty(), style = Type.body, modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp))
+        else -> Text(
+            choice.label.orEmpty(), style = Type.body,
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp), textAlign = TextAlign.Center,
+        )
     }
 }
 
 /**
  * Build an answer from tiles. Tapping a tile moves it onto the ruled line; tapping it there
- * sends it back. The empty slot it leaves keeps the bank from reshuffling under the finger.
+ * sends it back. Nothing else moves: the slot it leaves keeps its size, and the line has room for
+ * the whole answer from the start, so laying it never slides the bank under the finger. (Only more
+ * tiles than the answer needs can; room for every tile would push the bank off a small screen.)
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -302,7 +308,10 @@ internal fun ArrangeExercise(
         Outcome.NEAR -> TileState.NEAR
         Outcome.WRONG -> TileState.WRONG
     }
-    FlowRow(
+    val answer = remember(ex) {
+        ex.answers.maxByOrNull { it.size }.orEmpty().mapNotNull { face -> ex.tiles.firstOrNull { it.face == face } }
+    }
+    Box(
         Modifier
             .padding(bottom = 18.dp)
             .fillMaxWidth()
@@ -312,12 +321,17 @@ internal fun ArrangeExercise(
             .border(1.5.dp, Palette.edge.copy(alpha = 0.7f), RoundedCornerShape(16.dp))
             .ruled()
             .padding(horizontal = 10.dp, vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        chosen.forEach { i ->
-            Tile(lineState, if (verdict == null) ({ update(chosen - i) }) else null, Modifier.padding(top = 6.dp)) {
-                TileFaceSmall(ex.tiles[i], course)
+        // Unseen and unheard, the answer's own tiles hold its room open: a line that grew with its
+        // third row pushed the bank down as a learner was reaching for it.
+        AnswerLine(Modifier.alpha(0f).clearAndSetSemantics {}) {
+            answer.forEach { tile -> Tile(TileState.IDLE, null, Modifier.padding(top = 6.dp)) { TileFaceSmall(tile, course) } }
+        }
+        AnswerLine {
+            chosen.forEach { i ->
+                Tile(lineState, if (verdict == null) ({ update(chosen - i) }) else null, Modifier.padding(top = 6.dp)) {
+                    TileFaceSmall(ex.tiles[i], course)
+                }
             }
         }
     }
@@ -336,7 +350,8 @@ internal fun ArrangeExercise(
                         .background(Palette.inkGhost)
                         .then(if (verdict == null) Modifier.clickable { update(chosen - i) } else Modifier),
                 ) {
-                    Box(Modifier.padding(2.dp).alpha(0.35f)) { TileFaceSmall(tile, course) }
+                    // The room a Tile takes: its face, and the edge under it.
+                    Box(Modifier.padding(bottom = 3.dp).alpha(0.35f)) { TileFaceSmall(tile, course) }
                 }
             } else {
                 Tile(if (verdict == null) TileState.IDLE else TileState.DIM, if (verdict == null) ({ update(chosen + i) }) else null) {
@@ -345,6 +360,16 @@ internal fun ArrangeExercise(
             }
         }
     }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AnswerLine(modifier: Modifier = Modifier, tiles: @Composable () -> Unit) {
+    FlowRow(
+        modifier,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) { tiles() }
 }
 
 /**

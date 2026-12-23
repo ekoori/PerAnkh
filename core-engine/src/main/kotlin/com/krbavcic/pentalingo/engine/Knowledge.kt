@@ -76,20 +76,30 @@ class Knowledge(val course: Course, val progress: Progress, val now: Long) {
         it.state(now) == MemoryState.FADING
     }
 
+    /** Which words of a line can be read now: all of a line that was learned, or words known from elsewhere. */
+    fun readableTokens(phrase: PhraseItem): List<Boolean> {
+        val lineLearned = canRecall(phrase.id)
+        return phrase.tokens.map { lineLearned || it.wordId?.let(::canRecall) == true }
+    }
+
+    /**
+     * Whether the library may say what a line says: once the line has been learned, even if it has
+     * faded since, or when every word in it can be read. Having read the text is not enough: a text
+     * grows, and its later lines are taught, and first read, in later units.
+     */
+    fun opensLine(phrase: PhraseItem): Boolean = isIntroduced(phrase.id) || readableTokens(phrase).all { it }
+
     fun readability(text: ReadingText): Readability {
         var words = 0
         var readable = 0
         val codes = linkedSetOf<String>()
         for (lineId in text.lines) {
             val phrase = course[lineId] as? PhraseItem ?: continue
-            val lineLearned = canRecall(phrase.id)
-            for (token in phrase.tokens) {
-                words++
-                // A word counts if the line was learned, or if the word itself is known from
-                // elsewhere — reading a new text with old words is exactly the skill being built.
-                if (lineLearned || token.wordId?.let(::canRecall) == true) readable++
-                codes += Mdc.parse(token.mdc).signs
-            }
+            // A word counts if the line was learned, or if the word itself is known from
+            // elsewhere — reading a new text with old words is exactly the skill being built.
+            words += phrase.tokens.size
+            readable += readableTokens(phrase).count { it }
+            for (token in phrase.tokens) codes += Mdc.parse(token.mdc).signs
         }
         val taught = codes.mapNotNull { course.signFor(it) }
         return Readability(

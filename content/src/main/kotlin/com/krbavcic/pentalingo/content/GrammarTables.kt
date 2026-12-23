@@ -6,8 +6,9 @@ import com.krbavcic.pentalingo.model.GrammarTable.Cell
 /**
  * The cards' tables: each pattern, or each set of things a card names, at a glance, shown with the
  * card in its lesson and kept in the codex. Spellings are the course's own (the words' entries and
- * the forms its sentences write), and a form the course does not spell is given in transliteration
- * only. Every Egyptian form can be heard: tapped, it plays the recording of the word, sign or
+ * the forms its sentences write); jnn, ntṯn and ntsn, which it writes nowhere else, are spelled as
+ * the grammars and the texts have them. A form that needs a sign not met by then is left blank,
+ * and a dash is drawn. A space in a spelling parts its words, where a long one may wrap. Every Egyptian form can be heard: tapped, it plays the recording of the word, sign or
  * sentence that says it, or its own (`ExportSpeech.tableForms`). Paradigms follow Allen's Middle
  * Egyptian and Gardiner's Egyptian Grammar, in the course's transliteration (=ṯ, not =t).
  */
@@ -54,9 +55,9 @@ internal val GRAMMAR_TABLES: Map<String, GrammarTable> = mapOf(
         listOf("N35:X1-V13", "ntṯ", "you — to a woman"),
         listOf("N35:X1-I9", "ntf", "he"),
         listOf("N35:X1-S29", "nts", "she"),
-        listOf("", "jnn", "we"),
-        listOf("", "ntṯn", "you — to several"),
-        listOf("", "ntsn", "they"),
+        listOf("M17-N35:N35:Z2", "jnn", "we"),
+        listOf("N35:X1-V13-N35:Z2", "ntṯn", "you — to several"),
+        listOf("N35:X1-S29-N35:Z2", "ntsn", "they"),
         note = "They head a sentence: jnk sꜣ=k, “I am your son”. After nt- comes the suffix: nt + =f is ntf.",
     ),
     "c:dependent" to paradigm(
@@ -95,13 +96,13 @@ internal val GRAMMAR_TABLES: Map<String, GrammarTable> = mapOf(
         listOf("D35-F21-G17-I9", "n sḏm=f", "he did not hear"),
         listOf("D35-F21-G17-N35:I9", "n sḏm.n=f", "he cannot hear"),
         listOf("D35:N35-F21-G17-I9", "nn sḏm=f", "he will not hear"),
-        listOf("", "nn + a noun", "there is no …"),
+        listOf("D35:N35", "nn + a noun", "there is no …"),
         note = "n with the past form means “cannot”: back to front, it seems, but that is how it works.",
     ),
     "c:imperative" to paradigm(
         listOf("F21-G17", "sḏm", "listen!"),
-        listOf("", "jr mꜣꜥt", "do what is right!"),
-        listOf("", "m šm", "don’t go!"),
+        listOf("D4 H6-X1", "jr mꜣꜥt", "do what is right!"),
+        listOf("G17-D36 N40-G17-D54", "m šm", "don’t go!"),
         note = "The bare verb gives an order; m, “do not”, forbids.",
     ),
     "c:stative" to GrammarTable(
@@ -198,7 +199,7 @@ internal val GRAMMAR_TABLES: Map<String, GrammarTable> = mapOf(
     "c:complements" to paradigm(
         listOf("Y5:N35", "mn", "the game board spells mn; the water ripple repeats its n"),
         listOf("M17-Y5:N35-A40", "jmn", "Amun: the reed j, then mn with its n, then the god"),
-        listOf("", "nfr", "next lesson: the heart and windpipe spell nfr; f and r repeat its end"),
+        listOf("F35-I9:D21", "nfr", "next lesson: the heart and windpipe spell nfr; f and r repeat its end"),
         header = "What repeats",
         note = "Read the sound once: the repeated signs only confirm it.",
     ),
@@ -234,7 +235,7 @@ internal val GRAMMAR_TABLES: Map<String, GrammarTable> = mapOf(
         note = "ꜥḥꜥ.n ḏd.n=f and ḏd.jn=f both mean “then he said”.",
     ),
     "c:future" to paradigm(
-        listOf("", "jw dpt r jj.t", "a ship will come: “a ship is towards coming”"),
+        listOf("E9-G43 D46-Q3:X1-P1 D21 M18-M17-X1-D54", "jw dpt r jj.t", "a ship will come: “a ship is towards coming”"),
         listOf("N40-G17-D54-V31", "šm=k", "you will go: the plain verb can promise too"),
     ),
     "c:bodywords" to paradigm(
@@ -275,7 +276,7 @@ internal val GRAMMAR_TABLES: Map<String, GrammarTable> = mapOf(
     ),
     "c:myrrh" to paradigm(
         listOf("D36-N35-G4-W23-Z2", "ꜥntjw", "myrrh"),
-        listOf("", "sntr", "incense"),
+        listOf("R8-T22-N35-X1-D21-N33-Z2", "sntr", "incense"),
         listOf("", "tꜣ-nṯr", "god’s land: what Punt was called"),
     ),
     "c:jwtj" to paradigm(

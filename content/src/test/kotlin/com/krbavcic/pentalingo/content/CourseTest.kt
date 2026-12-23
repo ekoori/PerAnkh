@@ -1,7 +1,10 @@
 package com.krbavcic.pentalingo.content
 
 import com.krbavcic.pentalingo.engine.Answer
+import com.krbavcic.pentalingo.engine.Arrange
+import com.krbavcic.pentalingo.engine.ExerciseFactory
 import com.krbavcic.pentalingo.engine.ExerciseKind
+import com.krbavcic.pentalingo.engine.Knowledge
 import com.krbavcic.pentalingo.engine.MultipleChoice
 import com.krbavcic.pentalingo.engine.Outcome
 import com.krbavcic.pentalingo.engine.ReadText
@@ -23,6 +26,7 @@ import kotlin.random.Random
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
@@ -85,6 +89,17 @@ class CourseTest {
                 .map { "$it in ${concept.id}" }
         }
         assertTrue("signs not yet met: $late", late.isEmpty())
+    }
+
+    @Test
+    fun `a table leaves a form's signs out only where the course has none for it`() {
+        // dšrt ends in the hills, met long after its card; the other two need signs never taught.
+        val blank = course.items.filterIsInstance<ConceptItem>().mapNotNull { it.table }.flatMap { table ->
+            val glyphs = table.kinds.indexOf(com.krbavcic.pentalingo.model.GrammarTable.Cell.GLYPHS)
+            val said = table.kinds.indexOf(com.krbavcic.pentalingo.model.GrammarTable.Cell.TRANSLIT)
+            if (glyphs < 0) emptyList() else table.rows.filter { it[glyphs].isBlank() }.map { it[said] }
+        }
+        assertEquals(setOf("dšrt", "ꜥm-mwt", "tꜣ-nṯr"), blank.toSet())
     }
 
     @Test
@@ -213,6 +228,29 @@ class CourseTest {
             is PhraseItem -> item.tokens.forEach { check(item.id, it.translit) }
             else -> Unit
         }
+    }
+
+    private val factory = ExerciseFactory(course, Knowledge(course, Progress(), t0), Random(1))
+
+    @Test
+    fun `a word to transliterate is spelled out by its signs`() {
+        fun asked(id: String) = factory.build(course.require(id), ExerciseKind.TRANSLITERATE, hard = false) as Arrange?
+        // ḫntj-jmntjw writes three t's and two j's for its two and three; šrr has one r of two.
+        assertNull(asked("w:xntjjmntjw"))
+        assertNull(asked("w:Srr"))
+        // Weak verbs, whose j is seldom written, are still asked.
+        for (id in listOf("w:jrj", "w:jnj", "w:jwj", "w:nfr", "w:ptH")) assertNotNull(id, asked(id))
+        for (word in course.words.filter { it.irregular }) assertNotNull("${word.id} does not say why", word.note)
+    }
+
+    @Test
+    fun `after a you, the learner is told who is spoken to`() {
+        for ((id, whom) in mapOf("w:ntk" to "to a man", "w:ntT" to "to a woman", "w:Tw" to "to a man", "w:Tn" to "for many people")) {
+            val said = factory.wordExplanation(course.require(id) as WordItem)
+            assertTrue("$id: $said", whom in said)
+        }
+        val silent = course.words.filter { it.pos == Pos.PRONOUN && it.gloss == "you" && it.note == null }.map { it.id }
+        assertTrue("glossed “you” without saying who: $silent", silent.isEmpty())
     }
 
     @Test

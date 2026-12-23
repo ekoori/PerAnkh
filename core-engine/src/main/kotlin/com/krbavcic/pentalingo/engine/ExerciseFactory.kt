@@ -4,6 +4,7 @@ import com.krbavcic.pentalingo.model.ConceptItem
 import com.krbavcic.pentalingo.model.Course
 import com.krbavcic.pentalingo.model.Item
 import com.krbavcic.pentalingo.model.PhraseItem
+import com.krbavcic.pentalingo.model.Pos
 import com.krbavcic.pentalingo.model.Progress
 import com.krbavcic.pentalingo.model.SignItem
 import com.krbavcic.pentalingo.model.SignRole
@@ -244,9 +245,11 @@ class ExerciseFactory(
 
     /** Counts a correct answer towards the Eye of Horus only when the other h's were on offer. */
     private fun hFamilyTally(sign: SignItem, distractors: List<SignItem>): List<String> {
-        fun isH(s: SignItem) = s.sounds.firstOrNull()?.let { it.length == 1 && Translit.family(it[0]) == 'h' } == true
+        fun isH(s: SignItem) = s.sounds.firstOrNull()?.let { it.length == 1 && isH(it[0]) } == true
         return if (isH(sign) && distractors.any(::isH)) listOf(TALLY_H_FAMILY) else emptyList()
     }
+
+    private fun isH(letter: Char) = Translit.family(letter) == 'h'
 
     private fun meaningOf(sign: SignItem): String? = when (sign.role) {
         SignRole.NUMERAL -> Numerals.valueOf(sign.code)?.let(Numerals::format)
@@ -518,9 +521,12 @@ class ExerciseFactory(
     private fun transliterate(word: WordItem): Arrange? {
         val letters = Translit.letters(word.translit)
         if (letters.size < 2) return null
-        // A sound no sign writes, like the m of rmṯ, can't be read off the signs: not a fair question.
-        val written = Translit.letters(signsOf(word.mdc).mapNotNull { course.signFor(it)?.sounds?.firstOrNull() }.joinToString("")).toSet()
-        if (letters.any { it !in written }) return null
+        // A sound no sign writes, like the m of rmṯ or the second r of šrr, can't be read off the
+        // signs: not a fair question. Only the weak j often goes unwritten, as in jrj, “to do”.
+        if (word.irregular) return null
+        val written = Translit.letters(signsOf(word.mdc).mapNotNull { course.signFor(it)?.sounds?.firstOrNull() }.joinToString(""))
+        fun fewer(letter: Char) = written.count { it == letter } < letters.count { it == letter }
+        if (letters.any { it !in written || (it != 'j' && fewer(it)) }) return null
         val extra = distractorLetters(letters, if (letters.size <= 3) 3 else 4)
         val tiles = (letters + extra).shuffled(rng).map { Choice(translit = it.toString()) }
         return Arrange(
@@ -532,6 +538,8 @@ class ExerciseFactory(
             answers = listOf(letters.map { it.toString() }),
             solution = Display(translit = word.translit),
             explain = wordExplanation(word),
+            // The right h among the others, as when a sign is asked: the tiles held another one.
+            tallies = if (letters.any(::isH) && (letters + extra).filter(::isH).distinct().size > 1) listOf(TALLY_H_FAMILY) else emptyList(),
         )
     }
 
@@ -614,10 +622,16 @@ class ExerciseFactory(
         }
     }
 
-    /** How a word is written; when it is not read straight off its signs, its note says why. */
+    /**
+     * How a word is written; when it is not read straight off its signs, its note says why. So does
+     * the note of a pronoun that shares its English with another: which “you”, said to whom.
+     */
     fun wordExplanation(word: WordItem): String =
         "${Translit.display(word.translit)} “${word.gloss}” is written ${breakdown(word)}." +
-            (word.note?.takeIf { !readsInOrder(course, word) }?.let { " $it" } ?: "")
+            (word.note?.takeIf { sharesMeaning(word) || !readsInOrder(course, word) }?.let { " $it" } ?: "")
+
+    private fun sharesMeaning(word: WordItem): Boolean =
+        word.pos == Pos.PRONOUN && course.words.any { it.id != word.id && it.pos == Pos.PRONOUN && it.gloss == word.gloss }
 
     /**
      * Sound out a word that has never been taught, from signs that have.
@@ -657,9 +671,12 @@ class ExerciseFactory(
             if (Translit.normalize(candidate) != Translit.normalize(answer)) wrong += candidate
         }
         if (wrong.size < 3) return null
+        val offered = wrong.take(3)
+        // Another h where the word has its own: picking the right one is what the tally counts.
+        val otherH = offered.any { w -> w.length == answer.length && answer.indices.any { isH(answer[it]) && isH(w[it]) && answer[it] != w[it] } }
         val (choices, correct) = shuffleWithAnswer(
             Choice(translit = answer, itemId = word.id),
-            wrong.take(3).map { Choice(translit = it) },
+            offered.map { Choice(translit = it) },
         )
         return MultipleChoice(
             itemId = word.id,
@@ -670,7 +687,7 @@ class ExerciseFactory(
             correct = correct,
             explain = "${breakdown(word)} → ${Translit.display(word.translit)}, “${word.gloss}”.",
             credits = phonetic.map { it.id }.distinct(),
-            tallies = listOf(TALLY_SOUNDED_OUT, soundedOut(word.id)),
+            tallies = listOfNotNull(TALLY_SOUNDED_OUT, soundedOut(word.id), TALLY_H_FAMILY.takeIf { otherH }),
         )
     }
 

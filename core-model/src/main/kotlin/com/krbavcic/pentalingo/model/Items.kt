@@ -95,6 +95,11 @@ data class WordItem(
      * place's, so nobody knows it before it is taught, and it is never a word to sound out.
      */
     val person: Boolean = false,
+    /**
+     * Its signs do not add up to its letters: ḫntj-jmntjw leaves out a j and writes one t twice.
+     * Nobody could work the letters out, so it is never a word to transliterate; its note says why.
+     */
+    val irregular: Boolean = false,
 ) : Item {
     override val kind get() = ItemKind.WORD
 }

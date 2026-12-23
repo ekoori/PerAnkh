@@ -34,6 +34,7 @@ import com.krbavcic.pentalingo.script.Translit
  *
  * Each Egyptian form shows how it is said, and with a [voice] and the [course] it can be heard:
  * tap it. It plays the recording of the word, sign or sentence that says it, or the form's own.
+ * A form the course cannot spell yet has a dash for its signs, so the gap reads as meant.
  */
 @Composable
 fun GrammarTableView(
@@ -72,8 +73,7 @@ fun GrammarTableView(
                 row.forEachIndexed { i, cell ->
                     Box(Modifier.weight(weight(i)).padding(end = 8.dp)) {
                         when (table.kinds[i]) {
-                            GrammarTable.Cell.GLYPHS ->
-                                if (cell.isNotBlank()) Glyphs(cell, quadrat = 28.dp, color = glyphColor)
+                            GrammarTable.Cell.GLYPHS -> SpelledCell(cell, glyphColor)
                             GrammarTable.Cell.TRANSLIT -> SaidCell(cell, table.spelling(row), course, voice)
                             GrammarTable.Cell.TEXT -> Text(cell, style = Type.body.copy(fontSize = 15.sp, lineHeight = 20.sp))
                         }
@@ -88,6 +88,17 @@ fun GrammarTableView(
                 modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 10.dp),
             )
         }
+    }
+}
+
+/** A form's signs. A spelling of several words wraps between them rather than shrink to specks. */
+@Composable
+private fun SpelledCell(cell: String, color: (PlacedSign) -> Color) {
+    val words = cell.split(' ').filter { it.isNotBlank() }
+    when (words.size) {
+        0 -> Text("—", style = Type.body.copy(color = Palette.inkSoft))
+        1 -> Glyphs(words.single(), quadrat = 28.dp, color = color)
+        else -> GlyphLine(words, quadrat = 28.dp, minQuadrat = 24.dp, color = color)
     }
 }
 

@@ -199,10 +199,9 @@ fun ReaderScreen(knowledge: Knowledge, text: ReadingText, voice: Voice, onBack: 
         text.work?.let { Text("$it · chapter ${text.chapter}", style = Type.small) }
         Text(text.title, style = Type.display)
         Text(text.source, style = Type.small)
-        val wholeTextRead = text.id in knowledge.progress.textsRead
         for (lineId in text.lines) {
             val phrase = course[lineId] as? PhraseItem ?: continue
-            val readable = phrase.tokens.map { t -> knowledge.canRecall(phrase.id) || (t.wordId?.let(knowledge::canRecall) == true) }
+            val readable = knowledge.readableTokens(phrase)
             val sel = selected?.takeIf { it.first == lineId }?.second
             Column(
                 Modifier
@@ -240,7 +239,7 @@ fun ReaderScreen(knowledge: Knowledge, text: ReadingText, voice: Voice, onBack: 
                         style = Type.heading.copy(color = if (readable[i]) Palette.lapisDeep else Palette.inkSoft),
                     )
                 }
-                if (readable.all { it } || wholeTextRead) {
+                if (knowledge.opensLine(phrase)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(Translit.display(phrase.translit), style = Type.translit, modifier = Modifier.weight(1f))
                         if (voice.has(phrase.id)) RoundIconButton(IconKind.SPEAKER, { voice.play(phrase.id) }, size = 40.dp, description = "Hear the line")

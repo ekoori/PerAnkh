@@ -7,6 +7,29 @@
   was cleared. The daily look now has the permission Android asks of a job that waits for a
   network; and should Android ever refuse it all the same, the setting turns itself off and says
   so, and the app opens as usual.
+- The Wedjat Eye can be earned. Only questions about a single h sign counted towards its twelve,
+  and those stop coming once the four h's are known, so it stayed at a few of twelve for good. Now
+  the right h also counts when you spell out a word's sounds or sound out a new word with another
+  h on offer.
+- The Library shows what a line says once you have learned the line, or can read every word in it.
+  A text read early used to open whole, with the lines a later unit teaches.
+- A lesson no longer practises words you know well and remember, and asks the others once, not
+  again in its next sitting: nfr and nb came up in lesson after lesson.
+- Tiles stay where they are. A chosen tile's place keeps its exact size, a pressed tile no longer
+  shrinks, and the answer line has room for the whole answer from the start instead of pushing the
+  tiles down as it fills.
+- A tile's label on two lines is centred.
+- The tables on the cards show the signs of jnn, ntṯn and ntsn, of nn, and of "do what is right!",
+  "don't go!", "a ship will come", nfr and incense, which were blank. A form that needs signs the
+  course has not taught by then has a dash.
+- ḫntj-jmntjw, m-ḫmt and šrr are no longer words to transliterate: their signs leave out letters
+  you were asked for. The note on ḫntj-jmntjw says what its three signs write.
+- After a question about one of the four words for "you", the answer says who is spoken to: a man,
+  a woman or many people. ntk and ntṯ have a note on their cards too.
+- The card on the offering formula says why the king gives: to the gods, who pass the offering on
+  to the dead person it is for.
+- Sound it out no longer gives someone's own name, such as the herald Ky's, which nobody could
+  know; gods, kings and places stay.
 
 ## 0.6.0 (2026-11-22)
 

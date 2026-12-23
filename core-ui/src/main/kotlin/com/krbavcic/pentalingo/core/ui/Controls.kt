@@ -128,7 +128,9 @@ fun Tile(
     val alpha by animateFloatAsState(if (state == TileState.DIM) 0.45f else 1f, label = "dim")
     Box(
         modifier
-            .offset(y = sink)
+            // Sinking takes from below what it adds above, so a pressed tile never changes size
+            // and the tiles around it stay where they are.
+            .padding(top = sink)
             .clip(RoundedCornerShape(14.dp))
             .background(line.copy(alpha = 0.55f * alpha))
             .padding(bottom = 3.dp - sink)
