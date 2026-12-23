@@ -59,7 +59,12 @@ update each other and keep progress.
   back button through the tabs, a report flag on the Path, the hieroglyph colours applied
   everywhere, cards with tables that can be heard, the whole codex for testers, and fixes from the
   November reports.
-- **0.6.x, open testing.** Anyone can join the test from the Play listing. Fix what testers
+- **0.7.0, GitHub release, and the bundle for Play open testing (2026-12-23).** The fix for the
+  GitHub build's new-version notices, which stopped the app on Android 14 and later; a hard review,
+  with the transliteration or the English left out; a line's lesson card from the Library; every
+  recording that needed a listener approved by ear, 97 of them new; and fixes from the November and
+  December reports.
+- **0.7.x, open testing.** Anyone can join the test from the Play listing. Fix what testers
   report; re-record the weak clips. A couple of weeks of testing before production (new
   *personal* Play accounts would need 12 testers for 14 days in closed testing; LOVI Tech's
   organisation account does not).

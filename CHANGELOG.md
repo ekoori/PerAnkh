@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.7.0 (2026-12-23)
 
 - Hard review, a new button under the review on the Path once you have learned eight words: twelve
   questions from everything learned, what you remember least first, with less to go on. Choose
