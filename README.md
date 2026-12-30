@@ -1,25 +1,31 @@
 # Per Ankh: learn to read hieroglyphs
 
 Per Ankh is a free Android app that teaches you to read the hieroglyphs of ancient Egypt, the
-way Egyptologists learn them: sign by sign, then words, grammar and real inscriptions. Every sign,
-word and phrase is spoken aloud, and a lesson takes a few minutes.
+way Egyptologists learn them: sign by sign, then words, grammar and real texts, up to a whole
+papyrus in the original. Every sign, word and line is spoken aloud, and a lesson takes a few minutes.
 
 **[Get it on Google Play](https://play.google.com/store/apps/details?id=app.hrana.perankh)** or
 **[download it from GitHub](https://github.com/ekoori/PerAnkh/releases/latest)** for Android 8.0
 or newer · free, no ads, no account · works offline · [how to install it](#install)
 
 <p align="center">
-  <img src="docs/demo.gif" width="320" alt="A lesson in Per Ankh: the path, a new word, a listening question, matching pairs, an explained mistake, sounding out a word never taught, the lesson summary, then the codex, a word, a royal inscription and the amulets">
+  <img src="docs/demo.gif" width="320" alt="Per Ankh in use: the path and a lesson's card, a new word, a listening question, matching pairs, an explained mistake, sounding out a word never taught, the lesson summary, a line of the Shipwrecked Sailor put together in English, then the codex, a word, a grammar table, the library, a chapter in hieroglyphs and the amulets">
 </p>
 
 ## What you learn
 
 Middle Egyptian, the classical language of ancient Egypt: the language of its great stories and
-of inscriptions on temples and tombs for two thousand years. You start with the alphabet signs
-and how they sound, build up to words, grammar and royal names, and by the end of the first
-section you read an offering formula from a tomb stela and the opening lines of two of the great
-stories of the Middle Kingdom. What comes after that waits behind a sealed door on your path,
-and opens when you get there.
+of inscriptions on temples and tombs for two thousand years. The course has 42 units and 295
+lessons, and nothing is assumed.
+
+- **First,** the alphabet signs and how they sound, then words, grammar and royal names. By the end
+  of the first section you read an offering formula from a tomb stela and the opening lines of two of
+  the great stories of the Middle Kingdom.
+- **Then, whole texts:** the Shipwrecked Sailor from beginning to end, with its storm, its island and
+  its golden serpent; three stelae from Abydos; spells from the Book of the Dead; Ptahhotep's last
+  words; and a tale of magic from Papyrus Westcar.
+
+Each new section waits behind a sealed door on your path, and opens when you get there.
 
 ## How it teaches
 
@@ -32,32 +38,45 @@ and opens when you get there.
   transliteration left out, or the English, and shows you which words you really know.
 - **You work things out.** "Sound it out" shows you a word you were never taught, made of signs
   you know, and you read it, the way Champollion deciphered the script.
-- **Real texts, real progress.** The library holds real inscriptions with the words you know
-  painted in, and the codex tells you how much of a real page of Middle Egyptian you can already
-  read.
+- **You see how a word works.** Every word is taken apart: which signs are sounds, which only show
+  the meaning, and which are silent. The hieroglyphs are coloured by what they do, or like tomb
+  paint, or left in plain ink, as you choose.
+- **Real texts, real progress.** The library shows how much of each text you can read by now, and
+  opens a line you know word by word. The codex tells you how much of a real page of Middle Egyptian
+  the words you know would fill.
+- **Grammar you can look up.** Endings, pronouns, numbers and the rest are in tables you can search,
+  each with the lesson it comes from.
 - **The sounds Egyptian had.** Words are spoken in the pronunciation Egyptologists use, keeping
   the sounds English does not have: the breathy ḥ, the throaty ʿayin, kh and q.
 - **Amulets for real abilities**, like telling the four h's apart or reading the offering
   formula, each with a piece of Egyptian lore.
+- **Easy on the eyes.** High contrast and larger text are in the settings, and the app is made for
+  phones and tablets.
 
 <table>
   <tr>
     <td align="center" width="25%"><img src="docs/screenshots/path.png" alt="The path"><br><sub>The path, unit by unit</sub></td>
-    <td align="center" width="25%"><img src="docs/screenshots/new-word.png" alt="A new word"><br><sub>A new word, sign by sign</sub></td>
-    <td align="center" width="25%"><img src="docs/screenshots/listen.png" alt="A listening question"><br><sub>Which sign spells the sound?</sub></td>
+    <td align="center" width="25%"><img src="docs/screenshots/new-word.png" alt="A new word, with its signs explained"><br><sub>A new word, sign by sign</sub></td>
+    <td align="center" width="25%"><img src="docs/screenshots/listen.png" alt="A listening question"><br><sub>Which sign makes the sound?</sub></td>
     <td align="center" width="25%"><img src="docs/screenshots/pairs.png" alt="Matching pairs"><br><sub>Matching pairs</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/screenshots/mistake.png" alt="An explained mistake"><br><sub>A mistake, explained</sub></td>
     <td align="center"><img src="docs/screenshots/sound-it-out.png" alt="Sounding out a new word"><br><sub>Sound out a word never taught</sub></td>
+    <td align="center"><img src="docs/screenshots/sentence.png" alt="A line of the Shipwrecked Sailor, translated"><br><sub>A line of the Shipwrecked Sailor</sub></td>
     <td align="center"><img src="docs/screenshots/lesson-complete.png" alt="Lesson summary"><br><sub>The lesson summary</sub></td>
-    <td align="center"><img src="docs/screenshots/codex.png" alt="The codex"><br><sub>The codex: how much of a real page you can read</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/word.png" alt="A word sheet"><br><sub>A word: how it is said, how common it is</sub></td>
-    <td align="center"><img src="docs/screenshots/reader.png" alt="Royal names in the library"><br><sub>Real inscriptions in the library</sub></td>
+    <td align="center"><img src="docs/screenshots/codex.png" alt="The codex"><br><sub>The codex, your record</sub></td>
+    <td align="center"><img src="docs/screenshots/word.png" alt="A word's card"><br><sub>A word, said and explained</sub></td>
+    <td align="center"><img src="docs/screenshots/grammar.png" alt="A grammar table"><br><sub>Grammar tables</sub></td>
+    <td align="center"><img src="docs/screenshots/hard-review.png" alt="Hard review"><br><sub>Hard review, with less help</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/library.png" alt="The library"><br><sub>The library of real texts</sub></td>
+    <td align="center"><img src="docs/screenshots/reader.png" alt="A chapter of the Shipwrecked Sailor"><br><sub>A papyrus, line by line</sub></td>
     <td align="center"><img src="docs/screenshots/treasury.png" alt="The treasury of amulets"><br><sub>Amulets for abilities</sub></td>
-    <td align="center"><img src="docs/screenshots/tester-report.png" alt="Reporting a problem"><br><sub>Report a problem from any page</sub></td>
+    <td align="center"><img src="docs/screenshots/report.png" alt="Reporting a problem"><br><sub>Report a problem from any page</sub></td>
   </tr>
 </table>
 
