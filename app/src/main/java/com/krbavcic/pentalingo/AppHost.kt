@@ -27,7 +27,9 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -764,6 +766,7 @@ private fun MessageSheet(text: String) {
             .clip(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp))
             .background(Palette.sheetLight)
             .windowInsetsPadding(WindowInsets.navigationBars)
+            .verticalScroll(rememberScrollState())
             .padding(24.dp),
     ) {
         Text(text, style = Type.body)

@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -479,23 +480,30 @@ fun RestoreSheet(file: ProgressFile, here: Progress, onRestore: () -> Unit, onCa
     Column(
         Modifier
             .fillMaxWidth()
+            .windowInsetsPadding(WindowInsets.statusBars)
             .clip(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp))
             .background(Palette.sheetLight)
             .windowInsetsPadding(WindowInsets.navigationBars)
             .padding(start = 22.dp, end = 22.dp, top = 22.dp, bottom = 22.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Text("Restore your progress", style = Type.title)
-        val day = Instant.ofEpochMilli(file.saved).atZone(ZoneId.systemDefault()).toLocalDate()
-        Text("Saved on ${formatDay(day.toString())}, in Per Ankh ${file.version}:", style = Type.small)
-        Text(file.progress.inBrief(), style = Type.heading)
-        if (here.hasContent()) {
-            Text("On this device: ${here.inBrief()}.", style = Type.small)
-            Text(
-                "The two are joined, and nothing you have learned is lost. Of a sign or word that both know, " +
-                    "the later review counts.",
-                style = Type.body,
-            )
+        // The buttons stay on the screen; what the file holds scrolls when it does not fit.
+        Column(
+            Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Text("Restore your progress", style = Type.title)
+            val day = Instant.ofEpochMilli(file.saved).atZone(ZoneId.systemDefault()).toLocalDate()
+            Text("Saved on ${formatDay(day.toString())}, in Per Ankh ${file.version}:", style = Type.small)
+            Text(file.progress.inBrief(), style = Type.heading)
+            if (here.hasContent()) {
+                Text("On this device: ${here.inBrief()}.", style = Type.small)
+                Text(
+                    "The two are joined, and nothing you have learned is lost. Of a sign or word that both know, " +
+                        "the later review counts.",
+                    style = Type.body,
+                )
+            }
         }
         PaintButton(if (here.hasContent()) "Add it to this device" else "Restore it here", onRestore, Modifier.fillMaxWidth())
         PaintButton(

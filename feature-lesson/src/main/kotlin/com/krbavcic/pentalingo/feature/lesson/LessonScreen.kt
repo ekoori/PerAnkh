@@ -317,15 +317,22 @@ private fun Feedback(
                 RoundIconButton(IconKind.SPEAKER, { play(false) }, size = 44.dp, description = "Hear it again")
             }
         }
-        if (verdict.outcome != Outcome.CORRECT && !verdict.hinted) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                verdict.solutionMdc?.let {
-                    com.krbavcic.pentalingo.core.ui.Glyphs(it, quadrat = 40.dp, color = solutionPaint ?: { Palette.ink })
+        // Only the answer and its explanation scroll. In large text they can be taller than the
+        // screen, and Continue below them must never be pushed off it: it is the only way on.
+        Column(
+            Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            if (verdict.outcome != Outcome.CORRECT && !verdict.hinted) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    verdict.solutionMdc?.let {
+                        com.krbavcic.pentalingo.core.ui.Glyphs(it, quadrat = 40.dp, color = solutionPaint ?: { Palette.ink })
+                    }
+                    verdict.solution?.let { Text("Answer: ${Translit.display(it)}", style = Type.heading, color = Palette.ink) }
                 }
-                verdict.solution?.let { Text("Answer: ${Translit.display(it)}", style = Type.heading, color = Palette.ink) }
             }
+            verdict.note?.let { Text(Translit.display(it), style = Type.body, color = Palette.inkSoft) }
         }
-        verdict.note?.let { Text(Translit.display(it), style = Type.body, color = Palette.inkSoft) }
         Spacer(Modifier.height(6.dp))
         PaintButton("Continue", onContinue, Modifier.fillMaxWidth(), pigment = pigment)
     }
@@ -350,6 +357,7 @@ private fun LeaveDialog(onStay: () -> Unit, onLeave: () -> Unit, modifier: Modif
         Text(
             "Everything you have answered so far is kept. The lesson itself will wait for you.",
             style = Type.bodySoft,
+            modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
         )
         PaintButton("Keep going", onStay, Modifier.fillMaxWidth())
         PaintButton(

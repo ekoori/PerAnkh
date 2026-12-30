@@ -9,8 +9,11 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -51,56 +54,64 @@ fun LessonSheet(
     Column(
         modifier
             .fillMaxWidth()
+            .windowInsetsPadding(WindowInsets.statusBars)
             .clip(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp))
             .background(Palette.sheetLight)
             .windowInsetsPadding(WindowInsets.navigationBars)
             .padding(22.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        unit?.let { Rubric(it.title, color = pigment.deep) }
-        Text(lesson.title, style = Type.display)
-        Text(lesson.focus, style = Type.bodySoft)
+        // All but the button scrolls: the way into the lesson must be on the screen however small
+        // the phone or large the text.
+        Column(
+            Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            unit?.let { Rubric(it.title, color = pigment.deep) }
+            Text(lesson.title, style = Type.display)
+            Text(lesson.focus, style = Type.bodySoft)
 
-        // Each spelling with the item it belongs to, for its colours.
-        fun spellings(ids: List<String>) = ids.mapNotNull { id ->
-            when (val item = course[id]) {
-                is SignItem -> id to item.code
-                is WordItem -> id to item.mdc
-                is PhraseItem -> null
-                is ConceptItem -> null
-                null -> null
+            // Each spelling with the item it belongs to, for its colours.
+            fun spellings(ids: List<String>) = ids.mapNotNull { id ->
+                when (val item = course[id]) {
+                    is SignItem -> id to item.code
+                    is WordItem -> id to item.mdc
+                    is PhraseItem -> null
+                    is ConceptItem -> null
+                    null -> null
+                }
             }
-        }
-        @Composable
-        fun Spellings(spelled: List<Pair<String, String>>) = FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            spelled.forEach { (id, mdc) ->
-                // Signs already learned take the learner's colours; the rest are still plain ink.
-                val paint = glyphPaint(course, remember(id, mdc) { itemTints(course, course[id], mdc) })
-                Glyphs(mdc, quadrat = 40.dp, color = { s ->
-                    val sign = course.signFor(s.glyph.code)
-                    if (sign != null && progress.isIntroduced(sign.id)) paint(s) else Palette.ink
-                })
+            @Composable
+            fun Spellings(spelled: List<Pair<String, String>>) = FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                spelled.forEach { (id, mdc) ->
+                    // Signs already learned take the learner's colours; the rest are still plain ink.
+                    val paint = glyphPaint(course, remember(id, mdc) { itemTints(course, course[id], mdc) })
+                    Glyphs(mdc, quadrat = 40.dp, color = { s ->
+                        val sign = course.signFor(s.glyph.code)
+                        if (sign != null && progress.isIntroduced(sign.id)) paint(s) else Palette.ink
+                    })
+                }
             }
-        }
-        val previews = spellings(lesson.teach).take(8)
-        if (previews.isNotEmpty()) Spellings(previews)
-        // What the lesson drills again from before: "The four h's" teaches three and practises the
-        // plain h, which a learner missed on the sheet when only the new signs were shown.
-        val practised = spellings(lesson.practice).take(6)
-        if (practised.isNotEmpty()) {
-            Text("Also practised", style = Type.small)
-            Spellings(practised)
-        }
-        val learned = lesson.teach.count(progress::isIntroduced)
-        if (lesson.teach.isNotEmpty()) {
-            GoldBar(lessonFraction(progress, lesson), Modifier.fillMaxWidth())
-            Text("$learned of ${lesson.teach.size} learned", style = Type.small)
-        }
-        if (lesson.checkpoint) {
-            Text("A checkpoint reviews the whole unit at full difficulty. Nothing is locked behind it.", style = Type.small)
-        }
-        lesson.reading?.let { course.text(it) }?.let {
-            Text("Ends by reading a real text: ${it.title}.", style = Type.small)
+            val previews = spellings(lesson.teach).take(8)
+            if (previews.isNotEmpty()) Spellings(previews)
+            // What the lesson drills again from before: "The four h's" teaches three and practises the
+            // plain h, which a learner missed on the sheet when only the new signs were shown.
+            val practised = spellings(lesson.practice).take(6)
+            if (practised.isNotEmpty()) {
+                Text("Also practised", style = Type.small)
+                Spellings(practised)
+            }
+            val learned = lesson.teach.count(progress::isIntroduced)
+            if (lesson.teach.isNotEmpty()) {
+                GoldBar(lessonFraction(progress, lesson), Modifier.fillMaxWidth())
+                Text("$learned of ${lesson.teach.size} learned", style = Type.small)
+            }
+            if (lesson.checkpoint) {
+                Text("A checkpoint reviews the whole unit at full difficulty. Nothing is locked behind it.", style = Type.small)
+            }
+            lesson.reading?.let { course.text(it) }?.let {
+                Text("Ends by reading a real text: ${it.title}.", style = Type.small)
+            }
         }
         when (state) {
             LessonState.LOCKED -> if (allowLocked) {

@@ -133,6 +133,11 @@ android {
         // The clips are already MP3; compressing them again only costs time at every play.
         noCompress += "mp3"
     }
+
+    // WayOnTest lays out real screens on this machine (Robolectric), with the app's own fonts.
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
 }
 
 dependencies {
@@ -158,4 +163,9 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }

@@ -35,6 +35,11 @@ Everything below `data` is plain JVM and tested without a device. The content te
 whole course with a perfect learner (every exercise must be answerable, and arranging answers are
 built from their tiles as a learner would) and a careless one (nothing may get stuck).
 
+`WayOnTest` (`app/src/test`) lays out real screens without a device, with Robolectric: the button
+that leads on must be whole and on the screen on small phones and in text up to 2.6 times normal
+(the app's largest text on top of the phone's). Its first run downloads Android's own code, about
+150 MB. A new panel with a button under text belongs in it: let the text scroll, not the button.
+
 ## Modules
 
 | module | what |
