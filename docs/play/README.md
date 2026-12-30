@@ -26,7 +26,7 @@ pages name the current ones.
    Replace the phone screenshots with `screenshots/`, in the order of their numbers, each with its alt
    text from "Graphics".
 
-### With 0.8.0, in open testing
+### With 0.8.1, in open testing
 
 5. **Privacy policy.** The page at https://perankh.hrana.app/privacy must be the new one (it tells of
    progress files) before the version is out: `server/deploy.sh`.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.1 (2026-12-30)
+
+- With large text, a long explanation could push the Continue button off the foot of the screen, and
+  the lesson could not go on. The button now always stays on the screen, and the explanation scrolls.
+  The same goes for Start on a lesson's card, and for the buttons that restore your progress or
+  leave a lesson. Long messages scroll too.
+
 ## 0.8.0 (2026-12-30)
 
 - Take your progress to another device, or keep a copy: Settings → Your progress saves it to a file,
