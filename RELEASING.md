@@ -85,8 +85,9 @@ update each other and keep progress.
   with the transliteration or the English left out; a line's lesson card from the Library; every
   recording that needed a listener approved by ear, 97 of them new; and fixes from the November and
   December reports.
-- **0.8.0, open testing.** Progress saved to a file and restored on another device, an About page
-  that suits each build, the testing tools out of learners' way, and the December fixes.
+- **0.8.0, GitHub release, and the bundle for Play open testing (built 2026-12-30).** Progress saved
+  to a file and restored on another device, an About page that suits each build, the testing tools
+  out of learners' way, and the December fixes.
 - **1.0.0, public.** First to open testing for a week or two, then the same bundle to Play
   production, and a full GitHub release. New store screenshots and texts (`docs/play`). Play offers
   no staged rollout for an app's first production release: it goes to everyone at once. From the
@@ -137,7 +138,7 @@ listing instead. The donation link goes into the `github` flavour only.
 
 ## Release checklist
 
-1. `gradlew :core-script:test :core-engine:test :content:test :data:testDebugUnitTest :app:testGithubDebugUnitTest` and `cd server && python -m unittest discover -s tests` pass.
+1. `gradlew :core-model:test :core-script:test :core-engine:test :content:test :data:testDebugUnitTest :app:testGithubDebugUnitTest` and `cd server && python -m unittest discover -s tests` pass.
 2. Set `appVersion`; add the CHANGELOG entry.
 3. Build: `gradlew :app:bundlePlayRelease :app:assembleGithubRelease`. The bundle is
    `app/build/outputs/bundle/playRelease/app-play-release.aab`, the APK

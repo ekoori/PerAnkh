@@ -23,7 +23,7 @@ You need JDK 17 and the Android SDK with platform 36; Android Studio brings both
 gradlew :app:installGithubDebug    # a debug build, on the connected phone
 gradlew :app:assembleGithubRelease # the release APK for GitHub; see "Release signing"
 gradlew :app:bundlePlayRelease     # the release bundle for Google Play
-gradlew :core-script:test :core-engine:test :content:test :data:testDebugUnitTest :app:testGithubDebugUnitTest
+gradlew :core-model:test :core-script:test :core-engine:test :content:test :data:testDebugUnitTest :app:testGithubDebugUnitTest
 cd server && python -m unittest discover -s tests
 ```
 

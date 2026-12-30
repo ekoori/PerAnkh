@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.8.0 (2026-12-30)
 
 - Take your progress to another device, or keep a copy: Settings → Your progress saves it to a file,
   wherever you choose, and restores it from one. Restoring adds to what is on the device and
