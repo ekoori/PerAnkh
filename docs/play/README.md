@@ -2,51 +2,58 @@
 
 Everything the Play Console asks for, ready to paste. Graphics are in this folder.
 
-## First upload, step by step
+## Going public, step by step
 
-Per Ankh is published from LOVI Tech's organisation account, created in October 2026. An
-organisation account does not need the 12 testers for 14 days that new personal accounts need
-before production.
+Per Ankh is published from LOVI Tech's organisation account and has been in open testing since
+October 2026. An organisation account does not need the 12 testers for 14 days that new personal
+accounts need before production. How the two tracks work together from here on is in RELEASING.md,
+"Testing and public versions". Console menu names move between Play Console versions; the help
+pages name the current ones.
 
-1. **Finish the account.** Play Console → Settings → Developer account: verify the contact and
-   developer email and phone with their codes, and complete identity and organisation
-   verification (D-U-N-S number, organisation website). Play shows an organisation's legal name,
-   address, developer email and developer phone on the store, so give a business phone number.
-2. **Create the app.** Home → *Create app*: the name below, default language, *App*, *Free*. If it
-   asks for the package name, it is `app.hrana.perankh`; creating the app registers that name to
-   LOVI Tech for Android developer verification.
-3. **Signing, before the first upload.** New apps get a Google-generated key unless this is
-   changed first. Open Play app signing (under *Test and release* → *App integrity*, or *Protected
-   with Play* → *Play Store distribution*), choose *Change the app signing key* → *Provide a copy
-   of your app signing key*, download the PEPK tool and encryption key that page offers, and run
-   the command it shows with the release keystore (`~/.android/per-ankh-release.jks`, the path
-   written out in full) and `--alias=per-ankh`; it asks for the keystore password. Upload the zip
-   it writes, then delete the zip. A separate upload key is optional; without one, the release key also signs uploads, which
-   is what the build does. The page must then show the app signing key certificate SHA-256
-   `F7:BA:04:DE:0F:40:EE:4A:C6:23:E0:C6:1E:CE:A7:CC:CB:F8:77:04:48:17:CB:13:43:94:45:AA:E9:D9:57:73`,
-   the same as the GitHub APKs. Never use *Upgrade key* (RELEASING.md, "Before the Play launch").
-4. **Store listing.** *Grow users* → *Store presence* → *Main store listing* and *Store settings*:
-   texts from "App details", graphics from "Graphics".
-5. **App content.** *Policy and programs* → *App content*: privacy policy, app access (everything
-   reachable without an account), ads (none), content rating, target audience, data safety,
-   advertising ID (not used), government, financial, health and news declarations, all from the
-   sections below.
-6. **Internal testing.** *Test and release* → *Testing* → *Internal testing*: add a testers list
-   with your own Google account, then *Create new release* and upload
-   `app/build/outputs/bundle/playRelease/app-play-release.aab` (`gradlew :app:bundlePlayRelease`),
-   release name `0.3.2`, notes from CHANGELOG.md. Roll it out, open the opt-in link on the test
-   phone and accept. Play must offer **Update** over the GitHub 0.3.0 already there: that proves
-   the signature matches, and progress stays. Settings → About then says "Google Play keeps Per
-   Ankh up to date".
-7. **Production.** When the plan in RELEASING.md says so: a production release from the same
-   bundle (or promoted from testing), countries, then *Publishing overview* → *Send changes for
-   review*. The first review of a new account's app can take several days.
-8. **After review.** On the Play Console home page, check that `app.hrana.perankh` shows as
-   registered for Android developer verification, with the certificate above. That is what keeps
-   the GitHub APK installing where Android requires verified developers (Brazil, Indonesia,
-   Singapore and Thailand since 30 September 2026; everywhere in 2027).
+### Now, without a new version
 
-Console menu names move between Play Console versions; the help pages name the current ones.
+1. **See where the app stands.** *Test and release* → *Production*: is there a release already? If
+   so, Per Ankh is public today, and what follows is an update.
+2. **Data safety** (*Monitor and improve* → *Policy and programs* → *App content* → *Data safety* →
+   *Manage*). Fill it in as in "Data safety form" below: the problem reports a learner chooses to
+   send count as collected data.
+3. **Target audience and content** (same page). The listing carried the badge "Committed to follow
+   the Play Families Policy", which Play shows only to apps that count children among their
+   audience and opt in. Choose 13–15, 16–17 and 18 and over, nothing younger, and turn the badge off.
+4. **Texts and screenshots** (*Grow users* → *Store presence* → *Store listings* → the default
+   listing). The description still said 14 units and 75 lessons. Paste the short and the full one from
+   "App details", for now without the line about saving progress to a file, which 0.7.0 cannot do.
+   Replace the phone screenshots with `screenshots/`, in the order of their numbers, each with its alt
+   text from "Graphics".
+
+### With 0.8.0, in open testing
+
+5. **Privacy policy.** The page at https://perankh.hrana.app/privacy must be the new one (it tells of
+   progress files) before the version is out: `server/deploy.sh`.
+6. **Open testing** (*Test and release* → *Testing* → *Open testing* → *Create new release*): upload
+   `app-play-release.aab`, paste "What's new", start the rollout.
+7. **The description** (*Store listings*): add the line about saving progress to a file.
+
+### With 1.0.0
+
+8. **Open testing first**, as in 6., for a week or two. Meanwhile look at *Monitor and improve* →
+   *Android vitals* (crashes and ANRs), and at the pre-launch report under *Test and release*.
+9. **App access** (*App content*): "All functionality is available without special access", with the
+   note from "Policy notes" about the testing tools.
+10. **Countries** (*Production* → *Countries / regions*): add all, or the ones wanted. Production has
+    its own list, and an empty one reaches nobody.
+11. **Promote.** *Open testing* → the 1.0.0 release → *Promote release* → *Production*. Play offers no
+    percentage for a first production release: it goes to everyone. *Publishing overview* → *Send
+    for review*; with managed publishing on, it waits there until you publish it.
+12. **Keep open testing open.** Do not end the test: the next version goes there first.
+13. **Afterwards**, on the Console's home page, check that `app.hrana.perankh` shows as registered for
+    Android developer verification with the certificate below. That keeps the GitHub APK installing
+    where Android asks for verified developers (Brazil, Indonesia, Singapore and Thailand since
+    30 September 2026; everywhere in 2027).
+
+**Signing is settled:** Play App Signing holds the project's own release key, SHA-256
+`F7:BA:04:DE:0F:40:EE:4A:C6:23:E0:C6:1E:CE:A7:CC:CB:F8:77:04:48:17:CB:13:43:94:45:AA:E9:D9:57:73`, the
+same as the GitHub APKs. Never use *Upgrade key* (RELEASING.md, "Before the Play launch").
 
 ## App details
 
@@ -64,38 +71,59 @@ Console menu names move between Play Console versions; the help pages name the c
 | Privacy policy | https://perankh.hrana.app/privacy |
 
 **Short description (≤80):**
-Learn to read Middle Egyptian hieroglyphs: signs, sounds, words and real texts.
+Learn to read real Egyptian hieroglyphs, from first signs to a whole papyrus.
 
 **Full description (≤4000):**
 
-> Per Ankh teaches you to read the hieroglyphs of ancient Egypt, the way Egyptologists learn
-> them: sign by sign, then words, grammar and real inscriptions.
+> Open a papyrus written four thousand years ago, and read it.
 >
-> • 42 units and 295 lessons, from the 25 alphabet signs to whole texts in the original: the
-> Shipwrecked Sailor from beginning to end, three stelae from Abydos, spells from the Book of the
-> Dead, Ptahhotep’s last words and a tale of magic from Papyrus Westcar.
-> • Every sign, word and phrase is spoken in the Egyptological pronunciation, with the sounds
-> English lacks kept distinct: ḥ, ʿayin, kh and q.
-> • Memory, not streaks: each item comes back when you are about to forget it, never on a rota
-> and never when you obviously still know it.
-> • Mistakes are explained, near misses are recognised, and “sound it out” exercises give you
-> words you were never taught.
-> • See how much of a real page you can read: the words you know are counted against thousands
-> of sentences of real Middle Egyptian.
+> Per Ankh teaches you the hieroglyphs of ancient Egypt the way Egyptologists learn them: sign by
+> sign, then words, grammar and real texts. A lesson takes a few minutes, and nothing is assumed.
+>
+> READ THE REAL THING
+> • 42 units and 295 lessons, from the 25 alphabet signs to whole texts in the original.
+> • The Shipwrecked Sailor from beginning to end: the storm, the island and the golden serpent.
+> • Three stelae from Abydos, spells from the Book of the Dead, Ptahhotep’s last words, and a tale of
+> magic from Papyrus Westcar.
+> • The Codex shows how much of a real page you can read, counted against thousands of sentences of
+> Middle Egyptian.
+>
+> SEE HOW IT WORKS
+> • Every word is taken apart: which signs are sounds, which show the meaning, which are silent.
+> • Hieroglyphs are coloured by what they do, if you like.
+> • “Sound it out” gives you words you were never taught, and you work them out.
+> • Grammar tables you can look at, listen to and search.
+>
+> HEAR IT
+> • Every sign, word and line is spoken in the pronunciation Egyptologists use, with the sounds
+> English lacks kept apart: ḥ, ʿayin, kh and q.
+>
+> REMEMBER IT
+> • Each sign and word comes back when you are about to forget it, and not while you clearly know it.
+> • No hearts, no streaks. Mistakes are explained, and near misses count as near misses.
+> • Hard review tests you with the transliteration or the English left out.
 > • Amulets for real abilities, each with a piece of Egyptian lore.
 >
-> No ads, no account, no tracking. Works offline. Open source under the MIT licence.
+> YOURS TO KEEP
+> • Works offline. No ads, no tracking, no account needed.
+> • Save your progress to a file and carry on another device.
+> • High contrast and larger text; made for phones and tablets.
+> • Open source.
 >
 > The name, pr-ꜥnḫ, means “House of Life”: the temple school where scribes were trained.
 
 ## Data safety form
 
 Answers for the Play build from 0.3.2 (the GitHub build's check for a newer version is not in it).
-Update them before any version that adds accounts or sync.
+"Collected" means sent off the device to us, even when the user chooses to, so problem reports
+count. A progress file does not: the user saves it where they like, and we never get it. Update the
+answers before any version that adds accounts or sync.
 
 - Does your app collect or share any of the required user data types? **Yes** (problem reports
   only).
 - Is all user data collected by your app encrypted in transit? **Yes**.
+- Which ways of creating an account does your app support? **My app does not allow users to create an
+  account.**
 - Do you provide a way for users to request that their data be deleted? **Yes** (privacy policy:
   contact us; reports are anonymous).
 - Data types collected (both **optional**: sent only when the user taps Send in the report form;
@@ -118,7 +146,7 @@ each other; no location sharing; no purchases. Expected rating: Everyone / PEGI 
 
 - Target age groups: **13–15, 16–17, 18 and over**. Not under 13, so the app stays outside the
   Designed for Families programme (it would qualify, but that adds review obligations without
-  changing anything for learners).
+  changing anything for learners). So no Families badge either.
 - Appeals to children: **No** (a general-audience learning app).
 - Ads: **No**. In-app purchases: **No**.
 - News app: No. Government app: No. Financial features: None. Health: No.
@@ -133,19 +161,40 @@ each other; no location sharing; no purchases. Expected rating: Everyone / PEGI 
 | Phone screenshots | 2–8, PNG (no alpha) or JPG, 320–3840 px; for Play's recommendations at least 4 at 9:16 and 1080×1920 or more | `screenshots/*.png` (1080×1920) |
 | Tablet screenshots (7-inch and 10-inch) | 4–8 for each size, PNG (no alpha) or JPG, 16:9 or 9:16, 1,080–7,680 px a side | `screenshots-tablet/*.png` (1350×2400), the same set for both sizes |
 
-The tablet set was taken on a Galaxy Tab S7 FE held upright at its default screen zoom, then cut
-to 9:16 by removing the status and navigation bars and trimming the papyrus margins, without
-scaling. It shows the same moments as the phone set.
+The tablet set is still October's, taken on a Galaxy Tab S7 FE held upright at its default screen
+zoom, then cut to 9:16 by removing the status and navigation bars and trimming the papyrus margins,
+without scaling. It should be taken again with the moments of the new phone set, and stay without
+captions: Google wants no added text on tablet screenshots.
+
+### Alt text for the phone screenshots (≤140 characters)
+
+| File | Alt text |
+|---|---|
+| `1-reader.png` | Lines of the Shipwrecked Sailor in hieroglyphs, each with its sounds and its English translation. |
+| `2-word.png` | A new word in coloured hieroglyphs, with a list of what each sign in it does. |
+| `3-listen.png` | A listening question: the right hieroglyph is chosen, and the app explains the sound. |
+| `4-mistake.png` | A wrong answer, with the right one and an explanation of why. |
+| `5-sound-it-out.png` | A word the learner was never taught, with four possible readings to choose from. |
+| `6-path.png` | The learning path: a finished test, then the next unit of the Shipwrecked Sailor and its lessons. |
+| `7-library.png` | The Library: how many words of each chapter of the Shipwrecked Sailor the learner can read. |
+| `8-treasury.png` | The Treasury: amulets earned for skills such as reading a whole text. |
+
+They were made on 30 December 2026 by `tools/store_shots.py` from captures of the app with sample
+progress (a Galaxy S26 Ultra, `--bars 112,140 --sides 14 --start 1-reader:205 3-listen:262
+4-mistake:262 6-path:320`). Google asks for captions on no more than a fifth of the picture, without
+"free", rankings or anything soon out of date.
 
 ## Policy notes
 
 - Target API: 36, as required for new apps and updates since 31 August 2026.
-- Permissions: INTERNET only, for sending problem reports the user chooses to send and for the
-  About page's check for a newer version.
+- Permissions: INTERNET only, for sending problem reports the user chooses to send. Progress files go
+  through Android's file picker, which needs none.
 - No external payment links in the Play build (see RELEASING.md, "Donations").
 - No updates from outside Play: in the GitHub build the About page links to new releases on
   GitHub, which a Play build must not do (Device and Network Abuse policy). The `play` flavour
   never looks for them and links to the Play listing instead (DEVELOPING.md, "The newest
   release").
 - App access for review: everything is reachable without an account. The report flag is on every
-  lesson page; tester tools are under Settings → Testing.
+  lesson page. Say in the App access note, so that nothing in the app is hidden from the reviewer:
+  "Tools for people who test the course: tap the hieroglyphs at the top of Settings → About ten
+  times, then turn on Tester mode on the Testing page. They unlock lessons and show the answers."

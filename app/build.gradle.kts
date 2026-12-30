@@ -53,10 +53,12 @@ android {
         buildConfigField("String", "PRIVACY_URL", "\"https://perankh.hrana.app/privacy\"")
         // In the GitHub build, Settings → About asks GitHub for the newest release, and the Per Ankh
         // server (which keeps a copy of GitHub's answer) when GitHub cannot be reached. Either way it
-        // links to GitHub.
+        // links to GitHub. Test versions are GitHub's pre-releases, and only someone who has one
+        // installed asks for the list (ReleaseCheck).
         buildConfigField("String", "PROJECT_URL", "\"https://github.com/ekoori/PerAnkh\"")
         buildConfigField("String", "LATEST_RELEASE_API", "\"https://api.github.com/repos/ekoori/PerAnkh/releases/latest\"")
         buildConfigField("String", "LATEST_RELEASE_MIRROR", "\"https://perankh.hrana.app/v1/latest\"")
+        buildConfigField("String", "ALL_RELEASES_API", "\"https://api.github.com/repos/ekoori/PerAnkh/releases?per_page=10\"")
     }
 
     // Where people get the app. Google Play updates its copies itself and allows no other way (the

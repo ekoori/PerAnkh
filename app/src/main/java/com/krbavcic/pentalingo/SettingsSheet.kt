@@ -3,6 +3,7 @@ package com.krbavcic.pentalingo
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -31,6 +33,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
@@ -42,10 +45,14 @@ import com.krbavcic.pentalingo.core.ui.Rubric
 import com.krbavcic.pentalingo.core.ui.Type
 import androidx.compose.ui.text.style.TextAlign
 import com.krbavcic.pentalingo.model.GlyphColours
-import com.krbavcic.pentalingo.data.Release
+import com.krbavcic.pentalingo.model.Progress
+import com.krbavcic.pentalingo.model.ProgressFile
+import com.krbavcic.pentalingo.data.Latest
 import com.krbavcic.pentalingo.data.Settings
-import com.krbavcic.pentalingo.data.compareVersions
 import com.krbavcic.pentalingo.model.UnitColor
+import java.time.Instant
+import java.time.ZoneId
+import java.util.Locale
 import kotlin.math.roundToInt
 
 /** Problem reports kept on this device: how many, how many are still waiting to go out. */
@@ -58,6 +65,14 @@ class ReportOptions(
     val onSend: () -> Unit,
     val onShare: () -> Unit,
     val onClear: () -> Unit,
+)
+
+/** Taking progress to another device, or keeping a copy, as a file. */
+class ProgressFileOptions(
+    /** False until something has been learned: there would be nothing in the file. */
+    val canSave: Boolean,
+    val onSave: () -> Unit,
+    val onRestore: () -> Unit,
 )
 
 /** Tester mode's switches. */
@@ -73,7 +88,7 @@ class TesterOptions(
 sealed interface LatestRelease {
     data object NotChecked : LatestRelease
     data object Checking : LatestRelease
-    data class Found(val release: Release) : LatestRelease
+    data class Found(val latest: Latest) : LatestRelease
 
     /** Neither GitHub nor the Per Ankh server answered. */
     data object Unreachable : LatestRelease
@@ -83,9 +98,10 @@ sealed interface LatestRelease {
 class AboutOptions(
     /** The version installed, as released: "0.3.0". */
     val version: String,
-    /** The same with its build number and commit, as shown and sent with reports: "0.3.0 (300, 2ce2a2b)". */
-    val build: String,
-    /** The commit the app was built from, "+" if it had uncommitted changes; empty outside a git checkout. */
+    /**
+     * The commit the app was built from, "+" if it had uncommitted changes: for testers. Empty for
+     * everyone else, to whom it would say nothing, and outside a git checkout.
+     */
     val buildCommit: String = "",
     /** That commit's day, "2026-11-15". */
     val buildDay: String = "",
@@ -111,6 +127,9 @@ class AboutOptions(
 
 private enum class Page(val label: String) { SETTINGS("Settings"), TESTING("Testing"), ABOUT("About") }
 
+/** How many taps on the About page's hieroglyphs bring out the Testing page. */
+private const val TAPS_FOR_TESTING = 10
+
 @Composable
 fun SettingsSheet(
     settings: Settings,
@@ -120,11 +139,16 @@ fun SettingsSheet(
     onTextScale: (Int) -> Unit,
     onGlyphColours: (GlyphColours) -> Unit,
     onReset: () -> Unit,
+    file: ProgressFileOptions,
     reports: ReportOptions,
     tester: TesterOptions,
     about: AboutOptions,
 ) {
     var page by rememberSaveable { mutableStateOf(Page.SETTINGS) }
+    // The Testing page is for people who test the course, so learners are not shown it: ten taps on
+    // the hieroglyphs of the About page bring it out. It stays while tester mode is on; otherwise
+    // it is gone the next time this sheet opens.
+    var testing by rememberSaveable { mutableStateOf(settings.tester) }
     Column(
         Modifier
             .fillMaxWidth()
@@ -134,7 +158,7 @@ fun SettingsSheet(
             .background(Palette.sheetLight)
             .windowInsetsPadding(WindowInsets.navigationBars),
     ) {
-        PageTabs(page) { page = it }
+        PageTabs(Page.entries.filter { it != Page.TESTING || testing }, page) { page = it }
         // Each page scrolls on its own, from the top.
         key(page) {
             Column(
@@ -144,9 +168,12 @@ fun SettingsSheet(
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 when (page) {
-                    Page.SETTINGS -> SettingsPage(settings, onSounds, onAutoplay, onHighContrast, onTextScale, onGlyphColours, onReset, reports)
+                    Page.SETTINGS -> SettingsPage(settings, onSounds, onAutoplay, onHighContrast, onTextScale, onGlyphColours, onReset, file, reports)
                     Page.TESTING -> TestingPage(settings, reports, tester)
-                    Page.ABOUT -> AboutPage(about)
+                    Page.ABOUT -> AboutPage(about) {
+                        testing = true
+                        page = Page.TESTING
+                    }
                 }
             }
         }
@@ -166,14 +193,14 @@ private fun Modifier.sheetHeight(max: Dp): Modifier = layout { measurable, const
 
 /** The pages' names, picked the way the app's own tabs are. */
 @Composable
-private fun PageTabs(selected: Page, onSelect: (Page) -> Unit) {
+private fun PageTabs(pages: List<Page>, selected: Page, onSelect: (Page) -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
             .padding(start = 14.dp, end = 14.dp, top = 14.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        for (page in Page.entries) {
+        for (page in pages) {
             val on = page == selected
             Box(
                 Modifier
@@ -206,6 +233,7 @@ private fun SettingsPage(
     onTextScale: (Int) -> Unit,
     onGlyphColours: (GlyphColours) -> Unit,
     onReset: () -> Unit,
+    file: ProgressFileOptions,
     reports: ReportOptions,
 ) {
     var confirming by remember { mutableStateOf(false) }
@@ -230,6 +258,18 @@ private fun SettingsPage(
         )
     }
     reports.sendResult?.let { Text(it, style = Type.body) }
+
+    Rubric("Your progress")
+    Text(
+        "To carry on another device, or to keep a copy: save your progress to a file, then restore it " +
+            "there from the same file. It stays where you put it; it is not sent to us.",
+        style = Type.small,
+    )
+    PaintButton("Save to a file", file.onSave, Modifier.fillMaxWidth(), enabled = file.canSave)
+    PaintButton(
+        "Restore from a file", file.onRestore, Modifier.fillMaxWidth(),
+        pigment = Palette.Pigment(Palette.sheetDeep, Palette.edge, Palette.sheet), textColor = Palette.lapisDeep,
+    )
 
     Rubric("Start again")
     if (!confirming) {
@@ -283,8 +323,9 @@ private fun TestingPage(settings: Settings, reports: ReportOptions, tester: Test
 }
 
 @Composable
-private fun AboutPage(about: AboutOptions) {
+private fun AboutPage(about: AboutOptions, onTesting: () -> Unit) {
     val store = about.storeUrl
+    var taps by remember { mutableIntStateOf(0) }
     // Each time the page opens without an answer, ask again. A build from Google Play never asks.
     LaunchedEffect(Unit) {
         if (store == null && (about.latest is LatestRelease.NotChecked || about.latest is LatestRelease.Unreachable)) {
@@ -293,7 +334,12 @@ private fun AboutPage(about: AboutOptions) {
     }
     Row(verticalAlignment = Alignment.CenterVertically) {
         // pr-ꜥnḫ, "House of Life": the house and the ankh.
-        Glyphs("O1-S34", quadrat = 44.dp, description = "pr-ꜥnḫ")
+        Box(
+            // A gesture and not a button: nothing on the page, or in a screen reader, offers it.
+            Modifier.pointerInput(Unit) {
+                detectTapGestures { if (++taps == TAPS_FOR_TESTING) onTesting() }
+            },
+        ) { Glyphs("O1-S34", quadrat = 44.dp, description = "pr-ꜥnḫ") }
         Column(Modifier.padding(start = 14.dp)) {
             Text("Per Ankh", style = Type.display)
             Text("Version ${about.version}", style = Type.small)
@@ -367,7 +413,8 @@ private fun AboutPage(about: AboutOptions) {
             "cannot be reached; the question carries only the app’s version."
     }
     Text(
-        "Per Ankh works offline and collects nothing about you; your progress stays on this device. " +
+        "Per Ankh works offline and collects nothing about you; your progress stays on this device, " +
+            "unless you save it to a file yourself. " +
             "If you report a problem with the flag on a page, the report goes to the people who make " +
             "Per Ankh over an encrypted connection, with what was on screen. No name, account or " +
             "device ID is sent.$releaseQuestion",
@@ -378,10 +425,13 @@ private fun AboutPage(about: AboutOptions) {
     Rubric("Open source")
     Text(
         "Per Ankh is free and open source, published by LOVI Tech: its code under the MIT licence, its " +
-            "course under CC BY-SA 4.0. Code, course and every release are on GitHub.",
+            "course under CC BY-SA 4.0. " +
+            // Someone who has it from Google Play gets new versions there, and nowhere else.
+            if (store != null) "Its source is on GitHub, for anyone who wants to read it or build on it."
+            else "Code, course and every release are on GitHub.",
         style = Type.small,
     )
-    Link("Per Ankh on GitHub") { about.onOpen(about.projectUrl) }
+    Link(if (store != null) "Source code on GitHub" else "Per Ankh on GitHub") { about.onOpen(about.projectUrl) }
 }
 
 /** Whether this is the newest release, and the way to it. */
@@ -395,29 +445,77 @@ private fun NewestRelease(about: AboutOptions) {
             Link("Try again", about.onCheck)
         }
         is LatestRelease.Found -> {
-            val release = latest.release
-            val order = compareVersions(release.version, about.version)
-            when {
-                order > 0 -> {
-                    Text("Version ${release.version} is out", style = Type.heading)
-                    Text(
-                        "On its page, tap the .apk file to download it, then open it to install over this " +
-                            "version. Your progress stays.",
-                        style = Type.small,
-                    )
-                    PaintButton("Get version ${release.version}", { about.onOpen(release.url) }, Modifier.fillMaxWidth())
-                }
-                order == 0 -> {
-                    Text("This is the newest version.", style = Type.body)
-                    Link("What’s new in ${release.version}") { about.onOpen(release.url) }
-                }
-                else -> {
-                    Text("This build is newer than the latest release, ${release.version}.", style = Type.body)
-                    Link("See version ${release.version}") { about.onOpen(release.url) }
-                }
+            val (public, test) = latest.latest
+            val onTest = latest.latest.isTest(about.version)
+            val update = latest.latest.update(about.version)
+            if (onTest) Text("You have a test version: it comes out before the public one.", style = Type.body)
+            if (update != null) {
+                Text(
+                    if (update == test) "Test version ${update.version} is out" else "Version ${update.version} is out",
+                    style = Type.heading,
+                )
+                Text(
+                    "On its page, tap the .apk file to download it, then open it to install over this " +
+                        "version. Your progress stays.",
+                    style = Type.small,
+                )
+                PaintButton("Get version ${update.version}", { about.onOpen(update.url) }, Modifier.fillMaxWidth())
+            } else if (onTest && test != null) {
+                Text("There is no newer one yet.", style = Type.body)
+            }
+            if (onTest) {
+                Link("The public version is ${public.version}") { about.onOpen(public.url) }
+            } else if (update == null) {
+                Text("This is the newest version.", style = Type.body)
+                Link("What’s new in ${public.version}") { about.onOpen(public.url) }
             }
         }
     }
+}
+
+/** What a progress file holds, before it is added to this device: nothing is changed until then. */
+@Composable
+fun RestoreSheet(file: ProgressFile, here: Progress, onRestore: () -> Unit, onCancel: () -> Unit) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp))
+            .background(Palette.sheetLight)
+            .windowInsetsPadding(WindowInsets.navigationBars)
+            .padding(start = 22.dp, end = 22.dp, top = 22.dp, bottom = 22.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Text("Restore your progress", style = Type.title)
+        val day = Instant.ofEpochMilli(file.saved).atZone(ZoneId.systemDefault()).toLocalDate()
+        Text("Saved on ${formatDay(day.toString())}, in Per Ankh ${file.version}:", style = Type.small)
+        Text(file.progress.inBrief(), style = Type.heading)
+        if (here.hasContent()) {
+            Text("On this device: ${here.inBrief()}.", style = Type.small)
+            Text(
+                "The two are joined, and nothing you have learned is lost. Of a sign or word that both know, " +
+                    "the later review counts.",
+                style = Type.body,
+            )
+        }
+        PaintButton(if (here.hasContent()) "Add it to this device" else "Restore it here", onRestore, Modifier.fillMaxWidth())
+        PaintButton(
+            "Cancel", onCancel, Modifier.fillMaxWidth(),
+            pigment = Palette.Pigment(Palette.sheetDeep, Palette.edge, Palette.sheet), textColor = Palette.inkSoft,
+        )
+    }
+}
+
+/** Whether there is anything to save, or to join a file with. */
+fun Progress.hasContent(): Boolean = memories.isNotEmpty() || lessons.isNotEmpty()
+
+/** "113 lessons done, 1,081 signs, words and lines learned, 12 amulets". */
+private fun Progress.inBrief(): String {
+    fun count(n: Int, one: String, many: String) = "%,d %s".format(Locale.ENGLISH, n, if (n == 1) one else many)
+    return listOf(
+        count(lessons.size, "lesson done", "lessons done"),
+        count(memories.size, "sign, word or line learned", "signs, words and lines learned"),
+        count(awards.size, "amulet", "amulets"),
+    ).joinToString(", ")
 }
 
 /** Text that opens something, in lapis like a link. */

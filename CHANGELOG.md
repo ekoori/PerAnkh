@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Take your progress to another device, or keep a copy: Settings → Your progress saves it to a file,
+  wherever you choose, and restores it from one. Restoring adds to what is on the device and
+  replaces nothing; you see what the file holds first.
+- Should a version ever fail to read your saved progress, it is now kept aside until one that can
+  read it is installed. It used to be written over by the next answer.
+- Settings → About is plainer: it no longer shows the build's commit, except to testers, and in Per
+  Ankh from Google Play it mentions GitHub only as the home of the source code. In Per Ankh from
+  GitHub, a test version says that it is one, and tells you of newer test versions.
+- The Testing page no longer shows in the settings, unless tester mode is on.
 - A word's sign-by-sign list no longer calls the lotus, the raised finger and the coil of rope
   strokes: in mḫꜣt "balance" the lotus is what writes ḫꜣ. Ten word cards were wrong. On that of
   mḫꜣt, the forearm is now part of the m, not an ꜥ, and the branch is silent, not ḫt: it marks wood.

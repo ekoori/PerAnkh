@@ -122,10 +122,28 @@ SQLite to be triaged with `tools/reports.sh` (see [server/README.md](server/READ
 it waits on the phone and goes out the next time the app starts. BushLines reports to the same
 server, so each upload names its app (`BuildConfig.REPORTS_APP`, `perankh`).
 
-Settings → Testing → *Tester mode* adds tools for testing the course: *Open any lesson* (start
+The tools for testing the course are out of learners' way: tap the hieroglyphs at the top of
+Settings → About ten times, and a Testing page appears in Settings. It stays while tester mode is
+on, and is hidden again otherwise. Its *Tester mode* adds *Open any lesson* (start
 locked lessons, and see sealed sections' contents), *Answer button* (a "solve" chip), *Preview
 the section reveal*, and the reports kept on the phone, which can be shared or pulled with
 `adb pull` from `/sdcard/Android/data/app.hrana.perankh/files/reports/reports.jsonl`.
+
+## Progress as a file
+
+Settings → Your progress saves the learner's progress to a file and restores it on another device,
+through Android's own file picker, so the app needs no storage permission. The file is readable
+JSON (`core-model` `ProgressFile`: a header with the app, a format number, the version and the
+time, then `Progress` as the app keeps it). Raise `ProgressFile.FORMAT` only for a change an older
+version would misread; older versions then ask for an update instead of guessing.
+
+Restoring never replaces: `Progress.mergedWith` joins the file with what is on the device. Of an
+item both know the later review counts, what never goes backwards is joined, and totals keep the
+larger, because the two may share a past. The order and doing it twice change nothing
+(`ProgressFileTest`), which is also what syncing between devices will need.
+
+Progress on the device that a version cannot read is never written over: `SavedProgress` moves it
+aside at the first change, and joins it back in once a version that can read it starts.
 
 ## The newest release
 
@@ -136,6 +154,11 @@ under `github.com/ekoori/PerAnkh/releases/`, and the About page links there: a n
 a button, the current one a link to its notes. `data` `ReleaseCheck.kt`; the URLs are build
 config fields in `app/build.gradle.kts`. The question carries only the app's version, and
 [PRIVACY.md](PRIVACY.md) says so.
+
+A version above the newest full release is a test version (RELEASING.md, "Testing and public
+versions"). About says so, and only then asks GitHub for its list of releases, pre-releases
+included, to offer a newer test version. Someone on a public version is never told of test
+versions. The new-version notices follow the same rule (`Latest.update`).
 
 That is the `github` flavour. A Google Play build must not offer updates from outside Play (the
 Device and Network Abuse policy), so in the `play` flavour, where `BuildConfig.STORE_URL` is set,
@@ -153,8 +176,8 @@ offers nothing (`app/src/play`).
 
 Every build carries the commit it was made from (`BuildConfig.BUILD_COMMIT`, with `+` when the
 working tree had uncommitted changes) and that commit's day (`BUILD_DAY`), read from git when
-Gradle configures the app. About shows them under the version, and problem reports send them
-with it ("0.4.1 (401, 2ce2a2b)"): a test build installed between releases carries the last
+Gradle configures the app. In tester mode, About shows them under the version, and problem reports
+always send them with it ("0.4.1 (401, 2ce2a2b)"): a test build installed between releases carries the last
 release's version.
 
 ## Tools

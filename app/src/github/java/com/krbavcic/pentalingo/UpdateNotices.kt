@@ -17,7 +17,6 @@ import android.net.Uri
 import android.os.Build
 import com.krbavcic.pentalingo.data.Release
 import com.krbavcic.pentalingo.data.ReleaseCheck
-import com.krbavcic.pentalingo.data.compareVersions
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -101,12 +100,13 @@ object UpdateNotices {
             context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
     internal suspend fun check(context: Context) {
+        // A newer public version; or, for someone who has a test version, a newer test version.
         val release = ReleaseCheck(
             listOf(BuildConfig.LATEST_RELEASE_API, BuildConfig.LATEST_RELEASE_MIRROR),
+            testSource = BuildConfig.ALL_RELEASES_API,
             pages = "${BuildConfig.PROJECT_URL}/releases",
             userAgent = "PerAnkh/${BuildConfig.VERSION_NAME}",
-        ).latest() ?: return
-        if (compareVersions(release.version, BuildConfig.VERSION_NAME) <= 0) return
+        ).latest(BuildConfig.VERSION_NAME)?.update(BuildConfig.VERSION_NAME) ?: return
         val seen = context.getSharedPreferences("update-notices", Context.MODE_PRIVATE)
         if (seen.getString("notified", null) == release.version) return
         if (!allowed(context)) return

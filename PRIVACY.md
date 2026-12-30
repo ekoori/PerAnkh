@@ -1,6 +1,6 @@
 # Per Ankh privacy policy
 
-Effective 15 November 2026. Per Ankh is published by LOVI Tech. This policy is also served at
+Effective 30 December 2026. Per Ankh is published by LOVI Tech. This policy is also served at
 https://perankh.hrana.app/privacy.
 
 ## In short
@@ -15,6 +15,13 @@ carries your name, email address, account or device identifier.
 Your progress (what you have learned, your reviews, awards) and your settings are stored only on
 your phone. If Android's backup is on, Android may copy them to your own Google account, under
 Google's terms; we never receive that copy. Deleting the app deletes the data.
+
+You can also save your progress to a file (Settings, "Save to a file"; in versions after 0.7.0),
+to keep a copy or to carry on another device. You choose where the file goes, and the app writes it
+only there. If you pick a cloud folder, such as Google Drive, the company that runs it keeps the
+file under its own terms. We never receive it. The file holds your progress, the app's version and
+the time it was saved, and nothing that says who you are. The app reads a file only when you choose
+one with "Restore from a file", and can see no other files on your device.
 
 ## Problem reports
 
@@ -55,8 +62,10 @@ our server at perankh.hrana.app, which answers from its own copy of GitHub's ans
 when you open About, and not again until it is restarted once it has an answer. If you turn on
 "Tell me when a new version is out" on the About page (off unless you turn it on), it also asks
 about once a day in the background, and shows one notification for each new release; turning it
-off stops this. The question carries the app's name and version and nothing else. Per Ankh from
-Google Play does not ask: Google Play keeps it up to date.
+off stops this. If the version you have is a test version, which comes out before the public one, the
+app also asks GitHub for its list of releases, to see whether a newer test version is out. The
+questions carry the app's name and version and nothing else. Per Ankh from Google Play does not ask:
+Google Play keeps it up to date.
 
 Like any connection, it shows the server your phone's network address. GitHub handles that under
 the [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).

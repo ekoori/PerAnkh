@@ -1,6 +1,7 @@
 package com.krbavcic.pentalingo
 
 import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
@@ -99,13 +100,21 @@ import com.krbavcic.pentalingo.model.CourseSection
 import com.krbavcic.pentalingo.model.Lesson
 import com.krbavcic.pentalingo.model.PhraseItem
 import com.krbavcic.pentalingo.model.Progress
+import com.krbavcic.pentalingo.model.ProgressFile
 import com.krbavcic.pentalingo.model.ReadingText
 import com.krbavcic.pentalingo.model.SignItem
 import com.krbavcic.pentalingo.model.WordItem
+import com.krbavcic.pentalingo.model.mergedWith
+import java.io.ByteArrayOutputStream
 import java.io.IOException
+import java.io.InputStream
+import java.time.LocalDate
 import java.util.UUID
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 private enum class Tab(val label: String, val sign: String) {
     PATH("Path", "D54"),
@@ -133,6 +142,8 @@ private sealed interface Overlay {
     data object HardReview : Overlay
     data class AwardInfo(val award: Award) : Overlay
     data object SettingsSheet : Overlay
+    /** A progress file the learner opened, shown before it is added. */
+    data class Restore(val file: ProgressFile) : Overlay
     data class Message(val text: String) : Overlay
 }
 
@@ -277,12 +288,50 @@ private fun AppScreens() {
     }
     // Reports that could not go out last time.
     LaunchedEffect(Unit) { sendPending() }
+    // Progress an earlier version could not read, if this one can.
+    LaunchedEffect(Unit) { store.recover() }
+
+    // Settings → Your progress: the learner picks where the file goes, and which file to read, in
+    // Android's own file picker, so the app needs no permission and sees no other file.
+    val saveFile = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(PROGRESS_TYPE)) { uri ->
+        if (uri != null) scope.launch {
+            val file = ProgressFile.of(store.progress.first(), BuildConfig.VERSION_NAME, System.currentTimeMillis())
+            overlay = Overlay.Message(
+                if (writeProgress(context, uri, file)) {
+                    "Your progress is saved. To carry on another device, open Per Ankh there, then Settings, " +
+                        "and choose “Restore from a file”."
+                } else {
+                    "Your progress could not be saved there. Please try another folder."
+                },
+            )
+        }
+    }
+    val openFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) scope.launch {
+            overlay = when (val read = readProgress(context, uri)) {
+                is ProgressFile.Read.Found -> Overlay.Restore(read.file)
+                ProgressFile.Read.TooNew -> Overlay.Message(
+                    "This file was saved by a newer version of Per Ankh. Update Per Ankh on this device, then try again.",
+                )
+                ProgressFile.Read.NotProgress -> Overlay.Message(
+                    "This is not a Per Ankh progress file, or it is damaged. Its name starts with “per-ankh-progress”.",
+                )
+                null -> Overlay.Message("The file could not be opened.")
+            }
+        }
+    }
+    fun launchPicker(launch: () -> Unit) = try {
+        launch()
+    } catch (e: ActivityNotFoundException) {
+        overlay = Overlay.Message("This device has no app for choosing files.")
+    }
 
     // Settings → About looks up the newest release: on GitHub, or on the Per Ankh server when
     // GitHub cannot be reached. Once found, it is kept until the app closes.
     val releaseCheck = remember {
         ReleaseCheck(
             listOf(BuildConfig.LATEST_RELEASE_API, BuildConfig.LATEST_RELEASE_MIRROR),
+            testSource = BuildConfig.ALL_RELEASES_API,
             pages = "${BuildConfig.PROJECT_URL}/releases",
             // The app's name and version, and nothing else (PRIVACY.md).
             userAgent = "PerAnkh/${BuildConfig.VERSION_NAME}",
@@ -507,6 +556,12 @@ private fun AppScreens() {
                             scope.launch { store.reset() }
                             overlay = null
                         },
+                        file = ProgressFileOptions(
+                            canSave = progress.hasContent(),
+                            onSave = { launchPicker { saveFile.launch("per-ankh-progress-${LocalDate.now()}.json") } },
+                            // Any type: file managers disagree on what a .json file is.
+                            onRestore = { launchPicker { openFile.launch(arrayOf("*/*")) } },
+                        ),
                         reports = ReportOptions(
                             saved = reportCount,
                             unsent = unsentCount,
@@ -559,8 +614,7 @@ private fun AppScreens() {
                         ),
                         about = AboutOptions(
                             version = BuildConfig.VERSION_NAME,
-                            build = build,
-                            buildCommit = BuildConfig.BUILD_COMMIT,
+                            buildCommit = BuildConfig.BUILD_COMMIT.takeIf { settings.tester }.orEmpty(),
                             buildDay = BuildConfig.BUILD_DAY,
                             notices = settings.updateNotices.takeIf { UpdateNotices.AVAILABLE },
                             onNotices = { on ->
@@ -575,7 +629,7 @@ private fun AppScreens() {
                                 if (latestRelease !is LatestRelease.Checking) {
                                     latestRelease = LatestRelease.Checking
                                     scope.launch {
-                                        latestRelease = releaseCheck.latest()?.let(LatestRelease::Found)
+                                        latestRelease = releaseCheck.latest(BuildConfig.VERSION_NAME)?.let(LatestRelease::Found)
                                             ?: LatestRelease.Unreachable
                                     }
                                 }
@@ -588,12 +642,64 @@ private fun AppScreens() {
                             sponsorUrl = BuildConfig.SPONSOR_URL,
                         ),
                     )
+                    is Overlay.Restore -> RestoreSheet(
+                        current.file, progress,
+                        onRestore = {
+                            scope.launch {
+                                store.update { it.mergedWith(current.file.progress) }
+                                now = System.currentTimeMillis()
+                                overlay = Overlay.Message("Your progress is restored.")
+                            }
+                        },
+                        onCancel = { overlay = null },
+                    )
                     is Overlay.Message -> MessageSheet(current.text)
                     null -> Unit
                 }
             }
         }
     }
+}
+
+private const val PROGRESS_TYPE = "application/json"
+
+/** Writes [file] where the learner chose; false if it could not be written there. */
+private suspend fun writeProgress(context: Context, uri: Uri, file: ProgressFile): Boolean = withContext(Dispatchers.IO) {
+    try {
+        // "wt": when an older file is written over, nothing of it is left behind.
+        context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(file.encode().toByteArray()) } != null
+    } catch (e: IOException) {
+        false
+    } catch (e: SecurityException) {
+        false
+    }
+}
+
+/** Reads the file the learner chose; null if it cannot be opened. */
+private suspend fun readProgress(context: Context, uri: Uri): ProgressFile.Read? = withContext(Dispatchers.IO) {
+    try {
+        context.contentResolver.openInputStream(uri)?.use { input ->
+            // Someone may pick a film by mistake: that is given up on well before it fills the memory.
+            input.readAtMost(ProgressFile.MAX_BYTES)?.let { ProgressFile.read(it.decodeToString()) } ?: ProgressFile.Read.NotProgress
+        }
+    } catch (e: IOException) {
+        null
+    } catch (e: SecurityException) {
+        null
+    }
+}
+
+/** Everything in the stream, or null if that is more than [limit] bytes. */
+private fun InputStream.readAtMost(limit: Int): ByteArray? {
+    val bytes = ByteArrayOutputStream()
+    val buffer = ByteArray(64 * 1024)
+    var n = read(buffer)
+    while (n >= 0) {
+        bytes.write(buffer, 0, n)
+        if (bytes.size() > limit) return null
+        n = read(buffer)
+    }
+    return bytes.toByteArray()
 }
 
 /**

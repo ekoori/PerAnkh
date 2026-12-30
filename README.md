@@ -70,7 +70,7 @@ on your phone and tap **Install**.
 
 1. Open **[the latest release](https://github.com/ekoori/PerAnkh/releases/latest)** in your
    phone's browser.
-2. Under **Assets**, tap the file whose name ends in **.apk** (such as `PerAnkh-0.4.1.apk`), not
+2. Under **Assets**, tap the file whose name ends in **.apk** (such as `PerAnkh-0.7.0.apk`), not
    "Source code". The browser downloads it.
 3. Open the downloaded file, from the browser's download message or from the Files app.
 4. The first time, Android says your browser (or Files app) is not allowed to install apps. Tap
@@ -96,8 +96,12 @@ installs over the version you have, and your progress stays.
 you choose to send and, in the version from GitHub, to see whether a newer version is out when you
 open About.
 
-**What happens to my data?** Your progress stays on your phone. The [privacy policy](PRIVACY.md)
-has the details.
+**Can I carry on another phone or tablet?** Yes, in versions after 0.7.0. On the old device, open the
+settings and choose **Save to a file**. Take the file to the new device, by cable, email or a cloud
+folder, and choose **Restore from a file** there. What the new device already knows is kept too.
+
+**What happens to my data?** Your progress stays on your phone, unless you save it to a file
+yourself. The [privacy policy](PRIVACY.md) has the details.
 
 **Something in a lesson looks wrong.** Tap the flag in the corner of the page, say what is wrong
 and tap Send. The report includes what was on screen, so a few words are enough. The flag at the

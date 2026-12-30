@@ -12,18 +12,39 @@ PATCH` (0.2.0 is 200, 1.0.0 is 10000), so it always rises and never needs editin
   needs migrating saved progress.
 
 Each release is a tag `vX.Y.Z` on `main`, with an entry in [CHANGELOG.md](CHANGELOG.md).
-Pre-release builds are `vX.Y.Z-beta.N` tags whose GitHub releases are marked "pre-release".
+
+## Testing and public versions
+
+From 1.0.0 on, Google Play has two tracks open at all times: **open testing**, which anyone can
+join from the listing, and **production**, which is what everyone else gets. They are tracks, not
+branches: a tester gets whichever of the two has the higher version code.
+
+- **Every build that leaves this machine has its own number**, test versions too: 1.1.0, then
+  1.1.1, 1.1.2. The version code has no room for "beta 2", and Play never takes a code twice. The
+  public then goes from 1.0.0 to, say, 1.1.2; skipped numbers do no harm.
+- **A version goes to open testing first.** When it has been there for a week or two without new
+  trouble, the *same bundle* is promoted to production: what the public gets is what was tested.
+- **On GitHub**, a test version is a release marked "pre-release", and it becomes a full release
+  the day its bundle goes to production. `releases/latest`, and so the About page and the
+  new-version notices, only know full releases; someone who has a test version is told of newer
+  test versions (DEVELOPING.md, "The newest release").
+- **An urgent fix to the public version** while a test version is out starts from the public
+  version's tag: 1.0.1 from `v1.0.0`. Testers keep 1.1.x, whose code is higher, so the fix must
+  also go into the next 1.1.x.
+- **Testers cannot write public reviews.** Someone who wants to can leave the test on the app's
+  Play page first.
+
+Before 1.0.0 every release was for testers, and each was a full release on GitHub.
 
 ## Where builds go
 
 | Channel | Who | Build | When |
 |---|---|---|---|
 | Debug on the test phone | Igor | `gradlew :app:installGithubDebug`, tester mode on | Every change |
-| Play **internal testing** | Up to 100 named testers | AAB, `gradlew :app:bundlePlayRelease` | Each beta, minutes after upload |
-| Play **closed testing** | A tester group or list | Same AAB, promoted | Before each public release |
-| GitHub **pre-release** | Anyone, labelled not ready | Signed APK | Beta tags |
-| GitHub **release** | Everyone | Signed APK, `gradlew :app:assembleGithubRelease` | From 0.2.0 |
-| Play **production** (staged 10% → 50% → 100%) | Everyone | AAB | From 1.0.0 |
+| Play **open testing** | Anyone who joins the test | AAB, `gradlew :app:bundlePlayRelease` | Every version |
+| GitHub **pre-release** | Anyone, labelled not ready | Signed APK, `gradlew :app:assembleGithubRelease` | Test versions, from 1.1.0 |
+| Play **production** | Everyone | The AAB from open testing, promoted | From 1.0.0 |
+| GitHub **release** | Everyone | Signed APK | With production; before 1.0.0, every release |
 | F-Droid | Everyone, from source | Built by F-Droid | After 1.0, if wanted |
 
 Play gets the `play` flavour and GitHub the `github` one (DEVELOPING.md). They share the app id and
@@ -64,14 +85,14 @@ update each other and keep progress.
   with the transliteration or the English left out; a line's lesson card from the Library; every
   recording that needed a listener approved by ear, 97 of them new; and fixes from the November and
   December reports.
-- **0.7.x, open testing.** Anyone can join the test from the Play listing. Fix what testers
-  report; re-record the weak clips. A couple of weeks of testing before production (new
-  *personal* Play accounts would need 12 testers for 14 days in closed testing; LOVI Tech's
-  organisation account does not).
-- **1.0.0, public.** Play production (staged rollout) and a GitHub release with the same signed
-  APK.
-- **1.x.** Optional accounts and progress sync (`server/README.md`), with a privacy policy update
-  first.
+- **0.8.0, open testing.** Progress saved to a file and restored on another device, an About page
+  that suits each build, the testing tools out of learners' way, and the December fixes.
+- **1.0.0, public.** First to open testing for a week or two, then the same bundle to Play
+  production, and a full GitHub release. New store screenshots and texts (`docs/play`). Play offers
+  no staged rollout for an app's first production release: it goes to everyone at once. From the
+  second one on, start at 10%, then 50%, then 100%.
+- **1.1.x, open testing, then public.** Optional accounts and progress sync (`server/README.md`),
+  with a privacy policy update first.
 
 ## Before the Play launch
 
@@ -131,7 +152,8 @@ listing instead. The donation link goes into the `github` flavour only.
    send a test report, then resolve it with `tools/reports.sh`.
 6. Upload the AAB to the Play track (Play never accepts a version code twice, even once its upload
    is deleted: replacing a bundle takes a new patch version); tag `vX.Y.Z`; create the GitHub
-   release with the APK and its SHA-256 (a full release; only `-beta.N` tags are pre-releases).
+   release with the APK and its SHA-256 (from 1.0.0 on, a pre-release while the version is only in
+   open testing; see "Testing and public versions").
    Attach `app/build/outputs/mapping/githubRelease/mapping.txt` too, as
    `PerAnkh-X.Y.Z-mapping.txt`: it reads that version's stack traces back. Google Play keeps the
    bundle's own mapping.
