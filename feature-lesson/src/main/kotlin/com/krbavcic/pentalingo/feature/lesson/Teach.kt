@@ -36,10 +36,9 @@ import com.krbavcic.pentalingo.core.ui.Type
 import com.krbavcic.pentalingo.core.ui.Voice
 import com.krbavcic.pentalingo.core.ui.lineOf
 import com.krbavcic.pentalingo.engine.Numerals
-import com.krbavcic.pentalingo.engine.SignReading
 import com.krbavcic.pentalingo.engine.distinctReadings
 import com.krbavcic.pentalingo.engine.readingsInWord
-import com.krbavcic.pentalingo.engine.soundIn
+import com.krbavcic.pentalingo.engine.signRoleInWord
 import com.krbavcic.pentalingo.model.ConceptItem
 import com.krbavcic.pentalingo.model.GlyphColours
 import com.krbavcic.pentalingo.engine.soundTints
@@ -142,20 +141,6 @@ private fun SignCard(sign: SignItem, course: Course, voice: Voice, firstTime: Bo
     }
     sign.hint?.let { Text(Translit.display(it), style = Type.body) }
     sign.note?.let { Text(Translit.display(it), style = Type.bodySoft.copy(fontStyle = FontStyle.Italic)) }
-}
-
-/** How one sign works inside a word: its sound, or what it classifies. */
-/** What a sign does in one word, for its sign-by-sign breakdown: "ws · throne" in wsjr, "silent · god". */
-fun signRoleInWord(course: Course, reading: SignReading): String {
-    val s = course.signFor(reading.code) ?: return reading.code
-    val sound = soundIn(course, reading)
-    return when {
-        sound != null -> "${Translit.display(sound)} · ${s.name}"
-        (reading as? SignReading.Silent)?.classifies == true || s.role == SignRole.DETERMINATIVE -> "silent · ${s.meaning}"
-        s.role == SignRole.NUMERAL -> "stroke: “this sign means what it shows”"
-        s.sounds.isNotEmpty() -> "${Translit.display(s.sounds[0])} · ${s.name}"
-        else -> s.name
-    }
 }
 
 @Composable

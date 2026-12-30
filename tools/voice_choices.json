@@ -10093,15 +10093,17 @@
   "text": "إِنْ خِبِي شِبُو إِمْ رُو پِرُو"
  },
  "p:hall3": {
-  "file": "95291f6dbdf94264544e04ef541bd804.mp3",
-  "heard_ar": "إنج حركة نچر بو عنب معتي",
-  "heard_en": "إنج حركة نچر بو عنب معتي",
+  "file": "7de3d118fd8b0ec2902509736baa11bf.mp3",
+  "heard_ar": "إنج هريك نيچربو عانب معتي",
+  "heard_en": "Ini že harek ničerpu ani b ma ti",
   "ipa": "inɛdʒ ħɛrɛk nɛtʃɛr pu ʕaa nɛb maʕati",
+  "lang": "ar",
   "latin": "inedj ḥerek netjer pu ʿaa neb maʿati",
-  "passed": true,
-  "score": 0.85,
+  "passed": false,
+  "pinned": true,
+  "score": 0.89,
   "seed": null,
-  "text": "إِينِجْ حِرِكْ نِچِرْ پُو عَا نِبْ مَاعَتِي"
+  "text": "إِينِجْ حِرِكْ نِچِرْ پُو عَا نِبْ مَاعَتِي |model:eleven_v3"
  },
  "p:hall30": {
   "file": "6d1c93a1c30179c051dda8b7415e2569.mp3",
@@ -13580,15 +13582,17 @@
   "text": "سَا رَعْ إِيمِنِمْحَاتْ"
  },
  "p:royal3": {
-  "file": "5d51b1e8116c52d23cb99242d2bd243c.mp3",
-  "heard_ar": "نبتوي توت عن خ إيمن",
+  "file": "9f4e091605a57a83959d6d2b8619dda4.mp3",
+  "heard_ar": "سارعت توت عنخ إيمن",
   "heard_en": "",
-  "ipa": "nɛb tawi tut ʕanχ imɛn",
-  "latin": "neb tawi tut ʿankh imen",
+  "ipa": "sa raʕ tut ʕanχ imɛn",
+  "lang": "ar",
+  "latin": "sa raʿ tut ʿankh imen",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
-  "seed": null,
-  "text": "نِبْ تَاوِي تُوتْ عَنْخْ إِيمِنْ"
+  "seed": 11,
+  "text": "سَا رَعْ تُوتْ عَنْخْ إِيمِنْ"
  },
  "p:royal4": {
   "file": "995ead4933c1e69842b6b3a80de3e6e4.mp3",
@@ -20834,15 +20838,19 @@
   "text": "إِينَحْ"
  },
  "w:jndHr": {
-  "file": "db678c566ee9ddda1196ea72618e7792.mp3",
+  "file": "e6c5e8e972a613dccd6b8ae8f0bfb7b6.mp3",
+  "framed": true,
   "heard_ar": "إنج حر",
   "heard_en": "",
+  "heard_framed": "قل إن اجحر",
   "ipa": "inɛdʒ ħɛr",
+  "lang": "ar",
   "latin": "inedj ḥer",
   "passed": true,
+  "pinned": true,
   "score": 1.0,
   "seed": null,
-  "text": "إِينِجْ حَرْ"
+  "text": "إِينِجْ حِرْ |model:eleven_multilingual_v2"
  },
  "w:jnj": {
   "file": "cad6743fac9edef958942212f48b7ee7.mp3",

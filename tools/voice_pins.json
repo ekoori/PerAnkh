@@ -2695,6 +2695,10 @@
   "file": "0775d0958b09fa4b8e7e4bb06a40cb15.mp3",
   "text": "مِكْ وِي رِخِكُو چِنْ نِبُو مَاعَتْ"
  },
+ "p:hall3": {
+  "file": "7de3d118fd8b0ec2902509736baa11bf.mp3",
+  "text": "إِينِجْ حِرِكْ نِچِرْ پُو عَا نِبْ مَاعَتِي |model:eleven_v3"
+ },
  "p:hall4": {
   "file": "c10d6e1190fce53efa11b44f14fad4ce.mp3",
   "text": "إِييْنِي خِرِكْ إِرْ مَاا نِفِرُوكْ"
@@ -2962,6 +2966,10 @@
  "p:pu157": {
   "file": "0f0bcbdaaa75a5d874cfad3500001b2f.mp3",
   "text": "عَحَعِنْ رِدِيكُو إِرْ شِمِسُو سَاحْكُو إِمْ تِپُو شِتِي"
+ },
+ "p:royal3": {
+  "file": "9f4e091605a57a83959d6d2b8619dda4.mp3",
+  "text": "سَا رَعْ تُوتْ عَنْخْ إِيمِنْ"
  },
  "p:sDmfwj": {
   "file": "39be120329e22fd667e6c4939a02fc6d.mp3",
@@ -3342,6 +3350,10 @@
  "w:jmAxy": {
   "file": "6f52271419b67acebec7d327044ad83b.mp3",
   "text": "إِيمَاخُو"
+ },
+ "w:jndHr": {
+  "file": "e6c5e8e972a613dccd6b8ae8f0bfb7b6.mp3",
+  "text": "إِينِجْ حِرْ |model:eleven_multilingual_v2"
  },
  "w:jnk": {
   "file": "dfe3a836176e2cf8a247bf202c809fe8.mp3",

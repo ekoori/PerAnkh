@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- A word's sign-by-sign list no longer calls the lotus, the raised finger and the coil of rope
+  strokes: in mḫꜣt "balance" the lotus is what writes ḫꜣ. Ten word cards were wrong.
+- "Royal names": Tutankhamun is introduced as "Son of Ra", the title that goes with a birth name,
+  and the text no longer says that a title introduces every king; Thutmose has none.
+- Busiris, ḏdw, is spelled with its w, as Middle Kingdom texts spell it.
+- The card of ḫft "when" says that its t was usually written before the f, but read after it.
+- New recordings of jnḏ-ḥr "hail to", whose ḏ was said as a hard g, of the line that opens with
+  it, and of Tutankhamun's line.
+
 ## 0.7.0 (2026-12-23)
 
 - Hard review, a new button under the review on the Path once you have learned eight words: twelve

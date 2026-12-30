@@ -1077,7 +1077,7 @@ private val SECTIONS = listOf(
 private val TEXTS = listOf(
     ReadingText("t:royal", "Royal names", "Titles and cartouches of four kings, Old to New Kingdom",
         p("royal1", "royal2", "royal3", "royal4"),
-        "Each king is introduced by a title and named inside a cartouche. Khufu built the Great Pyramid; Amenemhat founded the 12th Dynasty; Tutankhamun and Thutmose belong to the 18th."),
+        "Each king is named inside a cartouche. A title introduces the first three; Thutmose’s name is followed by a wish. Khufu built the Great Pyramid; Amenemhat founded the 12th Dynasty; Tutankhamun and Thutmose belong to the 18th."),
     ReadingText("t:offering", "An offering formula", "A typical Middle Kingdom funerary stela, simplified",
         p("offering1", "offering2", "offering3"),
         "Thousands of stelae carry these words. A real one adds more gods and offerings, and ends with the owner’s name and titles."),

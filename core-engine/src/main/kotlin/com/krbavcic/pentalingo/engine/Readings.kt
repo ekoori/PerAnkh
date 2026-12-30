@@ -6,6 +6,9 @@ import com.krbavcic.pentalingo.model.WordItem
 import com.krbavcic.pentalingo.script.Mdc
 import com.krbavcic.pentalingo.script.Translit
 
+/** The numeral one, which after a sign says that the sign means what it shows. */
+private const val STROKE = "Z1"
+
 /** What one sign does in one word. */
 sealed interface SignReading {
     val code: String
@@ -56,7 +59,10 @@ fun readingsInWord(course: Course, translit: String, mdc: String, determinative:
     fun options(i: Int, covered: Int): List<Option> {
         val code = codes[i]
         val sign = course.signFor(code) ?: return listOf(Option(SignReading.Unexplained(code), covered, 1, 0))
-        if (sign.role == SignRole.NUMERAL) return listOf(Option(SignReading.Silent(code), covered, 0, 0))
+        // The stroke is never read in a word. The other numerals can be: the lotus, a thousand, spells ḫꜣ
+        // in mḫꜣt “balance”. Where their number word does not fit they are pictures: the rope after ḥꜣtt.
+        val numeral = sign.role == SignRole.NUMERAL
+        if (numeral && code == STROKE) return listOf(Option(SignReading.Silent(code), covered, 0, 0))
         val values = (sign.sounds + listOfNotNull(sign.reading)).map(Translit::normalize).filter { it.isNotEmpty() }.distinct()
         val out = mutableListOf<Option>()
         // The word's own determinative may be silent even where the sign is read in other words,
@@ -72,7 +78,7 @@ fun readingsInWord(course: Course, translit: String, mdc: String, determinative:
                 out += Option(reading, maxOf(covered, end), 0, rank)
             }
         }
-        if (!classifies && values.isEmpty()) out += Option(SignReading.Silent(code), covered, 0, 0)
+        if (!classifies && (values.isEmpty() || numeral)) out += Option(SignReading.Silent(code), covered, 0, 0)
         out += Option(SignReading.Unexplained(code), covered, 1, 0)
         return out
     }
@@ -123,4 +129,18 @@ fun soundIn(course: Course, reading: SignReading): String? {
     }
     val sign = course.signFor(reading.code) ?: return value
     return (sign.sounds + listOfNotNull(sign.reading)).firstOrNull { Translit.normalize(it) == value } ?: value
+}
+
+/** What a sign does in one word, for its teaching card's sign-by-sign list: "ws · throne" in wsjr, "silent · god". */
+fun signRoleInWord(course: Course, reading: SignReading): String {
+    val s = course.signFor(reading.code) ?: return reading.code
+    val sound = soundIn(course, reading)
+    return when {
+        sound != null -> "${Translit.display(sound)} · ${s.name}"
+        (reading as? SignReading.Silent)?.classifies == true || s.role == SignRole.DETERMINATIVE -> "silent · ${s.meaning}"
+        s.code == STROKE -> "stroke: “this sign means what it shows”"
+        s.role == SignRole.NUMERAL -> "silent · ${s.name}"
+        s.sounds.isNotEmpty() -> "${Translit.display(s.sounds[0])} · ${s.name}"
+        else -> s.name
+    }
 }

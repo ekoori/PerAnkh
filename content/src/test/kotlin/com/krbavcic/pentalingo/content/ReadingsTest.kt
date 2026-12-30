@@ -5,8 +5,10 @@ import com.krbavcic.pentalingo.engine.SignReading.Reads
 import com.krbavcic.pentalingo.engine.SignReading.Repeats
 import com.krbavcic.pentalingo.engine.SignReading.Silent
 import com.krbavcic.pentalingo.engine.readingsInWord
+import com.krbavcic.pentalingo.engine.signRoleInWord
 import com.krbavcic.pentalingo.engine.soundIn
 import com.krbavcic.pentalingo.model.WordItem
+import com.krbavcic.pentalingo.script.Translit
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -62,5 +64,33 @@ class ReadingsTest {
     @Test
     fun `ḏws reads its s, after a w that only repeats`() {
         assertEquals(listOf(Reads("N26", "ḏw"), Repeats("G43", "w"), Reads("S29", "s")), readings("w:Dws"))
+    }
+
+    @Test
+    fun `the lotus spells ḫꜣ inside a word, and the vulture after it repeats its ꜣ`() {
+        for (id in listOf("w:mxAt", "w:sxA", "w:xAm", "w:wxA", "w:nxAw")) {
+            val r = readings(id)
+            val lotus = r.indexOfFirst { it.code == "M12" }
+            assertEquals(id, Reads("M12", "ḫꜣ"), r[lotus])
+            assertEquals(id, Repeats("G1", "ꜣ"), r[lotus + 1])
+        }
+    }
+
+    @Test
+    fun `Busiris writes its w`() {
+        assertEquals(listOf(Reads("R11", "ḏd"), Repeats("R11", "ḏd"), Reads("G43", "w"), Silent("O49", classifies = true)), readings("w:Ddw"))
+    }
+
+    @Test
+    fun `only the stroke is called a stroke`() {
+        fun role(wordId: String, code: String) = signRoleInWord(course, readings(wordId).first { it.code == code })
+        assertEquals(Translit.display("ḫꜣ · lotus"), role("w:mxAt", "M12"))
+        assertEquals(Translit.display("ḏbꜥ · raised finger"), role("w:Dba", "D50"))
+        assertEquals("silent · raised finger", role("w:mtj", "D50"))
+        assertEquals("silent · coil of rope", role("w:HAtt", "V1"))
+        for (word in course.words) for (reading in readings(word.id)) {
+            val stroke = signRoleInWord(course, reading).startsWith("stroke")
+            assertEquals("${word.id} ${reading.code}", reading.code == "Z1", stroke)
+        }
     }
 }
