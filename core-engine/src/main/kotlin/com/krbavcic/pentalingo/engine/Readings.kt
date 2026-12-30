@@ -22,9 +22,10 @@ sealed interface SignReading {
     /**
      * Not read aloud: a stroke, or a determinative when [classifies]. A sign that is read in other
      * words classifies this one when the word names it as its determinative: the sun disk is the
-     * word rꜥ "sun", but in hrw "day" it only marks a time.
+     * word rꜥ "sun", but in hrw "day" it only marks a time. [marks] is what it marks in this word,
+     * where that is not the meaning the sign list gives.
      */
-    data class Silent(override val code: String, val classifies: Boolean = false) : SignReading
+    data class Silent(override val code: String, val classifies: Boolean = false, val marks: String? = null) : SignReading
 
     /** None of its values fits the word as transliterated (written out of order, or not taught). */
     data class Unexplained(override val code: String) : SignReading
@@ -44,7 +45,14 @@ sealed interface SignReading {
  * most of it wins, then the one with fewest signs left unexplained, then the one using each
  * sign's first-listed values.
  */
-fun readingsInWord(course: Course, translit: String, mdc: String, determinative: String? = null): List<SignReading> {
+fun readingsInWord(
+    course: Course,
+    translit: String,
+    mdc: String,
+    determinative: String? = null,
+    reads: Map<String, String> = emptyMap(),
+    marks: Map<String, String?> = emptyMap(),
+): List<SignReading> {
     val target = Translit.normalize(translit)
     val codes = Mdc.parse(mdc).signs
     val n = codes.size
@@ -59,11 +67,17 @@ fun readingsInWord(course: Course, translit: String, mdc: String, determinative:
     fun options(i: Int, covered: Int): List<Option> {
         val code = codes[i]
         val sign = course.signFor(code) ?: return listOf(Option(SignReading.Unexplained(code), covered, 1, 0))
+        if (code in marks) {
+            val what = marks[code]
+            return listOf(Option(SignReading.Silent(code, classifies = what != null, marks = what), covered, 0, 0))
+        }
         // The stroke is never read in a word. The other numerals can be: the lotus, a thousand, spells ḫꜣ
         // in mḫꜣt “balance”. Where their number word does not fit they are pictures: the rope after ḥꜣtt.
         val numeral = sign.role == SignRole.NUMERAL
         if (numeral && code == STROKE) return listOf(Option(SignReading.Silent(code), covered, 0, 0))
-        val values = (sign.sounds + listOfNotNull(sign.reading)).map(Translit::normalize).filter { it.isNotEmpty() }.distinct()
+        val own = reads[code]
+        val values = (own?.let(::listOf) ?: (sign.sounds + listOfNotNull(sign.reading)))
+            .map(Translit::normalize).filter { it.isNotEmpty() }.distinct()
         val out = mutableListOf<Option>()
         // The word's own determinative may be silent even where the sign is read in other words,
         // and silent it is when nothing more is read by reading it: listed first, it wins a tie
@@ -74,12 +88,15 @@ fun readingsInWord(course: Course, translit: String, mdc: String, determinative:
             for (start in 0..minOf(covered, target.length - value.length)) {
                 if (!target.startsWith(value, start)) continue
                 val end = start + value.length
-                val reading = if (end <= covered) SignReading.Repeats(code, value) else SignReading.Reads(code, value)
+                // The word's own sound keeps its z (jz), which matching takes for an s.
+                val shown = own ?: value
+                val reading = if (end <= covered) SignReading.Repeats(code, shown) else SignReading.Reads(code, shown)
                 out += Option(reading, maxOf(covered, end), 0, rank)
             }
         }
         if (!classifies && (values.isEmpty() || numeral)) out += Option(SignReading.Silent(code), covered, 0, 0)
-        out += Option(SignReading.Unexplained(code), covered, 1, 0)
+        // A sound the word names is right even where the signs around it leave a gap.
+        out += Option(own?.let { SignReading.Reads(code, it) } ?: SignReading.Unexplained(code), covered, 1, 0)
         return out
     }
 
@@ -108,7 +125,7 @@ fun readingsInWord(course: Course, translit: String, mdc: String, determinative:
 }
 
 fun readingsInWord(course: Course, word: WordItem): List<SignReading> =
-    readingsInWord(course, word.translit, word.mdc, word.determinative)
+    readingsInWord(course, word.translit, word.mdc, word.determinative, word.reads, word.marks)
 
 /**
  * The one reading to show for each distinct sign of a word, in order: what it spells if it spells
@@ -137,9 +154,10 @@ fun signRoleInWord(course: Course, reading: SignReading): String {
     val sound = soundIn(course, reading)
     return when {
         sound != null -> "${Translit.display(sound)} · ${s.name}"
-        (reading as? SignReading.Silent)?.classifies == true || s.role == SignRole.DETERMINATIVE -> "silent · ${s.meaning}"
+        (reading as? SignReading.Silent)?.classifies == true || s.role == SignRole.DETERMINATIVE ->
+            "silent · ${(reading as? SignReading.Silent)?.marks ?: s.meaning}"
         s.code == STROKE -> "stroke: “this sign means what it shows”"
-        s.role == SignRole.NUMERAL -> "silent · ${s.name}"
+        s.role == SignRole.NUMERAL || (reading is SignReading.Silent && s.sounds.isNotEmpty()) -> "silent · ${s.name}"
         s.sounds.isNotEmpty() -> "${Translit.display(s.sounds[0])} · ${s.name}"
         else -> s.name
     }

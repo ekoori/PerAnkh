@@ -180,7 +180,8 @@ fun WordDetail(k: Knowledge, word: WordItem, voice: Voice) {
                         s == null -> code
                         sound != null -> "${s.name} — ${Translit.display(sound)}"
                         (reading as? SignReading.Silent)?.classifies == true || s.role == SignRole.DETERMINATIVE ->
-                            "${s.name} — silent, marks ${s.meaning}"
+                            "${s.name} — silent, marks ${(reading as? SignReading.Silent)?.marks ?: s.meaning}"
+                        reading is SignReading.Silent && s.sounds.isNotEmpty() -> "${s.name} — silent"
                         s.sounds.isNotEmpty() -> "${s.name} — ${Translit.display(s.sounds[0])}"
                         else -> s.name
                     },

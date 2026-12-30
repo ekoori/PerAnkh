@@ -100,6 +100,16 @@ data class WordItem(
      * Nobody could work the letters out, so it is never a word to transliterate; its note says why.
      */
     val irregular: Boolean = false,
+    /**
+     * The sound a sign has in this word, where it is not one the sign list gives it: the forearm
+     * after the owl belongs to the m in mḫꜣt “balance”, and is no ꜥ.
+     */
+    val reads: Map<String, String> = emptyMap(),
+    /**
+     * Signs not read in this word though they are in others, with what they mark: the branch, ḫt,
+     * only says that a balance is made of wood. Null where a sign marks nothing: the viper of jt.
+     */
+    val marks: Map<String, String?> = emptyMap(),
 ) : Item {
     override val kind get() = ItemKind.WORD
 }

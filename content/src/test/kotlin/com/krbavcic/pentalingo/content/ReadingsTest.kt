@@ -8,8 +8,10 @@ import com.krbavcic.pentalingo.engine.readingsInWord
 import com.krbavcic.pentalingo.engine.signRoleInWord
 import com.krbavcic.pentalingo.engine.soundIn
 import com.krbavcic.pentalingo.model.WordItem
+import com.krbavcic.pentalingo.script.Mdc
 import com.krbavcic.pentalingo.script.Translit
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** A word's sign-by-sign breakdown gives each sign the value it has in that word. */
@@ -92,5 +94,54 @@ class ReadingsTest {
             val stroke = signRoleInWord(course, reading).startsWith("stroke")
             assertEquals("${word.id} ${reading.code}", reading.code == "Z1", stroke)
         }
+    }
+
+    @Test
+    fun `in the balance the forearm goes with the m, and the branch only marks wood`() {
+        assertEquals(
+            listOf("m · owl", "m · forearm", "ḫꜣ · lotus", "ꜣ · Egyptian vulture", "t · bread loaf", "silent · barring, damming", "silent · wood")
+                .map(Translit::display),
+            readings("w:mxAt").map { signRoleInWord(course, it) },
+        )
+        assertEquals(Repeats("D36", "m"), readings("w:mxAt")[1])
+    }
+
+    @Test
+    fun `what a word says of its own signs is about signs it has`() {
+        for (word in course.words) for (code in word.reads.keys + word.marks.keys) {
+            assertTrue("${word.id} has no $code", code in Mdc.parse(word.mdc).signs)
+        }
+    }
+
+    /**
+     * A sign the engine cannot place in a word is labelled with its usual sound. That is right for a
+     * letter written loosely (t for ṯ, d for ḏ, an ending left unread), and wrong for any other sign:
+     * the beer jug is no ḥnqt in ds “jug”. Such a word says what the sign does, in reads or marks.
+     */
+    @Test
+    fun `no card names a sound that its word does not have`() {
+        val loose = setOf("X1", "D46", "G43", "M17")
+        val wrong = course.words.flatMap { word ->
+            val letters = Translit.normalize(word.translit)
+            readingsInWord(course, word).filterIsInstance<SignReading.Unexplained>().filter { it.code !in loose }.filter { reading ->
+                val usual = course.signFor(reading.code)?.sounds?.firstOrNull()
+                usual != null && Translit.normalize(usual) !in letters
+            }.map { "${word.id} ${it.code}" }
+        }
+        assertEquals(emptyList<String>(), wrong)
+    }
+
+    @Test
+    fun `a sign says what it does in this word`() {
+        fun roles(id: String) = readings(id).map { signRoleInWord(course, it) }
+        fun check(id: String, vararg expected: String) = assertEquals(id, expected.map(Translit::display), roles(id))
+        // The viper of an older jtf marks nothing.
+        check("w:jt", "j · flowering reed", "t · bread loaf", "silent · horned viper", "silent · man, male person")
+        check("w:qd", "qd · builder’s level", "d · hand", "qd · pot", "silent · writing, abstract ideas")
+        check("w:zj", "j · flowering reed", "jz · bolt with legs", "silent · coming and going")
+        check("w:bjA", "b · foot", "j · flowering reed", "bjꜣ · well with water", "bjꜣ · tusk", "silent · foreign land, desert")
+        assertEquals(listOf("m", "silent · force, effort"), listOf("w:mk", "w:nHm").map { id ->
+            signRoleInWord(course, readings(id).first { it.code == "D36" }).removeSuffix(" · forearm")
+        })
     }
 }

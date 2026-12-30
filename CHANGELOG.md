@@ -3,7 +3,11 @@
 ## Unreleased
 
 - A word's sign-by-sign list no longer calls the lotus, the raised finger and the coil of rope
-  strokes: in mḫꜣt "balance" the lotus is what writes ḫꜣ. Ten word cards were wrong.
+  strokes: in mḫꜣt "balance" the lotus is what writes ḫꜣ. Ten word cards were wrong. On that of
+  mḫꜣt, the forearm is now part of the m, not an ꜥ, and the branch is silent, not ḫt: it marks wood.
+- Eighty more word cards named a sound that is not in the word. Silent signs now say so (the beer jug
+  in ds "jug", the viper in jt "father"), and a sign with several values shows the one it has there:
+  the star is dwꜣ in "to praise", the ox ear msḏr in "ear".
 - "Royal names": Tutankhamun is introduced as "Son of Ra", the title that goes with a birth name,
   and the text no longer says that a title introduces every king; Thutmose has none.
 - Busiris, ḏdw, is spelled with its w, as Middle Kingdom texts spell it.
